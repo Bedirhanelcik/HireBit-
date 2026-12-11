@@ -56,7 +56,7 @@ function Door({
 
 export function Hero({ historyButton }: { historyButton: React.ReactNode }) {
   return (
-    <section aria-label="Başlangıç" className="relative mx-auto max-w-7xl px-4 pt-4 sm:px-6">
+    <section aria-label="Başlangıç" className="relative mx-auto flex max-w-7xl flex-col justify-center px-4 pt-4 pb-6 sm:px-6 md:min-h-dvh md:py-8">
       <div className="relative grid border-[3px] border-ink bg-paper/70 md:grid-cols-2">
         <span aria-hidden className="absolute -left-[9px] -top-[9px] size-3 bg-ink" />
         <span aria-hidden className="absolute -right-[9px] -top-[9px] size-3 bg-ink" />

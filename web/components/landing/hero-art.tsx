@@ -39,7 +39,7 @@ export function HeroArt() {
   );
   if (!wants3d) return <PixelIcon name="cv" size={128} />;
   return (
-    <div className="-my-6 size-48" data-testid="voxel-cv">
+    <div className="-my-8 size-48" data-testid="voxel-cv">
       <VoxelCv />
     </div>
   );
