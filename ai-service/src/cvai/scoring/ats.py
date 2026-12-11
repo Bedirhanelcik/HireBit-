@@ -86,6 +86,15 @@ _QUANTITY_RE = re.compile(
       | \b\d+\s*(?:users?|customers?|requests?|hours?|days?|weeks?|months?|years?
                  |records?|tests?|services?|teams?|people|engineers?|clients?)\b
       | \b(?:reduced|increased|improved|cut|grew|saved|raised|lowered)\b[^.]{0,40}?\d
+      # Turkish: the sign comes first, units take suffixes, the verb comes last.
+      # A bare year ("2021 yılında") is a date and not a result.
+      | %\s*\d
+      | \byüzde\s+\d
+      | \b(?!(?:19|20)\d{2}\b)\d+\s*(?:
+            (?:kullanıcı|müşteri|istek|isteğ|saat|gün|hafta|yıl|kayıt|kayd|test|servis
+               |ekip|ekib|kişi|mühendis|proje|sipariş)\w*
+            | ay(?:da|lık)?\b )
+      | \b(?!(?:19|20)\d{2}\b)\d+[^.]{0,40}?\b(?:azalt|art[ıt]|düşür|yükselt|kısalt|hızlandır)\w*
     )
     """,
     re.IGNORECASE | re.VERBOSE,
