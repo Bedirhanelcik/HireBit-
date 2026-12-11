@@ -40,15 +40,14 @@ from cvai.capabilities import (  # noqa: E402
 from cvai.observability import RunRecorder  # noqa: E402
 from cvai.orchestrator import specialists  # noqa: E402
 from cvai.orchestrator.router import route, validate  # noqa: E402
-from cvai.orchestrator.state import AgentTeam, RunContext, RunState, Task  # noqa: E402
+from cvai.orchestrator.state import AgentTeam, RunContext, RunState, Task, UploadedFile  # noqa: E402
 from cvai.provider.gemini import MediaPart  # noqa: E402
 
-#: These need stored jobs, companies, documents or applications, which arrive
-#: in a later phase. Until then the router is not offered them, so a run
+#: These need stored companies, documents or applications, which arrive in a
+#: later phase. Until then the router is not offered them, so a run
 #: refuses openly instead of returning an invented result.
 NOT_YET_AVAILABLE = frozenset(
     {
-        Capability.JOB_SEARCH,
         Capability.COMPANY_ANALYSIS,
         Capability.DOCUMENT_SEARCH,
         Capability.APPLICATION_ANALYSIS,
@@ -189,7 +188,7 @@ def build_graph(checkpointer: Any | None = None):
     handlers = {
         Agent.INTERVIEW: specialists.run_interview,
         Agent.RESUME: specialists.run_resume,
-        Agent.JOB: specialists.run_job,
+        Agent.JOB: specialists.run_job_agent,
         Agent.MATCHING: specialists.run_matching,
         Agent.KNOWLEDGE: specialists.run_knowledge,
         Agent.CAREER: specialists.run_advisor,
@@ -234,6 +233,7 @@ def run(
     *,
     team: AgentTeam,
     inputs: dict[str, Any] | None = None,
+    files: dict[str, UploadedFile] | None = None,
     job_image: MediaPart | None = None,
     user_id: str | None = None,
     thread_id: str | None = None,
@@ -243,7 +243,7 @@ def run(
 ) -> RunResult:
     """Carry out one request from start to finish."""
     thread = thread_id or str(uuid.uuid4())
-    context = RunContext(team=team, job_image=job_image)
+    context = RunContext(team=team, files=files or {}, job_image=job_image)
     start: RunState = {
         "user_id": user_id,
         "thread_id": thread,

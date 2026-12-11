@@ -147,6 +147,8 @@ REGISTRY: dict[Capability, CapabilitySpec] = {
             "location. Choose this when the user wants roles discovered for them rather than "
             "an opinion about one role they already named."
         ),
+        # With a resume at hand the roles are ranked by how well they fit it.
+        depends_on=frozenset({Capability.RESUME_ANALYSIS}),
     ),
     Capability.COMPANY_ANALYSIS: CapabilitySpec(
         capability=Capability.COMPANY_ANALYSIS,

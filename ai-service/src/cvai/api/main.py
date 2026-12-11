@@ -14,10 +14,9 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.requests import Request
 
-from cvai.agents.knowledge import KnowledgeAgent
-from cvai.agents.matching import EmbeddingSimilarity, MatchingAgent
+from cvai.agents.knowledge import KnowledgeAgent, McpSearch
 from cvai.config import CvaiSettings, get_settings
-from cvai.knowledge.retrieval.embeddings import EmbeddingModel
+from cvai.mcp_client import McpTools, Tools
 from cvai.orchestrator.run_store import NullRunStore, PostgresRunStore, RunStore
 from cvai.orchestrator.state import AgentTeam
 from cvai.provider.errors import AIError
@@ -64,16 +63,20 @@ def build_provider(settings: CvaiSettings) -> AIProvider | None:
     )
 
 
-def build_similarity(settings: CvaiSettings) -> EmbeddingSimilarity | None:
-    """Synonym detection for skill names, when there is a key to embed with."""
-    keys = settings.key_list
-    if not keys:
+def build_knowledge(tools: Tools) -> KnowledgeAgent | None:
+    """The research loop, searching through the `rag_search` tool."""
+    from cvai.knowledge.agent import ResearchAgent
+    from cvai.knowledge.agent.config import AgentSettings
+    from cvai.knowledge.agent.gemini import GeminiAgentLLM
+
+    settings = AgentSettings()
+    if not settings.gemini_api_key:
         return None
-    return EmbeddingSimilarity(
-        EmbeddingModel(
-            settings.embedding_model_name,
-            api_key=keys[0],
-            dimensions=settings.embedding_dimensions,
+    llm = GeminiAgentLLM.from_env(settings)
+    search = McpSearch(tools)
+    return KnowledgeAgent(
+        lambda language: ResearchAgent(
+            llm=llm.for_language(language), search_tool=search, language=language
         )
     )
 
@@ -116,8 +119,9 @@ def create_app(
     provider: Any | None = None,
     include_rag: bool = True,
     run_store: RunStore | None = None,
+    tools: Tools | None = None,
 ) -> FastAPI:
-    """`provider` and `run_store` are injectable so tests make no API calls and
+    """`provider`, `run_store` and `tools` are injectable so tests make no API calls and
     need no database."""
     settings = settings or get_settings()
 
@@ -141,24 +145,18 @@ def create_app(
     app.include_router(resume_router)
     app.include_router(run_router)
 
-    knowledge: KnowledgeAgent | None = None
     if include_rag:
         # The existing retrieval service, mounted unchanged. Its own routes and
         # its INGEST_API_TOKEN rule are untouched by anything in cvai.
-        from cvai.knowledge.api.deps import research_agent_for
         from cvai.knowledge.api.main import create_app as create_rag_app
 
-        rag_app = create_rag_app()
-        app.mount("/rag", rag_app)
-        # The same agent the /rag endpoints use, so there is one index and one
-        # set of embeddings in the process.
-        knowledge = KnowledgeAgent(lambda language: research_agent_for(rag_app, language))
+        app.mount("/rag", create_rag_app())
 
+    # Starts no process yet; the first tool call does.
+    tools = tools or McpTools()
     app.state.team = (
         AgentTeam.build(
-            app.state.provider,
-            matching=MatchingAgent(build_similarity(settings)),
-            knowledge=knowledge,
+            app.state.provider, tools, knowledge=build_knowledge(tools) if include_rag else None
         )
         if app.state.provider is not None
         else None

@@ -11,7 +11,7 @@ from fastapi import HTTPException, Request
 
 from cvai.knowledge.agent.config import AgentSettings
 from cvai.knowledge.agent.gemini import GeminiAgentLLM
-from cvai.knowledge.agent.loop import DEFAULT_TOP_K, ResearchAgent
+from cvai.knowledge.agent.loop import ResearchAgent
 from cvai.knowledge.agent.tools import RagSearchTool
 from cvai.knowledge.contracts import ErrorCode
 from cvai.knowledge.i18n import DEFAULT_LANGUAGE
@@ -43,15 +43,6 @@ def get_agent(request: Request) -> ResearchAgent:
             app.state.agent = agent
             app.state.agent_factory = factory
     return agent
-
-
-def research_agent_for(app, language: str = DEFAULT_LANGUAGE) -> ResearchAgent:
-    """HTTP istegi olmadan (orchestrator'dan) ayni agent'a erisim."""
-    with _build_lock:
-        if app.state.agent is None:
-            app.state.agent, app.state.agent_factory = _build_agent(app)
-    factory = app.state.agent_factory
-    return factory(DEFAULT_TOP_K, language) if factory else app.state.agent
 
 
 def get_agent_factory(request: Request):

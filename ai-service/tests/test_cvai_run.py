@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import threading
+import uuid
 
 import pytest
 from fastapi.testclient import TestClient
@@ -29,6 +30,7 @@ from cvai.resume.contracts import DocumentClassification
 from tests.fixtures.team import (
     EMAIL,
     NAME,
+    TOOLS,
     FakeModel,
     honest_draft,
     inventive_draft,
@@ -41,12 +43,19 @@ RESUME_TEXT = f"{NAME}\n{EMAIL}\nBackend Engineer, Northwind. Python, PostgreSQL
 BOTH = {"resume": {"text": RESUME_TEXT}, "job": {"text": "Backend Developer: Python, Kafka"}}
 
 
-def go(model: FakeModel, *capabilities: str, inputs: dict | None = None, **options):
+def go(
+    model: FakeModel,
+    *capabilities: str,
+    inputs: dict | None = None,
+    user_id: str | None = None,
+    **options,
+):
     return run(
         "Soru",
-        team=AgentTeam.build(model, **options),
+        team=AgentTeam.build(model, TOOLS, **options),
         inputs=BOTH if inputs is None else inputs,
         capabilities=list(capabilities) or None,
+        user_id=user_id,
     )
 
 
@@ -61,7 +70,11 @@ class RecordingStore:
 def client(model: FakeModel | None, store=None) -> TestClient:
     settings = CvaiSettings(cvai_service_token=TOKEN, gemini_api_keys="", _env_file=None)
     app = create_app(
-        settings=settings, provider=model, include_rag=False, run_store=store or RecordingStore()
+        settings=settings,
+        provider=model,
+        include_rag=False,
+        run_store=store or RecordingStore(),
+        tools=TOOLS,
     )
     return TestClient(app)
 
@@ -266,6 +279,54 @@ class TestFailures:
         assert len(questions) == 1
 
 
+# --- job search over MCP --------------------------------------------------------
+
+
+class TestJobSearch:
+    def test_with_a_resume_every_posting_is_ranked(self) -> None:
+        result = go(FakeModel(), "job_search", inputs={"resume": BOTH["resume"]})
+        found = result.outputs["job_search"]
+        scores = [item["match"]["score"] for item in found["jobs"]]
+        assert result.executed_plan == [["resume_analysis"], ["job_search"]]
+        assert found["ranked"] and len(scores) == 30
+        assert scores == sorted(scores, reverse=True)
+        assert found["jobs"][0]["structured"]["title"] == "Backend Geliştirici"
+        assert {s["tool"] for s in result.steps} >= {"list_jobs", "score_match"}
+
+    def test_without_one_the_words_decide(self) -> None:
+        result = run("lojistik", team=AgentTeam.build(FakeModel(), TOOLS), capabilities=["job_search"])
+        titles = [j["structured"]["title"] for j in result.outputs["job_search"]["jobs"]]
+        assert titles and all("Lojistik" in j["company"]["industry"] for j in result.outputs["job_search"]["jobs"])
+        assert not result.outputs["job_search"]["ranked"]
+
+    def test_a_listed_posting_needs_no_parsing(self) -> None:
+        listed = run("x", team=AgentTeam.build(FakeModel(), TOOLS), capabilities=["job_search"])
+        job_id = listed.outputs["job_search"]["jobs"][0]["id"]
+        model = FakeModel()
+        result = go(model, "skill_matching", inputs={"resume": BOTH["resume"], "job": {"job_id": job_id}})
+        assert result.status == "succeeded"
+        assert "StructuredJob" not in model.calls
+
+    def test_an_uploaded_posting_is_read_by_the_tool(self) -> None:
+        body = {
+            "question": "Bu ilan ne istiyor?",
+            "job": {"filename": "ilan.txt", "content_base64": base64.b64encode(" ".join(["Python ve Kafka bilen backend geliştirici"] * 5).encode()).decode()},
+            "capabilities": ["job_analysis"],
+        }
+        response = post(FakeModel(), body).json()
+        assert response["status"] == "succeeded"
+        assert [s["tool"] for s in response["steps"]][1] == "parse_job"
+
+    def test_an_unreadable_upload_is_reported_not_crashed(self) -> None:
+        body = {
+            "question": "x",
+            "resume": {"filename": "cv.exe", "content_base64": "eA=="},
+            "capabilities": ["resume_analysis"],
+        }
+        response = post(FakeModel(), body).json()
+        assert response["outcomes"]["resume_analysis"]["status"] == "empty"
+
+
 # --- planning -----------------------------------------------------------------
 
 
@@ -283,11 +344,11 @@ class TestPlanning:
         assert go(Meeting(), "skill_matching").status == "succeeded"
 
     def test_capabilities_without_data_are_refused_with_a_reason(self) -> None:
-        model = FakeModel(RoutingDecisionOut=routed("job_search"))
-        result = go(model, inputs={})
+        model = FakeModel(RoutingDecisionOut=routed("document_search"))
+        result = go(model, inputs={}, user_id=str(uuid.uuid4()))
         assert result.executed_plan == []
-        assert result.decision["rejection_reasons"]["job_search"] == "Not available yet"
-        assert "job_search:" not in model.prompts["RoutingDecisionOut"][0]
+        assert result.decision["rejection_reasons"]["document_search"] == "Not available yet"
+        assert "document_search:" not in model.prompts["RoutingDecisionOut"][0]
 
     def test_a_greeting_runs_nothing(self) -> None:
         result = go(FakeModel(RoutingDecisionOut=routed()), inputs={})

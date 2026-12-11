@@ -24,9 +24,11 @@ from __future__ import annotations
 
 import math
 import re
-from dataclasses import asdict, dataclass, field
+from collections.abc import Mapping
+from dataclasses import asdict, dataclass, field, fields
 from datetime import date
 from enum import Enum
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -239,9 +241,9 @@ class SkillMatch:
     skill: str
     required: bool
     status: SkillStatus
-    #: "listed", "mentioned" or "similar"; null when missing.
+    #: "listed", "mentioned", "esco" or "similar"; null when missing.
     matched_by: str | None = None
-    #: The candidate's own wording, for a similar match.
+    #: The candidate's own wording, when it differs from the posting's.
     resume_term: str | None = None
     similarity: float | None = None
 
@@ -259,6 +261,17 @@ class MatchScore:
     not_stated: list[str] = field(default_factory=list)
     #: False when synonyms could only be matched from the fixed list.
     similarity_used: bool = False
+    #: False when the ESCO taxonomy was not consulted.
+    esco_used: bool = False
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "MatchScore":
+        values = {f.name: data[f.name] for f in fields(cls)}
+        values["factors"] = [Factor(**f) for f in data["factors"]]
+        values["skills"] = [
+            SkillMatch(**{**s, "status": SkillStatus(s["status"])}) for s in data["skills"]
+        ]
+        return cls(**values)
 
     def as_dict(self) -> dict[str, object]:
         data = asdict(self)
@@ -271,8 +284,14 @@ class MatchScore:
 
 
 def match_skills(
-    resume: ScorableResume, job: StructuredJob, similarity: Similarity | None = None
+    resume: ScorableResume,
+    job: StructuredJob,
+    similarity: Similarity | None = None,
+    concepts: Mapping[str, str] | None = None,
 ) -> list[SkillMatch]:
+    """`concepts` maps a normalised skill name to its ESCO identifier. Two names
+    with one identifier are the same skill."""
+    concepts = concepts or {}
     wanted: list[tuple[str, bool]] = []
     seen: set[str] = set()
     # Required first, so a skill listed in both places counts as required.
@@ -285,12 +304,19 @@ def match_skills(
 
     listed = {canonical_skill(s) for s in resume.skills}
     prose = normalize_skill(resume.work_text)
+    listed_concepts = {
+        concept: s for s in resume.skills if (concept := concepts.get(normalize_skill(s)))
+    }
 
     results: dict[str, SkillMatch] = {}
     unsettled: list[tuple[str, bool]] = []
     for name, required in wanted:
         if canonical_skill(name) in listed:
             results[name] = SkillMatch(name, required, SkillStatus.MATCHED, "listed")
+        elif (concept := concepts.get(normalize_skill(name))) in listed_concepts:
+            results[name] = SkillMatch(
+                name, required, SkillStatus.MATCHED, "esco", listed_concepts[concept]
+            )
         elif count_mentions(name, prose):
             results[name] = SkillMatch(name, required, SkillStatus.MATCHED, "mentioned")
         else:
@@ -422,10 +448,13 @@ _LABELS = {
 
 
 def score_match(
-    resume: ScorableResume, job: StructuredJob, similarity: Similarity | None = None
+    resume: ScorableResume,
+    job: StructuredJob,
+    similarity: Similarity | None = None,
+    concepts: Mapping[str, str] | None = None,
 ) -> MatchScore:
     """Score one resume against one job. Same input, same number."""
-    skills = match_skills(resume, job, similarity)
+    skills = match_skills(resume, job, similarity, concepts)
 
     measured: dict[str, Measure] = {
         "required_skills": _coverage([s for s in skills if s.required], "required"),
@@ -455,6 +484,7 @@ def score_match(
         stuffed_terms=stuffed,
         not_stated=[key for key in MATCH_WEIGHTS if key not in stated],
         similarity_used=similarity is not None,
+        esco_used=concepts is not None,
     )
 
 

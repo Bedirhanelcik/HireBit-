@@ -42,9 +42,9 @@ Durum: ✅ çalışıyor · ⏳ sonraki faz
 
 | Konu | Projede | Durum |
 |---|---|---|
-| Kendi MCP sunucunu yaz, stdio istemcisi | `mcp_server/`, ajanlar araçları istemciyle çağırır | ⏳ Faz 2 |
-| Araç / kaynak / prompt ayrımı | Puanlama ve arama araç, CV kuralları kaynak olabilir | ⏳ Faz 2 |
-| Araç içinden dış API çağırma | ESCO beceri sorgusu | ⏳ Faz 2 |
+| Kendi MCP sunucunu yaz, stdio istemcisi | `cvai/mcp_server/` (6 araç), `cvai/mcp_client.py`; ajanlar araçlara yalnızca MCP üzerinden ulaşır | ✅ |
+| Araç ile ajan ayrımı | Araç getirir, okur, hesaplar; akıl yürütme ajanda kalır. Aynı sunucu Claude Desktop'a da bağlanır | ✅ |
+| Araç içinden dış API çağırma | `esco_lookup` ve `score_match` ESCO'ya, `list_jobs` Supabase'e gider | ✅ |
 
 `mcp` 2.x'te sunucu sınıfının adı `MCPServer`. Sunumdaki `mcp.server.fastmcp` yolu 1.x'e ait;
 `fastmcp` ise ayrı bir pakettir.

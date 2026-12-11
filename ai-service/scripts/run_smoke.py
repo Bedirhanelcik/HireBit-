@@ -1,6 +1,6 @@
 """One live run of the whole team against the real model. Opt-in, uses quota.
 
-    uv run --no-editable python scripts/run_smoke.py [match|tailor]
+    uv run --no-editable python scripts/run_smoke.py [match|tailor|jobs|ask]
 
 The person and the posting are invented. Nothing is written to a database.
 """
@@ -13,9 +13,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from cvai.agents.matching import MatchingAgent  # noqa: E402
-from cvai.api.main import build_provider, build_similarity  # noqa: E402
+from cvai.api.main import build_knowledge, build_provider  # noqa: E402
 from cvai.config import CvaiSettings  # noqa: E402
+from cvai.mcp_client import McpTools  # noqa: E402
 from cvai.orchestrator.graph import run  # noqa: E402
 from cvai.orchestrator.state import AgentTeam  # noqa: E402
 
@@ -44,6 +44,8 @@ Sorumluluklar: servis geliştirme, veritabanı tasarımı, kod inceleme.
 QUESTIONS = {
     "match": "Bu ilana uygun muyum, başvurmalı mıyım?",
     "tailor": "CV'mi bu ilana göre uyarla. Kafka da ekle.",
+    "jobs": "CV'me uygun ilanları bul.",
+    "ask": "ATS bir CV'yi nasıl okur, hangi biçimlerden kaçınmalıyım?",
 }
 
 
@@ -60,11 +62,17 @@ def main() -> int:
         print("No Gemini key configured. Nothing to do.")
         return 2
 
-    team = AgentTeam.build(provider, matching=MatchingAgent(build_similarity(settings)))
+    tools = McpTools()
+    print(f"tools   : {', '.join(tools.tool_names())} (over MCP)")
+    team = AgentTeam.build(provider, tools, knowledge=build_knowledge(tools))
+    inputs = {
+        "match": {"resume": {"text": RESUME}, "job": {"text": JOB}},
+        "tailor": {"resume": {"text": RESUME}, "job": {"text": JOB}},
+        "jobs": {"resume": {"text": RESUME}},
+        "ask": {},
+    }[scenario]
     started = time.perf_counter()
-    result = run(
-        QUESTIONS[scenario], team=team, inputs={"resume": {"text": RESUME}, "job": {"text": JOB}}
-    )
+    result = run(QUESTIONS[scenario], team=team, inputs=inputs)
 
     print(f"status  : {result.status} in {time.perf_counter() - started:.1f}s")
     print(f"selected: {result.decision['selected_capabilities']}")
@@ -72,7 +80,7 @@ def main() -> int:
     print(f"usage   : {result.usage}")
     for step in result.steps:
         print(f"  {step['seq']:>2} {step['agent']:<12} {step['action']:<18} {step['status']:<8} "
-              f"{step['duration_ms']} ms  {step['detail']}")
+              f"{step['duration_ms']} ms  {step['tool'] or '-'}  {step['detail']}")
     for name, outcome in result.outcomes.items():
         if outcome["status"] != "ok":
             print(f"{name}: {outcome}")
@@ -81,6 +89,13 @@ def main() -> int:
         print(f"score   : {match['score']}")
         for skill in match["skills"]:
             print(f"  {skill['skill']}: {skill['status']}")
+    if found := result.outputs.get("job_search"):
+        for item in found["jobs"][:8]:
+            score = item.get("match", {}).get("score")
+            print(f"  {score} {item['structured']['title']} @ {item['company']['name']}")
+    if answer := result.outputs.get("rag_search"):
+        print(f"answer  : {answer['answer']}")
+        print(f"sources : {[s['source_file'] for s in answer['sources']]}")
     if advice := result.outputs.get("career_recommendation"):
         print(f"advice  : {advice['verdict']} - {advice['summary']}")
     if written := result.outputs.get("resume_optimization"):

@@ -12,7 +12,7 @@ from cvai.agents.critic import CriticAgent, check, strip
 from cvai.agents.interview import InterviewAgent
 from cvai.agents.job import JobAgent
 from cvai.agents.knowledge import KnowledgeAgent
-from cvai.agents.matching import EmbeddingSimilarity, MatchingAgent
+from cvai.agents.matching import MatchingAgent
 from cvai.agents.writer import WriterAgent, facts_from_interview, facts_from_resume
 from cvai.contracts.advice import AdviceText, Verdict
 from cvai.contracts.interview import (
@@ -31,7 +31,7 @@ from cvai.knowledge.contracts import Passage
 from cvai.observability import RunRecorder
 from cvai.provider.errors import QuotaExhausted
 from cvai.provider.gemini import MediaPart
-from tests.fixtures.team import EMAIL, NAME, FakeModel, honest_draft, inventive_draft, job, resume
+from tests.fixtures.team import EMAIL, NAME, TOOLS, FakeModel, honest_draft, inventive_draft, job, resume
 
 TODAY = date(2026, 12, 1)
 FACTS = facts_from_resume(resume())
@@ -40,53 +40,39 @@ FACTS = facts_from_resume(resume())
 class TestJobAgent:
     def test_reads_text(self) -> None:
         model = FakeModel()
-        result = JobAgent(model).parse("Backend Developer aranıyor")
+        result = JobAgent(model, TOOLS).parse("Backend Developer aranıyor")
         assert result.required_skills == ["Python", "Kafka"]
         assert model.media == []
 
     def test_reads_a_screenshot(self) -> None:
         model = FakeModel()
         image = MediaPart(b"png", "image/png")
-        JobAgent(model).parse(image=image)
+        JobAgent(model, TOOLS).parse(image=image)
         assert model.media == [image]
 
     def test_something_else_is_recorded_as_empty(self) -> None:
         recorder = RunRecorder()
         model = FakeModel(StructuredJob=StructuredJob(is_job_posting=False))
-        JobAgent(model).parse("Mercimek çorbası tarifi", recorder=recorder)
+        JobAgent(model, TOOLS).parse("Mercimek çorbası tarifi", recorder=recorder)
         assert recorder.steps[0].status == "empty"
 
     def test_needs_an_input(self) -> None:
         with pytest.raises(ValueError):
-            JobAgent(FakeModel()).parse()
+            JobAgent(FakeModel(), TOOLS).parse()
 
 
 class TestMatchingAgent:
-    def test_the_score_survives_an_embedding_outage(self) -> None:
-        class Broken:
-            def encode_similarity(self, texts):
-                raise RuntimeError("no quota")
-
+    def test_scores_through_the_tool_and_records_it(self) -> None:
         recorder = RunRecorder()
-        agent = MatchingAgent(EmbeddingSimilarity(Broken()))
-        result = agent.match(resume(), job(), as_of=TODAY, recorder=recorder)
-        assert result.score == MatchingAgent().match(resume(), job(), as_of=TODAY).score
-        assert not result.similarity_used
+        result = MatchingAgent(TOOLS).match(resume(), job(), as_of=TODAY, recorder=recorder)
+        assert 0 < result.score < 100
+        assert recorder.steps[0].tool == "score_match"
         assert "not compared" in recorder.steps[0].detail
 
-    def test_each_skill_name_is_embedded_once(self) -> None:
-        class Counting:
-            texts: list[str] = []
-
-            def encode_similarity(self, texts):
-                self.texts.extend(texts)
-                return np.eye(len(texts), 64)
-
-        encoder = Counting()
-        agent = MatchingAgent(EmbeddingSimilarity(encoder))
-        agent.match(resume(), job(), as_of=TODAY)
-        agent.match(resume(), job(), as_of=TODAY)
-        assert len(encoder.texts) == len(set(encoder.texts))
+    def test_ranks_many_jobs_in_the_given_order(self) -> None:
+        jobs = [job(), job().model_copy(update={"required_skills": ["Rust"]})]
+        first, second = MatchingAgent(TOOLS).rank(resume(), jobs, as_of=TODAY)
+        assert first.score > second.score
 
 
 class TestWriterAgent:
@@ -193,7 +179,7 @@ class TestCriticAgent:
 
 class TestAdvisorAgent:
     def match(self, **job_changes):
-        return MatchingAgent().match(
+        return MatchingAgent(TOOLS).match(
             resume(), job().model_copy(update=job_changes), as_of=TODAY
         )
 

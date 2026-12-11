@@ -15,3 +15,7 @@ Faz 0'dan önceki kod için kayıt tutulmadı; AI kullanıldıysa grup buraya ek
 | 2026-12-11 | Claude Code | Job, Matching, Writer, Critic, Advisor, Interview ve Knowledge ajanları | `ai-service/src/cvai/agents/` | Plan bölüm 4; Critic kaynaksız iddiayı önce kodla yakalar |
 | 2026-12-11 | Claude Code | LangGraph executor, anonim çalışma kaydı ve `POST /v1/run` | `ai-service/src/cvai/orchestrator/`, `api/run_routes.py` | Router planı çıkarıyordu, çalıştıran kod yoktu |
 | 2026-12-11 | Claude Code | CV kalite puanı Türkçe ölçülebilir sonuçları da tanıyor (ör. %43); 11 test | `ai-service/src/cvai/scoring/ats.py` | Canlı denemede Türkçe CV haksız puan kaybediyordu |
+| 2026-12-11 | Claude Code | MCP sunucusu (6 araç) ve ajanların MCP istemcisi; ESCO istemcisi | `ai-service/src/cvai/mcp_server/`, `mcp_client.py`, `esco.py` | Rubrikteki MCP ve API entegrasyonu; ajanlar araçlara MCP ile ulaşır |
+| 2026-12-11 | Claude Code | 30 kurgusal ilan, 14 kurgusal şirket ve yükleme betiği | `ai-service/data/demo_jobs.json`, `scripts/seed_jobs.py` | ATS simülasyonu için ilan verisi; gerçek şirket taklit edilmez |
+| 2026-12-11 | Claude Code | 44 Türkçe kariyer rehberinin ilk taslakları (grup okuyup onaylamalı) | `ai-service/corpus/` | RAG korpusu; kaynak listesi `corpus/SOURCES.md` |
+| 2026-12-11 | Claude Code | Simülasyon şeması: profil onayı, ilan yapısı, tekrarlanabilir başvuru, geri bildirim, prompt sürümleri | `web/supabase/migrations/0012_simulation.sql`, `web/tests/db/` | Plan 4.4; profiller herkese açıktı, kapatıldı |

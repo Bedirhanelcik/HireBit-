@@ -9,7 +9,44 @@ Orchestrator, uzman ajanlar ve API `src/cvai/` altındadır. Kurulum ve çalış
 | `POST /v1/route` | Yalnızca plan |
 | `POST /v1/resume/analyze` | Yalnızca CV analizi |
 
-Hepsi `CVAI_SERVICE_TOKEN` ister. Bu belgenin kalanı RAG ve araştırma ajanını (`src/cvai/knowledge/`) anlatır.
+Hepsi `CVAI_SERVICE_TOKEN` ister.
+
+### Araçlar (MCP)
+
+Ajanlar araçlarına kendi MCP sunucumuz üzerinden ulaşır (`src/cvai/mcp_server/`). Sunucu
+ilk araç çağrısında ayrı bir süreç olarak başlar ve stdio ile konuşur.
+
+| Araç | İş | Arkasında |
+|---|---|---|
+| `rag_search` | Kariyer rehberlerinde arama | Chroma + BM25 + RRF, `corpus/` |
+| `parse_resume`, `parse_job` | Dosyayı (PDF, DOCX, TXT, MD) metne çevirir | `pypdf`, `python-docx` |
+| `score_match` | Eşleşme puanı, kişisel bilgi alanı kabul etmez | Kod + ESCO + Gemini embedding |
+| `esco_lookup` | Beceri adını AB taksonomisinde bulur | ESCO API (anahtarsız) |
+| `list_jobs` | Kurgusal şirketlerin simülasyon ilanları | Supabase, yoksa `data/demo_jobs.json` |
+
+İlk kurulum: `uv run --no-editable python scripts/build_corpus.py` (rehberleri dizine ekler)
+ve `uv run --no-editable python scripts/seed_jobs.py` (ilanları Supabase'e yazar).
+
+Aynı sunucuyu Claude Desktop'a bağlamak için `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "cvai": {
+      "command": "C:/.../aiproje/ai-service/.venv/Scripts/python.exe",
+      "args": ["-m", "cvai.mcp_server", "--project-dir", "C:/.../aiproje/ai-service"],
+      "env": { "PYTHONPATH": "C:/.../aiproje/ai-service/src" }
+    }
+  }
+}
+```
+
+ESCO Türkçe desteklemiyor: Türkçe istek İngilizce cevaplanıyor. Bu yüzden Türkçe beceri adları
+önce eşanlamlı listesiyle İngilizceye çevrilir (`makine öğrenmesi` → `machine learning`).
+ESCO'ya yalnızca beceri adları gider. Docker, Kubernetes, Kafka gibi yeni araçlar ESCO'da yok;
+bunlarda eşanlamlı listesi ve embedding benzerliği çalışır.
+
+Bu belgenin kalanı RAG ve araştırma ajanını (`src/cvai/knowledge/`) anlatır.
 
 Türkçe dokümanlar (PDF, TXT, MD) üzerinde kaynak göstererek soru cevaplayan bir Retrieval-Augmented Generation (RAG) uygulaması. FastAPI tabanlı bir API, hibrit (vektör + anahtar kelime) arama, aramanın gerekip gerekmediğine kendisi karar veren bir araştırma agent'ı ve Gemini ile yanıt üretimi içerir. Arayüz `panel/` klasöründedir (Next.js); buradaki Streamlit uygulaması artık opsiyonel `legacy` eki olarak korunuyor.
 

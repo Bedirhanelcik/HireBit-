@@ -6,6 +6,10 @@ import threading
 from collections import defaultdict
 from typing import Any
 
+from pathlib import Path
+
+from cvai import jobs
+from cvai.config import CvaiSettings
 from cvai.contracts.advice import AdviceText
 from cvai.contracts.job import EducationLevel, StructuredJob
 from cvai.contracts.writing import (
@@ -16,6 +20,10 @@ from cvai.contracts.writing import (
     SourcedLine,
     SourcedSkill,
 )
+from cvai.esco import EscoClient
+from cvai.mcp_client import McpTools
+from cvai.mcp_server.server import create_server
+from cvai.mcp_server.services import Services
 from cvai.orchestrator.router import RoutingDecisionOut
 from cvai.provider.keypool import KeyPoolStats
 from cvai.resume.contracts import (
@@ -26,6 +34,24 @@ from cvai.resume.contracts import (
     SkillMention,
     StructuredResume,
 )
+
+SEED = Path(__file__).resolve().parents[2] / "data" / "demo_jobs.json"
+
+
+def offline_services(*, esco_answers: dict | None = None, rag=None, similarity=None) -> Services:
+    """The real tools with nothing behind them that needs a network."""
+    services = Services(CvaiSettings(_env_file=None))
+    answers = esco_answers or {}
+    services.esco = EscoClient(None, fetch=lambda text: answers.get(text, {}))
+    services.similarity = similarity
+    services.catalog = jobs.JobCatalog(lambda: jobs.from_file(SEED))
+    if rag is not None:
+        services._rag = rag
+    return services
+
+
+#: One in-process MCP connection for the tests that only need the tools to work.
+TOOLS = McpTools(create_server(offline_services()))
 
 NAME = "Deniz Kaya"
 EMAIL = "deniz.kaya@example.com"

@@ -1,0 +1,1037 @@
+{
+ "note": "Simulated postings. Every company is fictional.",
+ "companies": [
+  {
+   "slug": "nefelon-yazilim",
+   "name": "Nefelon Yazılım",
+   "industry": "Yazılım",
+   "employee_count": "51-200",
+   "founded_year": 2014,
+   "location": "İstanbul",
+   "description": "Orta ölçekli işletmeler için sipariş ve stok yönetimi yazılımı geliştirir."
+  },
+  {
+   "slug": "kuzgunay-teknoloji",
+   "name": "Kuzgunay Teknoloji",
+   "industry": "Yazılım",
+   "employee_count": "201-500",
+   "founded_year": 2009,
+   "location": "Ankara",
+   "description": "Kamu ve sağlık kurumlarına veri platformları kurar."
+  },
+  {
+   "slug": "pirilti-odeme",
+   "name": "Pırıltı Ödeme Sistemleri",
+   "industry": "Finansal Teknoloji",
+   "employee_count": "51-200",
+   "founded_year": 2017,
+   "location": "İstanbul",
+   "description": "Küçük esnaf için mobil ödeme ve raporlama hizmeti sunar."
+  },
+  {
+   "slug": "mavisarmal-analitik",
+   "name": "Mavisarmal Analitik",
+   "industry": "Veri ve Yapay Zekâ",
+   "employee_count": "11-50",
+   "founded_year": 2019,
+   "location": "İzmir",
+   "description": "Perakende zincirlerine talep tahmini modelleri hazırlar."
+  },
+  {
+   "slug": "kirpikedi-oyun",
+   "name": "Kirpikedi Oyun",
+   "industry": "Oyun",
+   "employee_count": "11-50",
+   "founded_year": 2020,
+   "location": "Eskişehir",
+   "description": "Mobil bulmaca oyunları yapan bağımsız bir stüdyodur."
+  },
+  {
+   "slug": "turnagoz-lojistik",
+   "name": "Turnagöz Lojistik",
+   "industry": "Lojistik",
+   "employee_count": "501-1000",
+   "founded_year": 1998,
+   "location": "Kocaeli",
+   "description": "Kara yolu taşımacılığı ve depo yönetimi hizmeti verir."
+  },
+  {
+   "slug": "lodospazar",
+   "name": "Lodospazar",
+   "industry": "E-ticaret",
+   "employee_count": "201-500",
+   "founded_year": 2012,
+   "location": "İstanbul",
+   "description": "El yapımı ürünler için çevrimiçi pazar yeri işletir."
+  },
+  {
+   "slug": "yesilzeytin-gida",
+   "name": "Yeşilzeytin Gıda",
+   "industry": "Gıda Üretimi",
+   "employee_count": "201-500",
+   "founded_year": 1987,
+   "location": "Balıkesir",
+   "description": "Zeytin ve zeytinyağı üretip on iki ülkeye gönderir."
+  },
+  {
+   "slug": "firuze-ajans",
+   "name": "Firuze Ajans",
+   "industry": "Pazarlama ve Reklam",
+   "employee_count": "11-50",
+   "founded_year": 2015,
+   "location": "İstanbul",
+   "description": "Yerel markalar için dijital kampanyalar yürütür."
+  },
+  {
+   "slug": "cinarkapi-finans",
+   "name": "Çınarkapı Finans",
+   "industry": "Finans",
+   "employee_count": "51-200",
+   "founded_year": 2003,
+   "location": "İstanbul",
+   "description": "Aile şirketlerine muhasebe ve bütçe danışmanlığı yapar."
+  },
+  {
+   "slug": "selvi-saglik",
+   "name": "Selvi Sağlık Grubu",
+   "industry": "Sağlık",
+   "employee_count": "1001-5000",
+   "founded_year": 1995,
+   "location": "Bursa",
+   "description": "Üç hastane ve dokuz klinik işletir."
+  },
+  {
+   "slug": "bilgemese-egitim",
+   "name": "Bilgemeşe Eğitim",
+   "industry": "Eğitim",
+   "employee_count": "51-200",
+   "founded_year": 2011,
+   "location": "Ankara",
+   "description": "Lise ve üniversite öğrencileri için çevrimiçi ders hazırlar."
+  },
+  {
+   "slug": "gunestepe-enerji",
+   "name": "Güneştepe Enerji",
+   "industry": "Enerji",
+   "employee_count": "51-200",
+   "founded_year": 2016,
+   "location": "Antalya",
+   "description": "Çatı tipi güneş enerjisi sistemleri kurar."
+  },
+  {
+   "slug": "taspinar-yapi",
+   "name": "Taşpınar Yapı",
+   "industry": "İnşaat",
+   "employee_count": "201-500",
+   "founded_year": 1991,
+   "location": "Konya",
+   "description": "Konut ve okul projeleri yürütür."
+  }
+ ],
+ "jobs": [
+  {
+   "id": "backend-gelistirici",
+   "company": "nefelon-yazilim",
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "description": "Sipariş servisimizi büyütecek, temiz kod yazmayı seven bir geliştirici arıyoruz.",
+   "structured": {
+    "title": "Backend Geliştirici",
+    "required_skills": [
+     "Python",
+     "REST API",
+     "PostgreSQL",
+     "Git"
+    ],
+    "preferred_skills": [
+     "FastAPI",
+     "Docker",
+     "Redis"
+    ],
+    "responsibilities": [
+     "Servis geliştirme",
+     "Veritabanı tasarımı",
+     "Kod inceleme"
+    ],
+    "min_years_experience": 2,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Bilgisayar Mühendisliği",
+     "Yazılım Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "frontend-gelistirici",
+   "company": "nefelon-yazilim",
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "description": "Yönetim panelimizi daha hızlı ve erişilebilir hale getireceksin.",
+   "structured": {
+    "title": "Frontend Geliştirici",
+    "required_skills": [
+     "JavaScript",
+     "TypeScript",
+     "React",
+     "CSS"
+    ],
+    "preferred_skills": [
+     "Next.js",
+     "Figma"
+    ],
+    "responsibilities": [
+     "Arayüz geliştirme",
+     "Bileşen kütüphanesi bakımı",
+     "Performans iyileştirme"
+    ],
+    "min_years_experience": 2,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Bilgisayar Mühendisliği",
+     "Yazılım Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "stajyer-yazilim",
+   "company": "nefelon-yazilim",
+   "seniority": "intern",
+   "work_mode": "onsite",
+   "description": "Öğrenmeye hevesli öğrenciler için dört aylık ücretli staj.",
+   "structured": {
+    "title": "Yazılım Stajyeri",
+    "required_skills": [
+     "Python",
+     "Git"
+    ],
+    "preferred_skills": [
+     "SQL",
+     "HTML"
+    ],
+    "responsibilities": [
+     "Küçük özellikler geliştirme",
+     "Test yazma",
+     "Ekip toplantılarına katılma"
+    ],
+    "min_years_experience": null,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Bilgisayar Mühendisliği",
+     "Yazılım Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "kidemli-backend",
+   "company": "kuzgunay-teknoloji",
+   "seniority": "senior",
+   "work_mode": "remote",
+   "description": "Yüksek hacimli sağlık verisi işleyen servislerin sorumluluğunu alacaksın.",
+   "structured": {
+    "title": "Kıdemli Backend Geliştirici",
+    "required_skills": [
+     "Java",
+     "Spring Boot",
+     "PostgreSQL",
+     "Kafka"
+    ],
+    "preferred_skills": [
+     "Kubernetes",
+     "AWS"
+    ],
+    "responsibilities": [
+     "Mimari tasarım",
+     "Servis geliştirme",
+     "Ekibe teknik yol gösterme"
+    ],
+    "min_years_experience": 5,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Bilgisayar Mühendisliği",
+     "Yazılım Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "devops-muhendisi",
+   "company": "kuzgunay-teknoloji",
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "description": "Yayın sürecimizi otomatikleştirecek ve altyapıyı izleyeceksin.",
+   "structured": {
+    "title": "DevOps Mühendisi",
+    "required_skills": [
+     "Linux",
+     "Docker",
+     "Kubernetes",
+     "CI/CD"
+    ],
+    "preferred_skills": [
+     "Terraform",
+     "AWS",
+     "Python"
+    ],
+    "responsibilities": [
+     "Altyapı otomasyonu",
+     "Sistem izleme",
+     "Yayın yönetimi"
+    ],
+    "min_years_experience": 3,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Bilgisayar Mühendisliği",
+     "Yazılım Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "test-muhendisi",
+   "company": "kuzgunay-teknoloji",
+   "seniority": "junior",
+   "work_mode": "hybrid",
+   "description": "Ürünlerimizin kalitesini sağlayacak dikkatli bir çalışma arkadaşı arıyoruz.",
+   "structured": {
+    "title": "Yazılım Test Mühendisi",
+    "required_skills": [
+     "Test otomasyonu",
+     "SQL",
+     "Git"
+    ],
+    "preferred_skills": [
+     "Selenium",
+     "Python"
+    ],
+    "responsibilities": [
+     "Test senaryosu yazma",
+     "Hata raporlama",
+     "Otomasyon geliştirme"
+    ],
+    "min_years_experience": 1,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Bilgisayar Mühendisliği",
+     "Yazılım Mühendisliği",
+     "Matematik"
+    ]
+   }
+  },
+  {
+   "id": "mobil-gelistirici",
+   "company": "pirilti-odeme",
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "description": "Esnafın her gün kullandığı ödeme uygulamasını geliştireceksin.",
+   "structured": {
+    "title": "Mobil Uygulama Geliştirici",
+    "required_skills": [
+     "Kotlin",
+     "Swift",
+     "REST API"
+    ],
+    "preferred_skills": [
+     "Flutter",
+     "Git"
+    ],
+    "responsibilities": [
+     "Mobil uygulama geliştirme",
+     "Mağaza yayınları",
+     "Hata giderme"
+    ],
+    "min_years_experience": 2,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Bilgisayar Mühendisliği",
+     "Yazılım Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "urun-yoneticisi",
+   "company": "pirilti-odeme",
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "description": "Kullanıcıyı dinleyen, veriye bakarak karar veren bir ürün yöneticisi arıyoruz.",
+   "structured": {
+    "title": "Ürün Yöneticisi",
+    "required_skills": [
+     "Ürün yönetimi",
+     "Veri analizi",
+     "İletişim"
+    ],
+    "preferred_skills": [
+     "SQL",
+     "Agile"
+    ],
+    "responsibilities": [
+     "Yol haritası hazırlama",
+     "Kullanıcı görüşmeleri",
+     "Önceliklendirme"
+    ],
+    "min_years_experience": 3,
+    "education_level": "bachelor",
+    "education_fields": [
+     "İşletme",
+     "Endüstri Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "musteri-destek",
+   "company": "pirilti-odeme",
+   "seniority": "junior",
+   "work_mode": "onsite",
+   "description": "Esnafımızın sorularına telefonda ve yazılı olarak yardımcı olacaksın.",
+   "structured": {
+    "title": "Müşteri Destek Uzmanı",
+    "required_skills": [
+     "İletişim",
+     "Problem çözme",
+     "Microsoft Office"
+    ],
+    "preferred_skills": [
+     "CRM",
+     "İngilizce"
+    ],
+    "responsibilities": [
+     "Talep yanıtlama",
+     "Sorun kaydı tutma",
+     "Geri bildirim raporlama"
+    ],
+    "min_years_experience": null,
+    "education_level": "associate",
+    "education_fields": []
+   }
+  },
+  {
+   "id": "veri-bilimci",
+   "company": "mavisarmal-analitik",
+   "seniority": "mid",
+   "work_mode": "remote",
+   "description": "Mağazalar için talep tahmini modelleri kuracaksın.",
+   "structured": {
+    "title": "Veri Bilimci",
+    "required_skills": [
+     "Python",
+     "Makine öğrenmesi",
+     "SQL",
+     "İstatistik"
+    ],
+    "preferred_skills": [
+     "PyTorch",
+     "Docker"
+    ],
+    "responsibilities": [
+     "Model geliştirme",
+     "Deney tasarımı",
+     "Sonuçları sunma"
+    ],
+    "min_years_experience": 2,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Bilgisayar Mühendisliği",
+     "İstatistik",
+     "Matematik"
+    ]
+   }
+  },
+  {
+   "id": "veri-analisti",
+   "company": "mavisarmal-analitik",
+   "seniority": "junior",
+   "work_mode": "hybrid",
+   "description": "Satış verisini anlaşılır raporlara dönüştüreceksin.",
+   "structured": {
+    "title": "Veri Analisti",
+    "required_skills": [
+     "SQL",
+     "Excel",
+     "Veri görselleştirme"
+    ],
+    "preferred_skills": [
+     "Python",
+     "Power BI"
+    ],
+    "responsibilities": [
+     "Rapor hazırlama",
+     "Veri temizleme",
+     "Gösterge paneli tasarımı"
+    ],
+    "min_years_experience": 1,
+    "education_level": "bachelor",
+    "education_fields": [
+     "İstatistik",
+     "Ekonometri",
+     "Endüstri Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "oyun-gelistirici",
+   "company": "kirpikedi-oyun",
+   "seniority": "junior",
+   "work_mode": "hybrid",
+   "description": "Yeni bulmaca oyunumuzun mekaniklerini kodlayacaksın.",
+   "structured": {
+    "title": "Oyun Geliştirici",
+    "required_skills": [
+     "C#",
+     "Unity"
+    ],
+    "preferred_skills": [
+     "Git",
+     "Blender"
+    ],
+    "responsibilities": [
+     "Oyun mekaniği geliştirme",
+     "Prototip hazırlama",
+     "Hata giderme"
+    ],
+    "min_years_experience": 1,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Bilgisayar Mühendisliği",
+     "Yazılım Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "arayuz-tasarimcisi",
+   "company": "kirpikedi-oyun",
+   "seniority": "mid",
+   "work_mode": "remote",
+   "description": "Oyun içi ekranları sade ve keyifli hale getireceksin.",
+   "structured": {
+    "title": "UI/UX Tasarımcısı",
+    "required_skills": [
+     "Figma",
+     "Kullanıcı deneyimi tasarımı",
+     "Prototipleme"
+    ],
+    "preferred_skills": [
+     "Adobe Illustrator",
+     "Kullanıcı araştırması"
+    ],
+    "responsibilities": [
+     "Ekran tasarımı",
+     "Kullanıcı testi",
+     "Tasarım sistemi bakımı"
+    ],
+    "min_years_experience": 2,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Grafik Tasarım",
+     "Endüstriyel Tasarım"
+    ]
+   }
+  },
+  {
+   "id": "operasyon-uzmani",
+   "company": "turnagoz-lojistik",
+   "seniority": "junior",
+   "work_mode": "onsite",
+   "description": "Günlük sevkiyat planını hazırlayıp takip edeceksin.",
+   "structured": {
+    "title": "Lojistik Operasyon Uzmanı",
+    "required_skills": [
+     "Operasyon yönetimi",
+     "Excel",
+     "İletişim"
+    ],
+    "preferred_skills": [
+     "SAP",
+     "İngilizce"
+    ],
+    "responsibilities": [
+     "Sevkiyat planlama",
+     "Taşıyıcı koordinasyonu",
+     "Maliyet takibi"
+    ],
+    "min_years_experience": 1,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Lojistik",
+     "İşletme",
+     "Endüstri Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "tedarik-planlama",
+   "company": "turnagoz-lojistik",
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "description": "Depo stoklarını ve talep planını yöneteceksin.",
+   "structured": {
+    "title": "Tedarik Zinciri Planlama Uzmanı",
+    "required_skills": [
+     "Tedarik zinciri yönetimi",
+     "Excel",
+     "Veri analizi"
+    ],
+    "preferred_skills": [
+     "SAP",
+     "SQL"
+    ],
+    "responsibilities": [
+     "Talep planlama",
+     "Stok takibi",
+     "Tedarikçi görüşmeleri"
+    ],
+    "min_years_experience": 3,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Endüstri Mühendisliği",
+     "Lojistik"
+    ]
+   }
+  },
+  {
+   "id": "depo-sorumlusu",
+   "company": "turnagoz-lojistik",
+   "seniority": "mid",
+   "work_mode": "onsite",
+   "description": "Yirmi kişilik vardiyanın güvenli ve düzenli çalışmasını sağlayacaksın.",
+   "structured": {
+    "title": "Depo Vardiya Sorumlusu",
+    "required_skills": [
+     "Ekip yönetimi",
+     "Stok yönetimi",
+     "İş güvenliği"
+    ],
+    "preferred_skills": [
+     "Excel"
+    ],
+    "responsibilities": [
+     "Vardiya planlama",
+     "Sayım yapma",
+     "Güvenlik denetimi"
+    ],
+    "min_years_experience": 3,
+    "education_level": "high_school",
+    "education_fields": []
+   }
+  },
+  {
+   "id": "kategori-yoneticisi",
+   "company": "lodospazar",
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "description": "Ev dekorasyonu kategorisinin satışını ve çeşitliliğini büyüteceksin.",
+   "structured": {
+    "title": "E-ticaret Kategori Yöneticisi",
+    "required_skills": [
+     "E-ticaret",
+     "Satış",
+     "Veri analizi"
+    ],
+    "preferred_skills": [
+     "Müzakere",
+     "Excel"
+    ],
+    "responsibilities": [
+     "Satıcı ilişkileri",
+     "Fiyat analizi",
+     "Kampanya planlama"
+    ],
+    "min_years_experience": 3,
+    "education_level": "bachelor",
+    "education_fields": [
+     "İşletme",
+     "İktisat"
+    ]
+   }
+  },
+  {
+   "id": "tam-yigin-gelistirici",
+   "company": "lodospazar",
+   "seniority": "mid",
+   "work_mode": "remote",
+   "description": "Satıcı panelimizi uçtan uca geliştireceksin.",
+   "structured": {
+    "title": "Full Stack Geliştirici",
+    "required_skills": [
+     "JavaScript",
+     "Node.js",
+     "React",
+     "MongoDB"
+    ],
+    "preferred_skills": [
+     "TypeScript",
+     "Docker"
+    ],
+    "responsibilities": [
+     "Özellik geliştirme",
+     "API tasarımı",
+     "Kod inceleme"
+    ],
+    "min_years_experience": 2,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Bilgisayar Mühendisliği",
+     "Yazılım Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "seo-uzmani",
+   "company": "lodospazar",
+   "seniority": "junior",
+   "work_mode": "hybrid",
+   "description": "Ürün sayfalarımızın aramalarda daha görünür olmasını sağlayacaksın.",
+   "structured": {
+    "title": "SEO ve İçerik Uzmanı",
+    "required_skills": [
+     "SEO",
+     "İçerik yazarlığı",
+     "Google Analytics"
+    ],
+    "preferred_skills": [
+     "WordPress",
+     "İngilizce"
+    ],
+    "responsibilities": [
+     "Anahtar kelime araştırması",
+     "İçerik üretimi",
+     "Performans raporlama"
+    ],
+    "min_years_experience": 1,
+    "education_level": "bachelor",
+    "education_fields": [
+     "İletişim",
+     "Pazarlama",
+     "Türk Dili ve Edebiyatı"
+    ]
+   }
+  },
+  {
+   "id": "ihracat-uzmani",
+   "company": "yesilzeytin-gida",
+   "seniority": "mid",
+   "work_mode": "onsite",
+   "description": "Avrupa pazarındaki müşterilerimizle siparişten teslimata kadar ilgileneceksin.",
+   "structured": {
+    "title": "İhracat Uzmanı",
+    "required_skills": [
+     "İngilizce",
+     "İhracat",
+     "Satış"
+    ],
+    "preferred_skills": [
+     "Almanca",
+     "Excel"
+    ],
+    "responsibilities": [
+     "Müşteri görüşmeleri",
+     "İhracat belgeleri hazırlama",
+     "Sevkiyat takibi"
+    ],
+    "min_years_experience": 2,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Uluslararası Ticaret",
+     "İşletme"
+    ]
+   }
+  },
+  {
+   "id": "kalite-muhendisi",
+   "company": "yesilzeytin-gida",
+   "seniority": "junior",
+   "work_mode": "onsite",
+   "description": "Üretim hattında kalite ve hijyen kontrollerini yürüteceksin.",
+   "structured": {
+    "title": "Gıda Kalite Mühendisi",
+    "required_skills": [
+     "Kalite kontrol",
+     "Gıda güvenliği",
+     "Raporlama"
+    ],
+    "preferred_skills": [
+     "ISO 22000",
+     "İngilizce"
+    ],
+    "responsibilities": [
+     "Numune analizi",
+     "Denetim hazırlığı",
+     "Süreç iyileştirme"
+    ],
+    "min_years_experience": 1,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Gıda Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "dijital-pazarlama",
+   "company": "firuze-ajans",
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "description": "Yerel markaların reklam kampanyalarını planlayıp ölçeceksin.",
+   "structured": {
+    "title": "Dijital Pazarlama Uzmanı",
+    "required_skills": [
+     "Dijital pazarlama",
+     "Google Ads",
+     "Sosyal medya yönetimi"
+    ],
+    "preferred_skills": [
+     "SEO",
+     "Google Analytics"
+    ],
+    "responsibilities": [
+     "Kampanya yönetimi",
+     "Bütçe takibi",
+     "Müşteriye raporlama"
+    ],
+    "min_years_experience": 2,
+    "education_level": "bachelor",
+    "education_fields": [
+     "İletişim",
+     "Pazarlama",
+     "İşletme"
+    ]
+   }
+  },
+  {
+   "id": "grafik-tasarimci",
+   "company": "firuze-ajans",
+   "seniority": "junior",
+   "work_mode": "hybrid",
+   "description": "Sosyal medya ve basılı işler için özgün tasarımlar hazırlayacaksın.",
+   "structured": {
+    "title": "Grafik Tasarımcı",
+    "required_skills": [
+     "Adobe Photoshop",
+     "Adobe Illustrator",
+     "Grafik tasarım"
+    ],
+    "preferred_skills": [
+     "Video düzenleme",
+     "Figma"
+    ],
+    "responsibilities": [
+     "Görsel hazırlama",
+     "Marka kimliği çalışmaları",
+     "Baskı öncesi kontrol"
+    ],
+    "min_years_experience": 1,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Grafik Tasarım",
+     "Görsel İletişim"
+    ]
+   }
+  },
+  {
+   "id": "muhasebe-uzmani",
+   "company": "cinarkapi-finans",
+   "seniority": "mid",
+   "work_mode": "onsite",
+   "description": "Müşteri şirketlerin aylık kapanış işlemlerini yürüteceksin.",
+   "structured": {
+    "title": "Muhasebe Uzmanı",
+    "required_skills": [
+     "Muhasebe",
+     "Excel",
+     "Vergi mevzuatı"
+    ],
+    "preferred_skills": [
+     "Logo",
+     "SAP"
+    ],
+    "responsibilities": [
+     "Aylık kapanış",
+     "Beyanname hazırlama",
+     "Mutabakat"
+    ],
+    "min_years_experience": 3,
+    "education_level": "bachelor",
+    "education_fields": [
+     "İşletme",
+     "Maliye",
+     "İktisat"
+    ]
+   }
+  },
+  {
+   "id": "finans-analisti",
+   "company": "cinarkapi-finans",
+   "seniority": "junior",
+   "work_mode": "hybrid",
+   "description": "Bütçe ve nakit akışı tabloları hazırlayıp yorumlayacaksın.",
+   "structured": {
+    "title": "Finansal Analist",
+    "required_skills": [
+     "Finansal analiz",
+     "Excel",
+     "Raporlama"
+    ],
+    "preferred_skills": [
+     "Power BI",
+     "İngilizce"
+    ],
+    "responsibilities": [
+     "Bütçe hazırlama",
+     "Nakit akışı analizi",
+     "Sunum hazırlama"
+    ],
+    "min_years_experience": 1,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Finans",
+     "İktisat",
+     "İşletme"
+    ]
+   }
+  },
+  {
+   "id": "hasta-kabul",
+   "company": "selvi-saglik",
+   "seniority": "junior",
+   "work_mode": "onsite",
+   "description": "Hastaları karşılayıp kayıt ve randevu işlemlerini yapacaksın.",
+   "structured": {
+    "title": "Hasta Kabul Görevlisi",
+    "required_skills": [
+     "İletişim",
+     "Müşteri hizmetleri",
+     "Microsoft Office"
+    ],
+    "preferred_skills": [
+     "İngilizce",
+     "Tıbbi sekreterlik"
+    ],
+    "responsibilities": [
+     "Randevu yönetimi",
+     "Kayıt işlemleri",
+     "Hasta yönlendirme"
+    ],
+    "min_years_experience": null,
+    "education_level": "high_school",
+    "education_fields": []
+   }
+  },
+  {
+   "id": "ik-uzmani",
+   "company": "selvi-saglik",
+   "seniority": "mid",
+   "work_mode": "onsite",
+   "description": "Hastanelerimizin işe alım ve eğitim süreçlerini yöneteceksin.",
+   "structured": {
+    "title": "İnsan Kaynakları Uzmanı",
+    "required_skills": [
+     "İşe alım",
+     "İnsan kaynakları yönetimi",
+     "İletişim"
+    ],
+    "preferred_skills": [
+     "Bordro",
+     "Excel"
+    ],
+    "responsibilities": [
+     "Mülakat yapma",
+     "Eğitim planlama",
+     "Personel kayıtları"
+    ],
+    "min_years_experience": 2,
+    "education_level": "bachelor",
+    "education_fields": [
+     "İşletme",
+     "Psikoloji",
+     "Çalışma Ekonomisi"
+    ]
+   }
+  },
+  {
+   "id": "egitim-tasarimcisi",
+   "company": "bilgemese-egitim",
+   "seniority": "mid",
+   "work_mode": "remote",
+   "description": "Çevrimiçi derslerin içeriğini ve etkinliklerini tasarlayacaksın.",
+   "structured": {
+    "title": "Öğretim Tasarımcısı",
+    "required_skills": [
+     "Öğretim tasarımı",
+     "İçerik yazarlığı",
+     "Proje yönetimi"
+    ],
+    "preferred_skills": [
+     "Moodle",
+     "Video düzenleme"
+    ],
+    "responsibilities": [
+     "Ders planlama",
+     "Uzmanlarla çalışma",
+     "Öğrenci geri bildirimi toplama"
+    ],
+    "min_years_experience": 2,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Eğitim Bilimleri",
+     "Bilgisayar ve Öğretim Teknolojileri"
+    ]
+   }
+  },
+  {
+   "id": "proje-muhendisi",
+   "company": "gunestepe-enerji",
+   "seniority": "junior",
+   "work_mode": "onsite",
+   "description": "Çatı sistemlerinin keşif, çizim ve kurulum sürecini takip edeceksin.",
+   "structured": {
+    "title": "Güneş Enerjisi Proje Mühendisi",
+    "required_skills": [
+     "AutoCAD",
+     "Proje yönetimi",
+     "Elektrik tesisatı"
+    ],
+    "preferred_skills": [
+     "PVsyst",
+     "İngilizce"
+    ],
+    "responsibilities": [
+     "Saha keşfi",
+     "Teknik çizim",
+     "Kurulum takibi"
+    ],
+    "min_years_experience": 1,
+    "education_level": "bachelor",
+    "education_fields": [
+     "Elektrik Mühendisliği",
+     "Elektrik-Elektronik Mühendisliği",
+     "Enerji Sistemleri Mühendisliği"
+    ]
+   }
+  },
+  {
+   "id": "santiye-sefi",
+   "company": "taspinar-yapi",
+   "seniority": "senior",
+   "work_mode": "onsite",
+   "description": "Okul projelerinde sahadaki ekibi, takvimi ve güvenliği yöneteceksin.",
+   "structured": {
+    "title": "Şantiye Şefi",
+    "required_skills": [
+     "Şantiye yönetimi",
+     "AutoCAD",
+     "İş güvenliği"
+    ],
+    "preferred_skills": [
+     "Primavera",
+     "Excel"
+    ],
+    "responsibilities": [
+     "Saha yönetimi",
+     "Hakediş hazırlama",
+     "Taşeron koordinasyonu"
+    ],
+    "min_years_experience": 5,
+    "education_level": "bachelor",
+    "education_fields": [
+     "İnşaat Mühendisliği"
+    ]
+   }
+  }
+ ]
+}

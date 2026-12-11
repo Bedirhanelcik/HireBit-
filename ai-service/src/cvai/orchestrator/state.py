@@ -19,6 +19,7 @@ from cvai.agents.job import JobAgent
 from cvai.agents.knowledge import KnowledgeAgent
 from cvai.agents.matching import MatchingAgent
 from cvai.agents.writer import WriterAgent
+from cvai.mcp_client import Tools
 from cvai.provider.gemini import AIProvider, MediaPart, UsageLedger
 
 
@@ -93,6 +94,7 @@ class AgentTeam:
     """The specialists. A missing one removes its capabilities from the menu."""
 
     provider: AIProvider
+    tools: Tools
     job: JobAgent
     matching: MatchingAgent
     writer: WriterAgent
@@ -105,14 +107,15 @@ class AgentTeam:
     def build(
         cls,
         provider: AIProvider,
+        tools: Tools,
         *,
-        matching: MatchingAgent | None = None,
         knowledge: KnowledgeAgent | None = None,
     ) -> "AgentTeam":
         return cls(
             provider=provider,
-            job=JobAgent(provider),
-            matching=matching or MatchingAgent(),
+            tools=tools,
+            job=JobAgent(provider, tools),
+            matching=MatchingAgent(tools),
             writer=WriterAgent(provider),
             critic=CriticAgent(provider),
             advisor=AdvisorAgent(provider),
@@ -121,10 +124,18 @@ class AgentTeam:
         )
 
 
+@dataclass(frozen=True)
+class UploadedFile:
+    filename: str
+    content_base64: str
+
+
 @dataclass
 class RunContext:
     team: AgentTeam
     ledger: UsageLedger = field(default_factory=UsageLedger)
-    #: The posting as a picture. Kept out of the state so that a stored
-    #: checkpoint never carries an upload.
+    #: Uploads are kept out of the state so that a stored checkpoint never
+    #: carries one. Keys: "resume", "job".
+    files: dict[str, UploadedFile] = field(default_factory=dict)
+    #: The posting as a picture.
     job_image: MediaPart | None = None

@@ -10,10 +10,15 @@ import pytest
 from fastapi.testclient import TestClient
 
 from cvai.api.main import create_app
+from tests.fixtures.team import TOOLS
 from cvai.capabilities import ALL_CAPABILITIES
+from tests.fixtures.team import TOOLS
 from cvai.config import CvaiSettings
+from tests.fixtures.team import TOOLS
 from cvai.orchestrator.router import RoutingDecisionOut
+from tests.fixtures.team import TOOLS
 from cvai.provider.errors import QuotaExhausted
+from tests.fixtures.team import TOOLS
 
 TOKEN = "test-service-token"
 
@@ -59,7 +64,7 @@ def build(provider=None, token: str | None = TOKEN) -> TestClient:
     )
     # include_rag=False: the retrieval app has its own 467 tests and mounting
     # it here would make these assertions depend on its startup.
-    app = create_app(settings=settings, provider=provider, include_rag=False)
+    app = create_app(settings=settings, provider=provider, include_rag=False, tools=TOOLS)
     return TestClient(app)
 
 

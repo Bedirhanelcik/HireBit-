@@ -19,8 +19,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from cvai.api.main import create_app
+from tests.fixtures.team import TOOLS
 from cvai.config import CvaiSettings
+from tests.fixtures.team import TOOLS
 from cvai.provider.errors import QuotaExhausted
+from tests.fixtures.team import TOOLS
 from cvai.resume.contracts import (
     ContactInfo,
     DocumentClassification,
@@ -29,8 +32,10 @@ from cvai.resume.contracts import (
     SkillMention,
     StructuredResume,
 )
+from tests.fixtures.team import TOOLS
 from cvai.scoring.ats import verify_score
 from tests.fixtures.documents import RESUME_LINES, make_docx, make_pdf
+from tests.fixtures.team import TOOLS
 
 TOKEN = "test-service-token"
 
@@ -149,7 +154,7 @@ def build(provider=None, token: str | None = TOKEN) -> TestClient:
         gemini_api_key=None,
         _env_file=None,
     )
-    app = create_app(settings=settings, provider=provider, include_rag=False)
+    app = create_app(settings=settings, provider=provider, include_rag=False, tools=TOOLS)
     return TestClient(app)
 
 

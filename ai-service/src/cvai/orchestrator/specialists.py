@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Callable
-from dataclasses import fields
 from typing import Any, TypeVar
 
 from langgraph.graph import END, START, StateGraph
@@ -22,12 +21,13 @@ from cvai.capabilities import REGISTRY, Agent, Capability
 from cvai.contracts.interview import ConfirmedCompetency, InterviewAnswer
 from cvai.contracts.job import StructuredJob
 from cvai.contracts.writing import CriticIssue, CriticReport, DraftResume, Fact, WrittenResume
+from cvai.mcp_client import ToolFailed
 from cvai.observability import RunRecorder
 from cvai.orchestrator.state import Results, RunContext, Task, WriterState
 from cvai.provider.errors import AIError, ProviderMisconfigured, QuotaExhausted
 from cvai.resume.contracts import ContactInfo, StructuredResume
-from cvai.scoring.ats import Factor, score_resume
-from cvai.scoring.match import MatchScore, SkillMatch, SkillStatus
+from cvai.scoring.ats import score_resume
+from cvai.scoring.match import MatchScore, SkillStatus
 from cvai.scoring.skills import states_skill
 
 logger = logging.getLogger(__name__)
@@ -73,8 +73,11 @@ def attempt(agent: Agent, call: Callable[[], T], recorder: RunRecorder) -> T:
             # Asking again immediately only spends more of the same quota.
             raise AgentFailed(exc.code, exc.message) from exc
         except Exception as exc:  # noqa: BLE001 - the boundary described above
-            code = exc.code if isinstance(exc, AIError) else "unexpected"
-            message = exc.message if isinstance(exc, AIError) else "That step could not be completed."
+            code, message = "unexpected", "That step could not be completed."
+            if isinstance(exc, AIError):
+                code, message = exc.code, exc.message
+            elif isinstance(exc, ToolFailed):
+                code = "tool_unavailable"
             # The type only: an exception text can quote the resume.
             logger.warning("%s agent failed (attempt %s): %s", agent.value, number, type(exc).__name__)
             if number == MAX_ATTEMPTS:
@@ -168,17 +171,32 @@ def _job_of(task: Task | WriterState) -> StructuredJob | None:
 
 def _match_of(task: Task | WriterState) -> MatchScore | None:
     data = task["outputs"].get(Capability.SKILL_MATCHING.value)
-    if not data:
-        return None
-    values = {f.name: data[f.name] for f in fields(MatchScore)}
-    values["factors"] = [Factor(**f) for f in data["factors"]]
-    values["skills"] = [
-        SkillMatch(**{**s, "status": SkillStatus(s["status"])}) for s in data["skills"]
-    ]
-    return MatchScore(**values)
+    return MatchScore.from_dict(data) if data else None
 
 
 # --- handlers -----------------------------------------------------------------
+
+
+def _document_text(
+    kind: str, agent: Agent, capability: Capability, context: RunContext, recorder: RunRecorder
+) -> str | None:
+    """The text of an uploaded file, read by the `parse_resume`/`parse_job` tool."""
+    file = context.files.get(kind)
+    if file is None:
+        return None
+    tool = f"parse_{kind}"
+    with recorder.timed(
+        agent=agent, action="read_file", capability=capability, tool=tool
+    ) as tracked:
+        document = context.team.tools.call(
+            tool, filename=file.filename, content_base64=file.content_base64
+        )
+        if error := document.get("error"):
+            tracked.status = "empty"
+            tracked.detail = f"Not readable ({error['code']})."
+            raise NotUsable(error["code"], error["message"])
+        tracked.detail = f"{document['word_count']} words, {document['page_count']} page(s)."
+    return document["text"]
 
 
 def run_resume(task: Task, context: RunContext, recorder: RunRecorder) -> dict[str, Any]:
@@ -192,10 +210,20 @@ def run_resume(task: Task, context: RunContext, recorder: RunRecorder) -> dict[s
         ) as tracked:
             score = score_resume(resume)
             tracked.detail = "Used the saved structure."
-        return {"is_resume": True, "structured": resume.model_dump(), "ats": score.as_dict()}
+        return {
+            "is_resume": True,
+            "structured": resume.model_dump(),
+            "ats": score.as_dict(),
+            "text": given.get("text"),
+        }
 
+    text = given.get("text") or _document_text(
+        "resume", Agent.RESUME, Capability.RESUME_ANALYSIS, context, recorder
+    )
+    if not text:
+        raise NotUsable("empty_document", "There is no text to read in that resume.")
     result = analyze_resume(
-        given["text"],
+        text,
         provider=context.team.provider,
         explain=Capability.RESUME_ANALYSIS.value in task["selected"],
         ledger=context.ledger,
@@ -203,7 +231,7 @@ def run_resume(task: Task, context: RunContext, recorder: RunRecorder) -> dict[s
     )
     if not result["is_resume"]:
         raise NotUsable("not_a_resume", str(result["reason"] or "That document is not a resume."))
-    return result
+    return {**result, "text": text}
 
 
 def run_job(task: Task, context: RunContext, recorder: RunRecorder) -> dict[str, Any]:
@@ -217,9 +245,17 @@ def run_job(task: Task, context: RunContext, recorder: RunRecorder) -> dict[str,
             capability=Capability.JOB_ANALYSIS,
             detail="Used the saved structure.",
         )
+    elif given.get("job_id"):
+        found = context.team.job.find(job_id=given["job_id"], recorder=recorder)
+        if not found:
+            raise NotUsable("job_not_found", "That posting is not listed any more.")
+        job = found[0].structured
     else:
+        text = given.get("text") or _document_text(
+            "job", Agent.JOB, Capability.JOB_ANALYSIS, context, recorder
+        )
         job = context.team.job.parse(
-            given.get("text"), image=context.job_image, ledger=context.ledger, recorder=recorder
+            text, image=context.job_image, ledger=context.ledger, recorder=recorder
         )
     if not job.is_job_posting:
         raise NotUsable("not_a_job_posting", job.rejection_reason or "That is not a job posting.")
@@ -232,9 +268,48 @@ def run_matching(task: Task, context: RunContext, recorder: RunRecorder) -> dict
     return context.team.matching.match(
         _resume_of(task),
         job,
-        raw_text=(task["inputs"].get("resume") or {}).get("text"),
+        raw_text=task["outputs"][Capability.RESUME_ANALYSIS.value].get("text"),
         recorder=recorder,
     ).as_dict()
+
+
+def run_job_search(task: Task, context: RunContext, recorder: RunRecorder) -> dict[str, Any]:
+    """With a resume, every posting ranked by fit. Without one, a word search."""
+    team = context.team
+    resume_output = task["outputs"].get(Capability.RESUME_ANALYSIS.value)
+    if not resume_output:
+        # "Show me jobs" shares no word with any posting and still means all.
+        listings = team.job.find(task["question"], recorder=recorder)
+        matched = bool(listings)
+        listings = listings or team.job.find(recorder=recorder)
+        if not listings:
+            raise NotUsable("no_jobs_found", "There are no postings yet.")
+        return {
+            "ranked": False,
+            "matched_query": matched,
+            "jobs": [j.model_dump(mode="json") for j in listings],
+        }
+
+    listings = team.job.find(recorder=recorder)
+    if not listings:
+        raise NotUsable("no_jobs_found", "There are no postings yet.")
+    scores = team.matching.rank(
+        _resume_of(task),
+        [j.structured for j in listings],
+        raw_text=resume_output.get("text"),
+        recorder=recorder,
+    )
+    ranked = sorted(zip(scores, listings), key=lambda pair: (-pair[0].score, pair[1].id))
+    return {
+        "ranked": True,
+        "matched_query": False,
+        "jobs": [{**j.model_dump(mode="json"), "match": s.as_dict()} for s, j in ranked],
+    }
+
+
+def run_job_agent(task: Task, context: RunContext, recorder: RunRecorder) -> dict[str, Any]:
+    searching = task["capability"] == Capability.JOB_SEARCH.value
+    return (run_job_search if searching else run_job)(task, context, recorder)
 
 
 def run_knowledge(task: Task, context: RunContext, recorder: RunRecorder) -> dict[str, Any]:

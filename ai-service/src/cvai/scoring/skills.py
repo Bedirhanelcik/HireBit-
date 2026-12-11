@@ -139,6 +139,11 @@ def states_skill(name: str, text: str) -> bool:
     return any(_whole_word(term, normalized) for term in spellings(name) if term)
 
 
+def skill_names() -> list[str]:
+    """The display name of every skill in the synonym list."""
+    return [group[0] for group in _SYNONYMS]
+
+
 def known_skills_in(text: str) -> set[str]:
     """Canonical names of every catalogued skill a text mentions."""
     normalized = normalize_skill(text)

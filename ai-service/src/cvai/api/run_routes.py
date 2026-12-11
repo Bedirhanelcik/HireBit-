@@ -17,9 +17,10 @@ from cvai.capabilities import Capability
 from cvai.contracts.interview import ConfirmedCompetency, InterviewAnswer
 from cvai.contracts.job import StructuredJob
 from cvai.orchestrator.graph import run
+from cvai.orchestrator.state import UploadedFile
 from cvai.provider.gemini import MediaPart
 from cvai.resume.contracts import ContactInfo, StructuredResume
-from cvai.resume.extraction import MAX_BYTES, ExtractionError, extract_document
+from cvai.resume.extraction import MAX_BYTES
 
 router = APIRouter(prefix="/v1", tags=["run"])
 
@@ -53,6 +54,8 @@ class ResumeInput(Document):
 
 class JobInput(Document):
     structured: StructuredJob | None = None
+    #: One of the listings from a job search.
+    job_id: str | None = Field(default=None, max_length=64)
     #: Set for a screenshot of the posting; `content_base64` is then the image.
     image_type: str | None = None
 
@@ -63,8 +66,8 @@ class JobInput(Document):
                 raise ValueError(f"image_type must be one of {', '.join(sorted(IMAGE_TYPES))}")
             if not self.content_base64:
                 raise ValueError("image_type needs content_base64")
-        elif not (self._has_content() or self.structured):
-            raise ValueError("job needs text, structured, an image, or filename with content_base64")
+        elif not (self._has_content() or self.structured or self.job_id):
+            raise ValueError("job needs job_id, text, structured, an image, or filename with content_base64")
         return self
 
 
@@ -123,18 +126,14 @@ def _decode(content: str) -> bytes:
         ) from exc
 
 
-def _read(document: Document) -> str | None:
-    if document.text:
-        return document.text
-    if not (document.filename and document.content_base64):
-        return None
-    try:
-        return extract_document(_decode(document.content_base64), document.filename).text
-    except ExtractionError as exc:
-        raise _bad_request(422, exc.code, exc.message) from exc
-
-
-def _prepare(payload: RunRequest) -> tuple[dict[str, Any], MediaPart | None]:
+def _prepare(
+    payload: RunRequest,
+) -> tuple[dict[str, Any], dict[str, UploadedFile], MediaPart | None]:
+    files = {
+        kind: UploadedFile(document.filename, document.content_base64)
+        for kind, document in (("resume", payload.resume), ("job", payload.job))
+        if document and not document.text and document.filename and document.content_base64
+    }
     inputs: dict[str, Any] = {
         "interview_answers": [a.model_dump(mode="json") for a in payload.interview_answers],
         "confirmed_competencies": [c.model_dump(mode="json") for c in payload.confirmed_competencies],
@@ -143,7 +142,7 @@ def _prepare(payload: RunRequest) -> tuple[dict[str, Any], MediaPart | None]:
     if payload.resume:
         given = payload.resume
         inputs["resume"] = {
-            "text": _read(given),
+            "text": given.text,
             "structured": given.structured.model_dump() if given.structured else None,
         }
 
@@ -151,15 +150,17 @@ def _prepare(payload: RunRequest) -> tuple[dict[str, Any], MediaPart | None]:
     if payload.job:
         given_job = payload.job
         if given_job.image_type and given_job.content_base64:
+            files.pop("job", None)
             image = MediaPart(_decode(given_job.content_base64), given_job.image_type)
         inputs["job"] = {
-            "text": given_job.text if image else _read(given_job),
+            "text": given_job.text,
+            "job_id": given_job.job_id,
             "structured": (
                 given_job.structured.model_dump(mode="json") if given_job.structured else None
             ),
             "has_image": image is not None,
         }
-    return inputs, image
+    return inputs, files, image
 
 
 @router.post("/run", response_model=RunResponse)
@@ -180,12 +181,13 @@ async def run_request(
         )
 
     started = time.perf_counter()
-    inputs, image = await run_in_threadpool(_prepare, payload)
+    inputs, files, image = await run_in_threadpool(_prepare, payload)
     result = await run_in_threadpool(
         run,
         payload.question,
         team=team,
         inputs=inputs,
+        files=files,
         job_image=image,
         user_id=payload.user_id,
         thread_id=payload.thread_id,
