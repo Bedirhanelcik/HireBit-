@@ -3,8 +3,8 @@
  "scoring_version": "match-v2",
  "as_of": "2026-12-01",
  "pairs": 60,
- "labelled_pairs": 0,
- "status": "awaiting_labels",
+ "labelled_pairs": 60,
+ "status": "ok",
  "note": "design_fit is the fit each pair was built to have, not a human rating.",
  "vs_design_fit": {
   "n": 60,
@@ -13,10 +13,10 @@
   "status": "ok"
  },
  "vs_human_mean": {
-  "n": 0,
-  "rho": null,
-  "p_value": null,
-  "status": "awaiting_labels"
+  "n": 60,
+  "rho": 0.7843,
+  "p_value": 1.2425144449550811e-13,
+  "status": "ok"
  },
  "subsets_vs_design_fit": {
   "language=en": {
@@ -81,7 +81,7 @@
  },
  "rater_agreement": {
   "icc_2_1": null,
-  "kappa_quadratic_1_2": null,
+  "kappa_quadratic_1_2": 0.9542,
   "kappa_quadratic_1_3": null,
   "kappa_quadratic_2_3": null
  },
