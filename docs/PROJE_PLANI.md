@@ -265,7 +265,7 @@ Diğer tablolar:
 
 ---
 
-## 5. Hafıza ve öğrenme (Faz 3), dersin Week 12 lab'ına birebir uyumlu
+## 5. Hafıza ve öğrenme (Faz 3), dersin Week 12 lab konularına uyumlu
 
 ### 5.1 Hafıza türleri
 
@@ -345,9 +345,9 @@ Takvim sıkışırsa 8. faz (3D, cila) kesilir. Hafıza, 4 entegrasyon ve ölç�
 
 ---
 
-## 7.5 Ders lab'larıyla birebir eşleşme (hoca kendi desenlerini görmek isteyecek)
+## 7.5 Ders lab'larıyla konu eşleşmesi
 
-Lab notebook'ları `docs/course-labs/` altındadır. Kod, lab'larla aynı API'yi ve isimlendirmeyi kullanır.
+Lab notebook'ları `docs/course-labs/` altındadır. Lab'lardan **başlıklar ve ana konular** esas alınır; kodun birebir kullanılması şart değildir. Öncelik Part 2 rubriğidir (`docs/assignment/`).
 
 | Lab (Week) | Projedeki karşılığı |
 |---|---|
