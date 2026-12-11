@@ -1,0 +1,1177 @@
+[
+ {
+  "id": "p01",
+  "language": "tr",
+  "sector": "software",
+  "structured": {
+   "contact": {
+    "full_name": "Ece Yalınkaya",
+    "email": "ece@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "İstanbul"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Backend Geliştirici",
+     "company": "Kuzeyrüzgârı Yazılım",
+     "start_date": "03/2022",
+     "end_date": "Halen",
+     "bullets": [
+      "Python ve FastAPI ile 12 REST API servisi geliştirdim.",
+      "PostgreSQL sorgularını iyileştirip yanıt süresini %35 kısalttım.",
+      "Git ile kod inceleme sürecini yürüttüm."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Boğaziçi Teknik Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "Bilgisayar Mühendisliği",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Python"
+    },
+    {
+     "name": "FastAPI"
+    },
+    {
+     "name": "REST API"
+    },
+    {
+     "name": "PostgreSQL"
+    },
+    {
+     "name": "Git"
+    },
+    {
+     "name": "Docker"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Ece Yalınkaya\nece@example.com | +90 555 000 00 00 | İstanbul\n\nDENEYİM\nBackend Geliştirici, Kuzeyrüzgârı Yazılım (03/2022 - Halen)\n- Python ve FastAPI ile 12 REST API servisi geliştirdim.\n- PostgreSQL sorgularını iyileştirip yanıt süresini %35 kısalttım.\n- Git ile kod inceleme sürecini yürüttüm.\nEĞİTİM\nBoğaziçi Teknik Üniversitesi, Lisans, Bilgisayar Mühendisliği\nBECERİLER\nPython, FastAPI, REST API, PostgreSQL, Git, Docker"
+ },
+ {
+  "id": "p02",
+  "language": "tr",
+  "sector": "software",
+  "structured": {
+   "contact": {
+    "full_name": "Mert Sarıçam",
+    "email": "mert@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "Ankara"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Frontend Geliştirici",
+     "company": "Pusula Dijital",
+     "start_date": "06/2021",
+     "end_date": "Halen",
+     "bullets": [
+      "React ve TypeScript ile müşteri paneli geliştirdim.",
+      "Sayfa yüklenme süresini 4 saniyeden 1,5 saniyeye indirdim.",
+      "CSS bileşen kütüphanesi kurdum."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Anadolu Bilim Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "Yazılım Mühendisliği",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "JavaScript"
+    },
+    {
+     "name": "TypeScript"
+    },
+    {
+     "name": "React"
+    },
+    {
+     "name": "CSS"
+    },
+    {
+     "name": "Git"
+    },
+    {
+     "name": "Figma"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Mert Sarıçam\nmert@example.com | +90 555 000 00 00 | Ankara\n\nDENEYİM\nFrontend Geliştirici, Pusula Dijital (06/2021 - Halen)\n- React ve TypeScript ile müşteri paneli geliştirdim.\n- Sayfa yüklenme süresini 4 saniyeden 1,5 saniyeye indirdim.\n- CSS bileşen kütüphanesi kurdum.\nEĞİTİM\nAnadolu Bilim Üniversitesi, Lisans, Yazılım Mühendisliği\nBECERİLER\nJavaScript, TypeScript, React, CSS, Git, Figma"
+ },
+ {
+  "id": "p03",
+  "language": "tr",
+  "sector": "software",
+  "structured": {
+   "contact": {
+    "full_name": "Zeynep Akdoğan",
+    "email": "zeynep@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "İzmir"
+   },
+   "summary": null,
+   "experience": [],
+   "education": [
+    {
+     "institution": "Ege Kıyı Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "Bilgisayar Mühendisliği",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [
+    {
+     "name": "Kampüs etkinlik uygulaması",
+     "bullets": [
+      "Python ve Flask ile 300 öğrencinin kullandığı bir uygulama yazdım.",
+      "Git ile 4 kişilik ekipte çalıştım."
+     ]
+    }
+   ],
+   "skills": [
+    {
+     "name": "Python"
+    },
+    {
+     "name": "Git"
+    },
+    {
+     "name": "SQL"
+    },
+    {
+     "name": "HTML"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Zeynep Akdoğan\nzeynep@example.com | +90 555 000 00 00 | İzmir\n\nDENEYİM\nPROJELER\nKampüs etkinlik uygulaması\n- Python ve Flask ile 300 öğrencinin kullandığı bir uygulama yazdım.\n- Git ile 4 kişilik ekipte çalıştım.\nEĞİTİM\nEge Kıyı Üniversitesi, Lisans, Bilgisayar Mühendisliği\nBECERİLER\nPython, Git, SQL, HTML"
+ },
+ {
+  "id": "p04",
+  "language": "tr",
+  "sector": "software",
+  "structured": {
+   "contact": {
+    "full_name": "Kaan Erenoğlu",
+    "email": "kaan@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "İstanbul"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Kıdemli Yazılım Mühendisi",
+     "company": "Demirağ Bankacılık Teknolojileri",
+     "start_date": "01/2016",
+     "end_date": "Halen",
+     "bullets": [
+      "Java ve Spring Boot ile ödeme altyapısını tasarladım.",
+      "Kafka ile günde 2 milyon olayı işleyen akış kurdum.",
+      "6 kişilik ekibe teknik liderlik yaptım."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Marmara Kıyı Üniversitesi",
+     "degree": "Yüksek Lisans",
+     "field_of_study": "Bilgisayar Mühendisliği",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Java"
+    },
+    {
+     "name": "Spring Boot"
+    },
+    {
+     "name": "Kafka"
+    },
+    {
+     "name": "PostgreSQL"
+    },
+    {
+     "name": "Mikroservis mimarisi"
+    },
+    {
+     "name": "Kubernetes"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Kaan Erenoğlu\nkaan@example.com | +90 555 000 00 00 | İstanbul\n\nDENEYİM\nKıdemli Yazılım Mühendisi, Demirağ Bankacılık Teknolojileri (01/2016 - Halen)\n- Java ve Spring Boot ile ödeme altyapısını tasarladım.\n- Kafka ile günde 2 milyon olayı işleyen akış kurdum.\n- 6 kişilik ekibe teknik liderlik yaptım.\nEĞİTİM\nMarmara Kıyı Üniversitesi, Yüksek Lisans, Bilgisayar Mühendisliği\nBECERİLER\nJava, Spring Boot, Kafka, PostgreSQL, Mikroservis mimarisi, Kubernetes"
+ },
+ {
+  "id": "p05",
+  "language": "tr",
+  "sector": "software",
+  "structured": {
+   "contact": {
+    "full_name": "Selin Uçar",
+    "email": "selin@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "Bursa"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Sistem Yöneticisi",
+     "company": "Ilgaz Bulut",
+     "start_date": "02/2020",
+     "end_date": "Halen",
+     "bullets": [
+      "Linux sunucularda Docker ve Kubernetes ile dağıtım yaptım.",
+      "CI/CD hattı kurarak yayın süresini %60 azalttım."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Uludağ Vadisi Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "Bilgisayar Mühendisliği",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Linux"
+    },
+    {
+     "name": "Docker"
+    },
+    {
+     "name": "Kubernetes"
+    },
+    {
+     "name": "CI/CD"
+    },
+    {
+     "name": "Bash"
+    },
+    {
+     "name": "Terraform"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Selin Uçar\nselin@example.com | +90 555 000 00 00 | Bursa\n\nDENEYİM\nSistem Yöneticisi, Ilgaz Bulut (02/2020 - Halen)\n- Linux sunucularda Docker ve Kubernetes ile dağıtım yaptım.\n- CI/CD hattı kurarak yayın süresini %60 azalttım.\nEĞİTİM\nUludağ Vadisi Üniversitesi, Lisans, Bilgisayar Mühendisliği\nBECERİLER\nLinux, Docker, Kubernetes, CI/CD, Bash, Terraform"
+ },
+ {
+  "id": "p06",
+  "language": "tr",
+  "sector": "software",
+  "structured": {
+   "contact": {
+    "full_name": "Deniz Tokgöz",
+    "email": "deniz@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "Eskişehir"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Test Stajyeri",
+     "company": "Mavikanat Yazılım",
+     "start_date": "06/2025",
+     "end_date": "09/2025",
+     "bullets": [
+      "Selenium ile 80 otomatik test senaryosu yazdım.",
+      "SQL ile test verisi hazırladım."
+     ],
+     "is_current": false
+    }
+   ],
+   "education": [
+    {
+     "institution": "Porsuk Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "Matematik Mühendisliği",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Test otomasyonu"
+    },
+    {
+     "name": "Selenium"
+    },
+    {
+     "name": "SQL"
+    },
+    {
+     "name": "Git"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Deniz Tokgöz\ndeniz@example.com | +90 555 000 00 00 | Eskişehir\n\nDENEYİM\nTest Stajyeri, Mavikanat Yazılım (06/2025 - 09/2025)\n- Selenium ile 80 otomatik test senaryosu yazdım.\n- SQL ile test verisi hazırladım.\nEĞİTİM\nPorsuk Üniversitesi, Lisans, Matematik Mühendisliği\nBECERİLER\nTest otomasyonu, Selenium, SQL, Git"
+ },
+ {
+  "id": "p07",
+  "language": "tr",
+  "sector": "data",
+  "structured": {
+   "contact": {
+    "full_name": "Burak Ilıcalı",
+    "email": "burak@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "Ankara"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Veri Bilimci",
+     "company": "Turna Analitik",
+     "start_date": "09/2022",
+     "end_date": "Halen",
+     "bullets": [
+      "Python ve makine öğrenmesi ile müşteri kaybı modeli kurdum; isabet %18 arttı.",
+      "SQL ile 40 milyon satırlık veriyi hazırladım."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Başkent Ova Üniversitesi",
+     "degree": "Yüksek Lisans",
+     "field_of_study": "İstatistik",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Python"
+    },
+    {
+     "name": "Makine öğrenmesi"
+    },
+    {
+     "name": "SQL"
+    },
+    {
+     "name": "İstatistik"
+    },
+    {
+     "name": "Pandas"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Burak Ilıcalı\nburak@example.com | +90 555 000 00 00 | Ankara\n\nDENEYİM\nVeri Bilimci, Turna Analitik (09/2022 - Halen)\n- Python ve makine öğrenmesi ile müşteri kaybı modeli kurdum; isabet %18 arttı.\n- SQL ile 40 milyon satırlık veriyi hazırladım.\nEĞİTİM\nBaşkent Ova Üniversitesi, Yüksek Lisans, İstatistik\nBECERİLER\nPython, Makine öğrenmesi, SQL, İstatistik, Pandas"
+ },
+ {
+  "id": "p08",
+  "language": "tr",
+  "sector": "data",
+  "structured": {
+   "contact": {
+    "full_name": "Elif Karahan",
+    "email": "elif@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "İzmir"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Raporlama Uzmanı",
+     "company": "Ege Perakende",
+     "start_date": "07/2023",
+     "end_date": "Halen",
+     "bullets": [
+      "Excel ve SQL ile haftalık satış raporlarını otomatikleştirdim.",
+      "Power BI ile 5 yönetici panosu hazırladım."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Körfez Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "İşletme",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "SQL"
+    },
+    {
+     "name": "Excel"
+    },
+    {
+     "name": "Power BI"
+    },
+    {
+     "name": "Veri görselleştirme"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Elif Karahan\nelif@example.com | +90 555 000 00 00 | İzmir\n\nDENEYİM\nRaporlama Uzmanı, Ege Perakende (07/2023 - Halen)\n- Excel ve SQL ile haftalık satış raporlarını otomatikleştirdim.\n- Power BI ile 5 yönetici panosu hazırladım.\nEĞİTİM\nKörfez Üniversitesi, Lisans, İşletme\nBECERİLER\nSQL, Excel, Power BI, Veri görselleştirme"
+ },
+ {
+  "id": "p09",
+  "language": "tr",
+  "sector": "marketing",
+  "structured": {
+   "contact": {
+    "full_name": "Aslı Demirbağ",
+    "email": "asli@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "İstanbul"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Sosyal Medya Uzmanı",
+     "company": "Lale Ajans",
+     "start_date": "04/2022",
+     "end_date": "Halen",
+     "bullets": [
+      "Google Ads kampanyalarıyla tıklama maliyetini %22 düşürdüm.",
+      "4 markanın sosyal medya hesaplarını yönettim."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Haliç Kıyısı Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "Halkla İlişkiler",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Dijital pazarlama"
+    },
+    {
+     "name": "Google Ads"
+    },
+    {
+     "name": "Sosyal medya yönetimi"
+    },
+    {
+     "name": "Google Analytics"
+    },
+    {
+     "name": "İçerik yazarlığı"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Aslı Demirbağ\nasli@example.com | +90 555 000 00 00 | İstanbul\n\nDENEYİM\nSosyal Medya Uzmanı, Lale Ajans (04/2022 - Halen)\n- Google Ads kampanyalarıyla tıklama maliyetini %22 düşürdüm.\n- 4 markanın sosyal medya hesaplarını yönettim.\nEĞİTİM\nHaliç Kıyısı Üniversitesi, Lisans, Halkla İlişkiler\nBECERİLER\nDijital pazarlama, Google Ads, Sosyal medya yönetimi, Google Analytics, İçerik yazarlığı"
+ },
+ {
+  "id": "p10",
+  "language": "tr",
+  "sector": "marketing",
+  "structured": {
+   "contact": {
+    "full_name": "Onur Başaran",
+    "email": "onur@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "Antalya"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Grafik Tasarımcı",
+     "company": "Turkuaz Reklam",
+     "start_date": "01/2024",
+     "end_date": "Halen",
+     "bullets": [
+      "Adobe Photoshop ve Illustrator ile 120 kampanya görseli hazırladım."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Akdeniz Meslek Yüksekokulu",
+     "degree": "Ön Lisans",
+     "field_of_study": "Grafik Tasarım",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Adobe Photoshop"
+    },
+    {
+     "name": "Adobe Illustrator"
+    },
+    {
+     "name": "Grafik tasarım"
+    },
+    {
+     "name": "Figma"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Onur Başaran\nonur@example.com | +90 555 000 00 00 | Antalya\n\nDENEYİM\nGrafik Tasarımcı, Turkuaz Reklam (01/2024 - Halen)\n- Adobe Photoshop ve Illustrator ile 120 kampanya görseli hazırladım.\nEĞİTİM\nAkdeniz Meslek Yüksekokulu, Ön Lisans, Grafik Tasarım\nBECERİLER\nAdobe Photoshop, Adobe Illustrator, Grafik tasarım, Figma"
+ },
+ {
+  "id": "p11",
+  "language": "tr",
+  "sector": "finance",
+  "structured": {
+   "contact": {
+    "full_name": "Gizem Ateşoğlu",
+    "email": "gizem@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "Ankara"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Muhasebe Uzmanı",
+     "company": "Kırlangıç Mali Müşavirlik",
+     "start_date": "05/2020",
+     "end_date": "Halen",
+     "bullets": [
+      "Aylık 60 firmanın beyannamelerini hazırladım.",
+      "Excel makrolarıyla mutabakat süresini yarıya indirdim."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Başkent Ova Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "İktisat",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Muhasebe"
+    },
+    {
+     "name": "Excel"
+    },
+    {
+     "name": "Vergi mevzuatı"
+    },
+    {
+     "name": "Logo Tiger"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Gizem Ateşoğlu\ngizem@example.com | +90 555 000 00 00 | Ankara\n\nDENEYİM\nMuhasebe Uzmanı, Kırlangıç Mali Müşavirlik (05/2020 - Halen)\n- Aylık 60 firmanın beyannamelerini hazırladım.\n- Excel makrolarıyla mutabakat süresini yarıya indirdim.\nEĞİTİM\nBaşkent Ova Üniversitesi, Lisans, İktisat\nBECERİLER\nMuhasebe, Excel, Vergi mevzuatı, Logo Tiger"
+ },
+ {
+  "id": "p12",
+  "language": "tr",
+  "sector": "finance",
+  "structured": {
+   "contact": {
+    "full_name": "Tolga Erdem",
+    "email": "tolga@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "İstanbul"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Finans Stajyeri",
+     "company": "Sedir Yatırım",
+     "start_date": "06/2025",
+     "end_date": "09/2025",
+     "bullets": [
+      "Excel ile şirket değerleme tabloları hazırladım.",
+      "Haftalık piyasa raporu yazdım."
+     ],
+     "is_current": false
+    }
+   ],
+   "education": [
+    {
+     "institution": "Haliç Kıyısı Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "İşletme",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Finansal analiz"
+    },
+    {
+     "name": "Excel"
+    },
+    {
+     "name": "Raporlama"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Tolga Erdem\ntolga@example.com | +90 555 000 00 00 | İstanbul\n\nDENEYİM\nFinans Stajyeri, Sedir Yatırım (06/2025 - 09/2025)\n- Excel ile şirket değerleme tabloları hazırladım.\n- Haftalık piyasa raporu yazdım.\nEĞİTİM\nHaliç Kıyısı Üniversitesi, Lisans, İşletme\nBECERİLER\nFinansal analiz, Excel, Raporlama"
+ },
+ {
+  "id": "p13",
+  "language": "tr",
+  "sector": "health_admin",
+  "structured": {
+   "contact": {
+    "full_name": "Merve Kılınç",
+    "email": "merve@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "Konya"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Hasta Danışmanı",
+     "company": "Şifa Vadisi Hastanesi",
+     "start_date": "03/2023",
+     "end_date": "Halen",
+     "bullets": [
+      "Günde 80 hastanın kayıt ve randevu işlemlerini yürüttüm.",
+      "Microsoft Office ile aylık raporlar hazırladım."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Selçuk Ovası Meslek Yüksekokulu",
+     "degree": "Ön Lisans",
+     "field_of_study": "Tıbbi Dokümantasyon",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "İletişim"
+    },
+    {
+     "name": "Müşteri hizmetleri"
+    },
+    {
+     "name": "Microsoft Office"
+    },
+    {
+     "name": "Hasta kayıt sistemleri"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Merve Kılınç\nmerve@example.com | +90 555 000 00 00 | Konya\n\nDENEYİM\nHasta Danışmanı, Şifa Vadisi Hastanesi (03/2023 - Halen)\n- Günde 80 hastanın kayıt ve randevu işlemlerini yürüttüm.\n- Microsoft Office ile aylık raporlar hazırladım.\nEĞİTİM\nSelçuk Ovası Meslek Yüksekokulu, Ön Lisans, Tıbbi Dokümantasyon\nBECERİLER\nİletişim, Müşteri hizmetleri, Microsoft Office, Hasta kayıt sistemleri"
+ },
+ {
+  "id": "p14",
+  "language": "tr",
+  "sector": "hr",
+  "structured": {
+   "contact": {
+    "full_name": "Cansu Yılmazer",
+    "email": "cansu@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "İzmir"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "İşe Alım Uzmanı",
+     "company": "Kardelen Danışmanlık",
+     "start_date": "02/2021",
+     "end_date": "Halen",
+     "bullets": [
+      "Yılda 150 işe alım sürecini yönettim.",
+      "Mülakat formlarını standartlaştırdım."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Körfez Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "Psikoloji",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "İşe alım"
+    },
+    {
+     "name": "İnsan kaynakları yönetimi"
+    },
+    {
+     "name": "İletişim"
+    },
+    {
+     "name": "Mülakat teknikleri"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Cansu Yılmazer\ncansu@example.com | +90 555 000 00 00 | İzmir\n\nDENEYİM\nİşe Alım Uzmanı, Kardelen Danışmanlık (02/2021 - Halen)\n- Yılda 150 işe alım sürecini yönettim.\n- Mülakat formlarını standartlaştırdım.\nEĞİTİM\nKörfez Üniversitesi, Lisans, Psikoloji\nBECERİLER\nİşe alım, İnsan kaynakları yönetimi, İletişim, Mülakat teknikleri"
+ },
+ {
+  "id": "p15",
+  "language": "tr",
+  "sector": "logistics",
+  "structured": {
+   "contact": {
+    "full_name": "Emre Kuşçu",
+    "email": "emre@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "Mersin"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Operasyon Sorumlusu",
+     "company": "Martı Lojistik",
+     "start_date": "01/2022",
+     "end_date": "Halen",
+     "bullets": [
+      "Günlük 200 sevkiyatın planlamasını yaptım.",
+      "Excel ile stok takibini düzenleyip hata oranını %30 azalttım."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Mersin Liman Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "Lojistik Yönetimi",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Operasyon yönetimi"
+    },
+    {
+     "name": "Excel"
+    },
+    {
+     "name": "İletişim"
+    },
+    {
+     "name": "Stok yönetimi"
+    },
+    {
+     "name": "Tedarik zinciri yönetimi"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Emre Kuşçu\nemre@example.com | +90 555 000 00 00 | Mersin\n\nDENEYİM\nOperasyon Sorumlusu, Martı Lojistik (01/2022 - Halen)\n- Günlük 200 sevkiyatın planlamasını yaptım.\n- Excel ile stok takibini düzenleyip hata oranını %30 azalttım.\nEĞİTİM\nMersin Liman Üniversitesi, Lisans, Lojistik Yönetimi\nBECERİLER\nOperasyon yönetimi, Excel, İletişim, Stok yönetimi, Tedarik zinciri yönetimi"
+ },
+ {
+  "id": "p16",
+  "language": "tr",
+  "sector": "engineering",
+  "structured": {
+   "contact": {
+    "full_name": "Hakan Özbilen",
+    "email": "hakan@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "Kayseri"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Saha Mühendisi",
+     "company": "Yapıtaşı İnşaat",
+     "start_date": "04/2015",
+     "end_date": "Halen",
+     "bullets": [
+      "AutoCAD ile 3 konut projesinin uygulama çizimlerini yönettim.",
+      "İş güvenliği denetimlerinde kaza sayısını sıfıra indirdim.",
+      "45 kişilik ekibi koordine ettim."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Erciyes Eteği Üniversitesi",
+     "degree": "Lisans",
+     "field_of_study": "İnşaat Mühendisliği",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Şantiye yönetimi"
+    },
+    {
+     "name": "AutoCAD"
+    },
+    {
+     "name": "İş güvenliği"
+    },
+    {
+     "name": "Proje yönetimi"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "Türkçe",
+    "İngilizce"
+   ]
+  },
+  "text": "Hakan Özbilen\nhakan@example.com | +90 555 000 00 00 | Kayseri\n\nDENEYİM\nSaha Mühendisi, Yapıtaşı İnşaat (04/2015 - Halen)\n- AutoCAD ile 3 konut projesinin uygulama çizimlerini yönettim.\n- İş güvenliği denetimlerinde kaza sayısını sıfıra indirdim.\n- 45 kişilik ekibi koordine ettim.\nEĞİTİM\nErciyes Eteği Üniversitesi, Lisans, İnşaat Mühendisliği\nBECERİLER\nŞantiye yönetimi, AutoCAD, İş güvenliği, Proje yönetimi"
+ },
+ {
+  "id": "p17",
+  "language": "en",
+  "sector": "software",
+  "structured": {
+   "contact": {
+    "full_name": "Alex Morrow",
+    "email": "alex@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "İstanbul"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Software Engineer",
+     "company": "Bluefin Labs",
+     "start_date": "01/2021",
+     "end_date": "Present",
+     "bullets": [
+      "Built REST APIs in Python and FastAPI serving 1 million requests a day.",
+      "Cut PostgreSQL query time by 40%."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Northshore Technical University",
+     "degree": "Bachelor",
+     "field_of_study": "Computer Science",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Python"
+    },
+    {
+     "name": "FastAPI"
+    },
+    {
+     "name": "REST API"
+    },
+    {
+     "name": "PostgreSQL"
+    },
+    {
+     "name": "Git"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "English",
+    "Turkish"
+   ]
+  },
+  "text": "Alex Morrow\nalex@example.com | +90 555 000 00 00 | İstanbul\n\nEXPERIENCE\nSoftware Engineer, Bluefin Labs (01/2021 - Present)\n- Built REST APIs in Python and FastAPI serving 1 million requests a day.\n- Cut PostgreSQL query time by 40%.\nEDUCATION\nNorthshore Technical University, Bachelor, Computer Science\nSKILLS\nPython, FastAPI, REST API, PostgreSQL, Git"
+ },
+ {
+  "id": "p18",
+  "language": "en",
+  "sector": "marketing",
+  "structured": {
+   "contact": {
+    "full_name": "Jordan Pike",
+    "email": "jordan@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "İzmir"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Crestline Media",
+     "start_date": "05/2022",
+     "end_date": "Present",
+     "bullets": [
+      "Ran Google Ads campaigns that lowered cost per click by 25%.",
+      "Grew social media followers by 40% in a year."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Westbay University",
+     "degree": "Bachelor",
+     "field_of_study": "Marketing",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Digital marketing"
+    },
+    {
+     "name": "Google Ads"
+    },
+    {
+     "name": "Social media management"
+    },
+    {
+     "name": "Google Analytics"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "English",
+    "Turkish"
+   ]
+  },
+  "text": "Jordan Pike\njordan@example.com | +90 555 000 00 00 | İzmir\n\nEXPERIENCE\nDigital Marketing Specialist, Crestline Media (05/2022 - Present)\n- Ran Google Ads campaigns that lowered cost per click by 25%.\n- Grew social media followers by 40% in a year.\nEDUCATION\nWestbay University, Bachelor, Marketing\nSKILLS\nDigital marketing, Google Ads, Social media management, Google Analytics"
+ },
+ {
+  "id": "p19",
+  "language": "en",
+  "sector": "data",
+  "structured": {
+   "contact": {
+    "full_name": "Sam Ellery",
+    "email": "sam@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "Ankara"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Data Analyst",
+     "company": "Quarry Insights",
+     "start_date": "08/2023",
+     "end_date": "Present",
+     "bullets": [
+      "Automated weekly reports with SQL and Excel.",
+      "Built 6 dashboards in Tableau."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Highfield University",
+     "degree": "Master",
+     "field_of_study": "Statistics",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "SQL"
+    },
+    {
+     "name": "Excel"
+    },
+    {
+     "name": "Data visualization"
+    },
+    {
+     "name": "Tableau"
+    },
+    {
+     "name": "Python"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "English",
+    "Turkish"
+   ]
+  },
+  "text": "Sam Ellery\nsam@example.com | +90 555 000 00 00 | Ankara\n\nEXPERIENCE\nData Analyst, Quarry Insights (08/2023 - Present)\n- Automated weekly reports with SQL and Excel.\n- Built 6 dashboards in Tableau.\nEDUCATION\nHighfield University, Master, Statistics\nSKILLS\nSQL, Excel, Data visualization, Tableau, Python"
+ },
+ {
+  "id": "p20",
+  "language": "en",
+  "sector": "finance",
+  "structured": {
+   "contact": {
+    "full_name": "Robin Hale",
+    "email": "robin@example.com",
+    "phone": "+90 555 000 00 00",
+    "location": "İstanbul"
+   },
+   "summary": null,
+   "experience": [
+    {
+     "title": "Accountant",
+     "company": "Ledgerline Partners",
+     "start_date": "03/2020",
+     "end_date": "Present",
+     "bullets": [
+      "Prepared monthly tax filings for 50 clients.",
+      "Reduced reconciliation time by half with Excel macros."
+     ],
+     "is_current": true
+    }
+   ],
+   "education": [
+    {
+     "institution": "Riverside University",
+     "degree": "Bachelor",
+     "field_of_study": "Economics",
+     "start_date": null,
+     "end_date": null
+    }
+   ],
+   "projects": [],
+   "skills": [
+    {
+     "name": "Accounting"
+    },
+    {
+     "name": "Excel"
+    },
+    {
+     "name": "Tax law"
+    },
+    {
+     "name": "Financial reporting"
+    }
+   ],
+   "certifications": [],
+   "languages": [
+    "English",
+    "Turkish"
+   ]
+  },
+  "text": "Robin Hale\nrobin@example.com | +90 555 000 00 00 | İstanbul\n\nEXPERIENCE\nAccountant, Ledgerline Partners (03/2020 - Present)\n- Prepared monthly tax filings for 50 clients.\n- Reduced reconciliation time by half with Excel macros.\nEDUCATION\nRiverside University, Bachelor, Economics\nSKILLS\nAccounting, Excel, Tax law, Financial reporting"
+ }
+]

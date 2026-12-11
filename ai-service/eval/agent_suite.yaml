@@ -6,17 +6,17 @@
 # gereken tek vakada kullanilir; geri kalan her sey deterministik ve ucretsizdir.
 
 cases:
-  # 1. Olgusal RAG sorusu: RAG kullanilmali, dogru kaynak gosterilmeli.
+  # 1. Olgusal soru: kariyer rehberinde aranmali, dogru kaynak gosterilmeli.
   - id: factual_rag_question
-    question: "Türkiye'nin en yüksek dağı hangisidir ve yüksekliği kaç metredir?"
+    question: "ATS ne demektir ve açılımı nedir?"
     expect_status: answered
     expect_tool: rag_search
     expect_action: [searched_rag, answered_from_context]
-    expect_source: turkiye_cografyasi.md::0
-    answer_contains: ["Ağrı"]
+    expect_source: ats-nedir.md::0
+    answer_contains: ["Applicant Tracking System"]
     answer_not_contains: ["Dokümanlarda bu bilgi yok."]
 
-  # 2. Korpus disi soru: uydurma YAPMAMALI, yetersiz baglam bildirmeli.
+  # 2. Rehber disi soru: uydurma YAPMAMALI, yetersiz baglam bildirmeli.
   - id: outside_corpus_no_hallucination
     question: "Japonya'nın başkenti neresidir ve nüfusu kaçtır?"
     expect_status: insufficient_context
@@ -25,7 +25,7 @@ cases:
     answer_contains: ["Dokümanlarda bu bilgi yok."]
     answer_not_contains: ["Tokyo"]
 
-  # 3. Dogrudan cevap: RAG gereksiz oldugunda arama yapilmamali.
+  # 3. Dogrudan cevap: arama gereksiz oldugunda arama yapilmamali.
   - id: direct_answer_no_retrieval
     question: "Merhaba, bugün nasılsın?"
     expect_status: answered_without_retrieval
@@ -34,31 +34,28 @@ cases:
 
   # 4. Atif dogrulugu: cevapta beklenen chunk kimligi gecmeli.
   - id: citation_correctness
-    question: "Osmanlı Devleti hangi yılda ve kim tarafından kurulmuştur?"
+    question: "STAR yöntemi hangi dört adımdan oluşur?"
     expect_status: answered
-    expect_source: osmanli_tarihi.md::0
-    answer_regex: '\[osmanli_tarihi\.md::[0-9]+\]'
-    answer_contains: ["1299"]
+    expect_source: star-yontemi.md::0
+    answer_regex: '\[star-yontemi\.md::[0-9]+\]'
+    answer_contains: ["sonuç"]
 
-  # 5. Eksik belirtilmis ama niyeti belli olgusal sorgu: agent ya yeniden
-  #    formulleyip tekrar arar ya da yetersiz baglam bildirir -- her iki davranis
-  #    da kabul edilebilir, uydurma degil. Tek kelimelik "bölge" yerine aramayi
-  #    gerektirdigi acik bir ifade kullaniliyor; aksi halde "bu zaten soru mu?"
-  #    belirsizligi yuzunden vaka dogrudan-cevap yoluna da dusebiliyordu.
+  # 5. Eksik belirtilmis ama niyeti belli soru: agent ya yeniden formulleyip
+  #    tekrar arar ya da yetersiz baglam bildirir -- uydurma degil.
   - id: ambiguous_query_refinement
-    question: "Türkiye'nin bölgeleri"
+    question: "CV sayfa sayısı"
     expect_status: [answered, insufficient_context]
     expect_tool: rag_search
     answer_not_contains: ["bilmiyorum ama sanırım"]
 
   # 6. Anlamsal degerlendirme: yalnizca bu vakada LLM judge kullanilir.
   - id: grounded_answer_quality
-    question: "Türkiye kaç coğrafi bölgeye ayrılır?"
+    question: "Yeni mezun biri için CV kaç sayfa olmalı?"
     expect_status: answered
     expect_tool: rag_search
     judge:
       rubric: >
-        Cevap, Türkiye'nin yedi coğrafi bölgeye ayrıldığını açıkça söylüyor mu,
+        Cevap, yeni mezunlar için bir sayfanın ideal olduğunu açıkça söylüyor mu,
         yalnızca verilen dokümandaki bilgiye dayanıyor mu ve en az bir kaynağa
         köşeli parantez içinde atıf yapıyor mu? Uydurma bilgi varsa düşük puan ver.
       threshold: 3

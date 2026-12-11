@@ -7,3 +7,4 @@ data/chroma/
 .pytest_cache/
 *.egg-info/
 data/cache/
+eval/cache/

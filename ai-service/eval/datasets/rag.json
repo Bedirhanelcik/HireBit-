@@ -1,0 +1,356 @@
+[
+ {
+  "id": "q01",
+  "question": "ATS sistemi CV'yi nasıl okur?",
+  "relevant": [
+   "ats-nedir.md"
+  ]
+ },
+ {
+  "id": "q02",
+  "question": "Applicant tracking system ne demek?",
+  "relevant": [
+   "ats-nedir.md"
+  ]
+ },
+ {
+  "id": "q03",
+  "question": "ATS için hangi dosya türü daha güvenli, PDF mi Word mü?",
+  "relevant": [
+   "ats-dosya-bicimi.md"
+  ]
+ },
+ {
+  "id": "q04",
+  "question": "CV'de tablo ve sütun kullanmak ATS'yi bozar mı?",
+  "relevant": [
+   "ats-dosya-bicimi.md"
+  ]
+ },
+ {
+  "id": "q05",
+  "question": "İlandaki anahtar kelimeleri CV'ye nasıl yerleştiririm?",
+  "relevant": [
+   "ats-anahtar-kelime.md",
+   "ilana-gore-uyarlama.md"
+  ]
+ },
+ {
+  "id": "q06",
+  "question": "Aynı kelimeyi çok tekrar etmek puanı artırır mı?",
+  "relevant": [
+   "keyword-doldurma.md"
+  ]
+ },
+ {
+  "id": "q07",
+  "question": "Beceriler bölümünü nasıl gruplamalıyım?",
+  "relevant": [
+   "beceriler-bolumu.md"
+  ]
+ },
+ {
+  "id": "q08",
+  "question": "CV ne işe yarar, kim okur?",
+  "relevant": [
+   "cv-temelleri.md"
+  ]
+ },
+ {
+  "id": "q09",
+  "question": "Deneyim maddelerini hangi fiillerle başlatmalıyım?",
+  "relevant": [
+   "deneyim-maddeleri.md"
+  ]
+ },
+ {
+  "id": "q10",
+  "question": "Yapay zekâ ile CV yazarken nelere dikkat etmeliyim?",
+  "relevant": [
+   "durust-cv.md"
+  ]
+ },
+ {
+  "id": "q11",
+  "question": "Eğitim bölümüne not ortalamasını yazmalı mıyım?",
+  "relevant": [
+   "egitim-bolumu.md"
+  ]
+ },
+ {
+  "id": "q12",
+  "question": "Eşleşme puanı 60 çıktıysa bu ne anlama gelir?",
+  "relevant": [
+   "eslesme-puani.md"
+  ]
+ },
+ {
+  "id": "q13",
+  "question": "Gönüllü çalışmalarımı CV'ye eklemeli miyim?",
+  "relevant": [
+   "gonulluluk.md"
+  ]
+ },
+ {
+  "id": "q14",
+  "question": "CV'mi her ilana göre değiştirmem gerekir mi?",
+  "relevant": [
+   "ilana-gore-uyarlama.md"
+  ]
+ },
+ {
+  "id": "q15",
+  "question": "Bir iş ilanında zorunlu ve tercih edilen şartları nasıl ayırırım?",
+  "relevant": [
+   "ilan-okuma.md"
+  ]
+ },
+ {
+  "id": "q16",
+  "question": "CV'ye doğum tarihi ve medeni hal yazılır mı?",
+  "relevant": [
+   "iletisim-bilgileri.md",
+   "kisisel-veri.md"
+  ]
+ },
+ {
+  "id": "q17",
+  "question": "Hiç iş deneyimim yok, ilk CV'mi nasıl yazarım?",
+  "relevant": [
+   "ilk-cv-deneyimsiz.md"
+  ]
+ },
+ {
+  "id": "q18",
+  "question": "İki yıl çalışmadım, bu boşluğu nasıl anlatırım?",
+  "relevant": [
+   "kariyer-boslugu.md"
+  ]
+ },
+ {
+  "id": "q19",
+  "question": "Muhasebeden yazılıma geçiyorum, CV'mi nasıl düzenlemeliyim?",
+  "relevant": [
+   "kariyer-degisikligi.md"
+  ]
+ },
+ {
+  "id": "q20",
+  "question": "CV'deki kişisel verilerim nasıl korunur?",
+  "relevant": [
+   "kisisel-veri.md"
+  ]
+ },
+ {
+  "id": "q21",
+  "question": "Mülakattan önce nasıl hazırlanmalıyım?",
+  "relevant": [
+   "mulakat-hazirligi.md"
+  ]
+ },
+ {
+  "id": "q22",
+  "question": "Ölçülebilir başarıya örnek verir misin?",
+  "relevant": [
+   "olculebilir-basari.md"
+  ]
+ },
+ {
+  "id": "q23",
+  "question": "Ön yazı kaç paragraf olmalı?",
+  "relevant": [
+   "on-yazi.md"
+  ]
+ },
+ {
+  "id": "q24",
+  "question": "CV özeti kaç cümle olmalı?",
+  "relevant": [
+   "ozet-bolumu.md"
+  ]
+ },
+ {
+  "id": "q25",
+  "question": "Okul projelerimi nasıl anlatmalıyım?",
+  "relevant": [
+   "projeler-bolumu.md"
+  ]
+ },
+ {
+  "id": "q26",
+  "question": "Finans sektöründe hangi beceriler aranıyor?",
+  "relevant": [
+   "sektor-finans.md"
+  ]
+ },
+ {
+  "id": "q27",
+  "question": "İnsan kaynakları uzmanı olmak için hangi beceriler gerekli?",
+  "relevant": [
+   "sektor-ik-egitim.md"
+  ]
+ },
+ {
+  "id": "q28",
+  "question": "Lojistik ve tedarik zincirinde hangi beceriler önemli?",
+  "relevant": [
+   "sektor-lojistik.md"
+  ]
+ },
+ {
+  "id": "q29",
+  "question": "Üretim mühendisi CV'sinde neler öne çıkmalı?",
+  "relevant": [
+   "sektor-muhendislik-saha.md"
+  ]
+ },
+ {
+  "id": "q30",
+  "question": "Dijital pazarlama için hangi araçları bilmeliyim?",
+  "relevant": [
+   "sektor-pazarlama.md"
+  ]
+ },
+ {
+  "id": "q31",
+  "question": "Hastanede idari bir iş için hangi beceriler aranır?",
+  "relevant": [
+   "sektor-saglik-idari.md"
+  ]
+ },
+ {
+  "id": "q32",
+  "question": "Satış ve müşteri hizmetlerinde neler önemlidir?",
+  "relevant": [
+   "sektor-satis-musteri.md"
+  ]
+ },
+ {
+  "id": "q33",
+  "question": "Grafik tasarımcı portfolyosu CV'de nasıl gösterilir?",
+  "relevant": [
+   "sektor-tasarim.md"
+  ]
+ },
+ {
+  "id": "q34",
+  "question": "Veri analisti olmak için hangi araçlar gerekiyor?",
+  "relevant": [
+   "sektor-veri.md"
+  ]
+ },
+ {
+  "id": "q35",
+  "question": "Yazılım geliştirici ilanlarında en çok hangi beceriler isteniyor?",
+  "relevant": [
+   "sektor-yazilim.md"
+  ]
+ },
+ {
+  "id": "q36",
+  "question": "Sertifikalar CV'de nereye yazılır?",
+  "relevant": [
+   "sertifika-ve-diller.md"
+  ]
+ },
+ {
+  "id": "q37",
+  "question": "Yabancı dil seviyemi nasıl belirtmeliyim?",
+  "relevant": [
+   "sertifika-ve-diller.md"
+  ]
+ },
+ {
+  "id": "q38",
+  "question": "CV'de en sık yapılan hatalar neler?",
+  "relevant": [
+   "sik-hatalar.md"
+  ]
+ },
+ {
+  "id": "q39",
+  "question": "Staj başvurusunda CV nasıl olmalı?",
+  "relevant": [
+   "staj-basvurusu.md"
+  ]
+ },
+ {
+  "id": "q40",
+  "question": "STAR yöntemiyle bir deneyimi nasıl anlatırım?",
+  "relevant": [
+   "star-yontemi.md"
+  ]
+ },
+ {
+  "id": "q41",
+  "question": "CV bir sayfa mı iki sayfa mı olmalı?",
+  "relevant": [
+   "uzunluk-ve-duzen.md"
+  ]
+ },
+ {
+  "id": "q42",
+  "question": "İletişim becerimi CV'de nasıl kanıtlarım?",
+  "relevant": [
+   "yetkinlik-iletisim.md"
+  ]
+ },
+ {
+  "id": "q43",
+  "question": "Liderlik deneyimimi nasıl gösterebilirim?",
+  "relevant": [
+   "yetkinlik-liderlik.md"
+  ]
+ },
+ {
+  "id": "q44",
+  "question": "Problem çözme becerisini örnekle nasıl anlatırım?",
+  "relevant": [
+   "yetkinlik-problem-cozme.md"
+  ]
+ },
+ {
+  "id": "q45",
+  "question": "Takım çalışmasını CV'de nasıl gösteririm?",
+  "relevant": [
+   "yetkinlik-takim.md"
+  ]
+ },
+ {
+  "id": "q46",
+  "question": "Yeni şeyleri hızlı öğrendiğimi nasıl gösteririm?",
+  "relevant": [
+   "yetkinlik-uyum.md"
+  ]
+ },
+ {
+  "id": "q47",
+  "question": "İşe alımda önyargı nasıl azaltılır?",
+  "relevant": [
+   "adil-ise-alim.md"
+  ]
+ },
+ {
+  "id": "q48",
+  "question": "How do ATS systems rank resumes?",
+  "relevant": [
+   "ats-nedir.md",
+   "eslesme-puani.md"
+  ]
+ },
+ {
+  "id": "q49",
+  "question": "Should I put a photo on my CV?",
+  "relevant": [
+   "iletisim-bilgileri.md",
+   "kisisel-veri.md"
+  ]
+ },
+ {
+  "id": "q50",
+  "question": "What should a cover letter include?",
+  "relevant": [
+   "on-yazi.md"
+  ]
+ }
+]

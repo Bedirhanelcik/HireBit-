@@ -17,7 +17,7 @@ Durum: ✅ çalışıyor · ⏳ sonraki faz
 | Guardrails: kod denetimi + LLM-as-a-Judge + insan onayı | W12, 43 | Critic önce kodla, sonra LLM ile bakar; yetkinlikleri kullanıcı onaylar | ✅ |
 | "Define Interfaces, Not Vibes" | W12, 47 | Ajanlar arası bütün veri Pydantic şemalı | ✅ |
 | Tam iz kaydı, token ve deneme sayısı | W12, 47 ve 52 | `RunRecorder`, `UsageLedger` | ✅ |
-| Bileşen ve uçtan uca değerlendirme | W12, 41 | Ajan testleri + `/v1/run` senaryoları; istatistik Faz 4 | ⏳ |
+| Bileşen ve uçtan uca değerlendirme | W12, 41 | Ajan testleri + `/v1/run` senaryoları; Faz 4 ölçümleri `ai-service/scripts/evaluate.py` (yönlendirici, arama, bellek, critic, prompt kapısı, adillik; bootstrap GA + Wilcoxon), sonuçlar `eval/results/`, şekiller `docs/figures/` | ✅ (insan etiketleri bekleniyor) |
 
 ## LangGraph (Week 10)
 

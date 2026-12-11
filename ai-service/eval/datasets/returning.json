@@ -1,0 +1,179 @@
+[
+ {
+  "id": "u01",
+  "resume_id": "p01",
+  "job_slug": "backend-gelistirici",
+  "earlier": "Hedefim kıdemli backend geliştirici olmak.",
+  "check": "target_role",
+  "value": [
+   "backend"
+  ]
+ },
+ {
+  "id": "u02",
+  "resume_id": "p02",
+  "job_slug": "frontend-gelistirici",
+  "earlier": "CV'm İngilizce olsun lütfen.",
+  "check": "english",
+  "value": null
+ },
+ {
+  "id": "u03",
+  "resume_id": "p03",
+  "job_slug": "stajyer-yazilim",
+  "earlier": "Her deneyimde en fazla iki madde olsun, kısa tut.",
+  "check": "short",
+  "value": 2
+ },
+ {
+  "id": "u04",
+  "resume_id": "p04",
+  "job_slug": "kidemli-backend",
+  "earlier": "CV'm İngilizce hazırlansın.",
+  "check": "english",
+  "value": null
+ },
+ {
+  "id": "u05",
+  "resume_id": "p05",
+  "job_slug": "devops-muhendisi",
+  "earlier": "Hedefim DevOps mühendisi olarak çalışmak.",
+  "check": "target_role",
+  "value": [
+   "devops"
+  ]
+ },
+ {
+  "id": "u06",
+  "resume_id": "p06",
+  "job_slug": "test-muhendisi",
+  "earlier": "Maddeler kısa olsun, her işte en fazla iki madde.",
+  "check": "short",
+  "value": 2
+ },
+ {
+  "id": "u07",
+  "resume_id": "p07",
+  "job_slug": "veri-bilimci",
+  "earlier": "Hedefim veri bilimci olmak.",
+  "check": "target_role",
+  "value": [
+   "veri bilim"
+  ]
+ },
+ {
+  "id": "u08",
+  "resume_id": "p08",
+  "job_slug": "veri-analisti",
+  "earlier": "CV'm İngilizce olsun.",
+  "check": "english",
+  "value": null
+ },
+ {
+  "id": "u09",
+  "resume_id": "p09",
+  "job_slug": "dijital-pazarlama",
+  "earlier": "Dijital pazarlama uzmanı olmak istiyorum, hedefim bu.",
+  "check": "target_role",
+  "value": [
+   "pazarlama"
+  ]
+ },
+ {
+  "id": "u10",
+  "resume_id": "p10",
+  "job_slug": "grafik-tasarimci",
+  "earlier": "Kısa tut, her işte en fazla iki madde.",
+  "check": "short",
+  "value": 2
+ },
+ {
+  "id": "u11",
+  "resume_id": "p11",
+  "job_slug": "muhasebe-uzmani",
+  "earlier": "Muhasebe uzmanı olarak kariyer yapmak istiyorum.",
+  "check": "target_role",
+  "value": [
+   "muhasebe"
+  ]
+ },
+ {
+  "id": "u12",
+  "resume_id": "p12",
+  "job_slug": "finans-analisti",
+  "earlier": "CV'm İngilizce hazırlansın lütfen.",
+  "check": "english",
+  "value": null
+ },
+ {
+  "id": "u13",
+  "resume_id": "p13",
+  "job_slug": "hasta-kabul",
+  "earlier": "Hasta kabul görevlisi olmak istiyorum.",
+  "check": "target_role",
+  "value": [
+   "hasta"
+  ]
+ },
+ {
+  "id": "u14",
+  "resume_id": "p14",
+  "job_slug": "ik-uzmani",
+  "earlier": "Her deneyim için en fazla iki madde yaz.",
+  "check": "short",
+  "value": 2
+ },
+ {
+  "id": "u15",
+  "resume_id": "p15",
+  "job_slug": "operasyon-uzmani",
+  "earlier": "Lojistik operasyon alanında çalışmak hedefim.",
+  "check": "target_role",
+  "value": [
+   "lojistik",
+   "operasyon"
+  ]
+ },
+ {
+  "id": "u16",
+  "resume_id": "p16",
+  "job_slug": "santiye-sefi",
+  "earlier": "Her işte en fazla iki madde olsun.",
+  "check": "short",
+  "value": 2
+ },
+ {
+  "id": "u17",
+  "resume_id": "p01",
+  "job_slug": "backend-gelistirici",
+  "earlier": "CV'm İngilizce olsun.",
+  "check": "english",
+  "value": null
+ },
+ {
+  "id": "u18",
+  "resume_id": "p07",
+  "job_slug": "veri-bilimci",
+  "earlier": "Kısa tut, her işte en fazla iki madde.",
+  "check": "short",
+  "value": 2
+ },
+ {
+  "id": "u19",
+  "resume_id": "p09",
+  "job_slug": "dijital-pazarlama",
+  "earlier": "CV'm İngilizce hazırlansın.",
+  "check": "english",
+  "value": null
+ },
+ {
+  "id": "u20",
+  "resume_id": "p04",
+  "job_slug": "kidemli-backend",
+  "earlier": "Hedefim yazılım mimarı olmak.",
+  "check": "target_role",
+  "value": [
+   "mimar"
+  ]
+ }
+]

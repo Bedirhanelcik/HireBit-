@@ -30,12 +30,12 @@ from cvai.knowledge.contracts import NO_CONTEXT_MESSAGE, Passage
 SUITE_PATH = Path(__file__).resolve().parent.parent / "eval" / "agent_suite.yaml"
 
 
-def _passage(chunk_id="turkiye_cografyasi.md::0", rank=1):
+def _passage(chunk_id="ats-nedir.md::0", rank=1):
     return Passage(
         chunk_id=chunk_id,
         source_file=chunk_id.split("::")[0],
         page_number=None,
-        text="Ağrı Dağı 5137 metredir.",
+        text="ATS, Applicant Tracking System kısaltmasıdır.",
         rank=rank,
         score=1.0 / rank,
     )
@@ -52,7 +52,7 @@ def _tool_call(query="Türkiye en yüksek dağ", found=1):
     )
 
 
-def _answered_result(answer="Ağrı Dağı, 5137 metre [turkiye_cografyasi.md::0]."):
+def _answered_result(answer="ATS, Applicant Tracking System [ats-nedir.md::0]."):
     return AgentResult(
         answer=answer,
         status=AgentStatus.ANSWERED,
@@ -95,7 +95,7 @@ def _direct_result():
 
 def _refined_result():
     return AgentResult(
-        answer="Yedi bölge [turkiye_cografyasi.md::0].",
+        answer="Başvuru takip sistemi [ats-nedir.md::0].",
         status=AgentStatus.ANSWERED,
         sources=[_passage()],
         steps=[
@@ -169,9 +169,9 @@ def test_observation_contains_every_observable_field():
     assert "tools_used: [rag_search]" in observation
     assert "search_queries: [Türkiye en yüksek dağ]" in observation
     assert "[searched_rag]" in observation
-    assert "sources: [turkiye_cografyasi.md::0]" in observation
-    assert "source_files: [turkiye_cografyasi.md]" in observation
-    assert "answer: Ağrı Dağı" in observation
+    assert "sources: [ats-nedir.md::0]" in observation
+    assert "source_files: [ats-nedir.md]" in observation
+    assert "answer: ATS, Applicant" in observation
 
 
 def test_observation_distinguishes_answered_from_answered_without_retrieval():
@@ -204,8 +204,8 @@ def test_factual_rag_case_passes():
         expect_status="answered",
         expect_tool="rag_search",
         expect_action=["searched_rag", "answered_from_context"],
-        expect_source="turkiye_cografyasi.md::0",
-        answer_contains=["Ağrı"],
+        expect_source="ats-nedir.md::0",
+        answer_contains=["Applicant"],
         answer_not_contains=[NO_CONTEXT_MESSAGE],
     )
     agent = FakeAgent(_answered_result())
@@ -316,11 +316,11 @@ def test_citation_regex_is_checked_against_the_answer():
     case = AgentCase(
         id="cite",
         question="Soru?",
-        answer_regex=r"\[turkiye_cografyasi\.md::[0-9]+\]",
+        answer_regex=r"\[ats-nedir\.md::[0-9]+\]",
     )
 
     assert _run(evaluate_agent_case(FakeAgent(_answered_result()), case)).passed
-    uncited = _answered_result(answer="Ağrı Dağı 5137 metredir.")
+    uncited = _answered_result(answer="ATS bir başvuru takip sistemidir.")
     assert not _run(evaluate_agent_case(FakeAgent(uncited), case)).passed
 
 
