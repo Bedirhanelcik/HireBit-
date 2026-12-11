@@ -14,7 +14,7 @@ export async function listSavedResumes(): Promise<SavedResume[]> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("resumes")
-    .select("id, title, created_at, current_version_id")
+    .select("id, title, created_at, current_version_id, source")
     .eq("user_id", user.id)
     .eq("is_archived", false)
     .order("created_at", { ascending: false })
@@ -24,6 +24,7 @@ export async function listSavedResumes(): Promise<SavedResume[]> {
     title: row.title,
     createdAt: row.created_at,
     versionId: row.current_version_id,
+    source: row.source as SavedResume["source"],
   }));
 }
 

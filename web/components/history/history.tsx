@@ -9,7 +9,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
 import { SceneEnter } from "@/components/motion/scene-enter";
-import { PixelButton } from "@/components/pixel/pixel-button";
+import { ApplicationCard } from "@/components/history/application-card";
+import { ResumeCard } from "@/components/history/resume-card";
 import { PixelCard } from "@/components/pixel/pixel-card";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
 import { SceneHeader } from "@/components/scene/scene-header";
@@ -100,40 +101,20 @@ export function History({
                     exit={{ scale: 0.3, rotate: -8, opacity: 0 }}
                     transition={{ duration: 0.45 }}
                   >
-                    <PixelCard innerClassName="flex h-full flex-col gap-4 bg-paper p-5">
-                      <div className="flex items-start gap-3">
-                        <PixelIcon name="cv" size={36} />
-                        <div>
-                          <p className="font-pixel text-xl">{resume.title}</p>
-                          <p className="text-sm text-muted">{date(resume.createdAt)} · Yüklendi</p>
-                        </div>
-                      </div>
-                      <div className="mt-auto flex flex-wrap gap-3">
-                        <PixelButton href="/ats-simulasyonu" size="sm" variant="secondary">
-                          Bu CV ile başvur
-                        </PixelButton>
-                        <PixelButton
-                          size="sm"
-                          variant="danger"
-                          iconLeft="trash"
-                          sound={null}
-                          onClick={() =>
-                            void remove(`/api/ats/resumes/${resume.id}`, () =>
-                              setResumes((list) => list.filter((r) => r.id !== resume.id)),
-                            )
-                          }
-                          aria-label={`${resume.title} CV'sini sil`}
-                        >
-                          Sil
-                        </PixelButton>
-                      </div>
-                    </PixelCard>
+                    <ResumeCard
+                      resume={resume}
+                      onDelete={() =>
+                        void remove(`/api/ats/resumes/${resume.id}`, () =>
+                          setResumes((list) => list.filter((r) => r.id !== resume.id)),
+                        )
+                      }
+                    />
                   </motion.li>
                 ))}
               </AnimatePresence>
             </ul>
           ) : (
-            <Empty>Kayıtlı CV yok. ATS simülasyonunda CV&apos;ni kaydedebilirsin.</Empty>
+            <Empty>Kayıtlı CV yok. ATS simülasyonunda ya da CV oluştururken kaydedebilirsin.</Empty>
           )}
         </Section>
 
@@ -142,15 +123,7 @@ export function History({
             <ul className="space-y-3">
               {applications.map((application) => (
                 <li key={application.id}>
-                  <PixelCard innerClassName="flex items-center justify-between gap-4 bg-paper p-4">
-                    <div className="min-w-0">
-                      <p className="truncate font-pixel text-xl">{application.title}</p>
-                      <p className="text-sm text-muted">
-                        {application.company} · {date(application.createdAt)}
-                      </p>
-                    </div>
-                    <span className="font-pixel text-3xl">{application.score ?? "–"}</span>
-                  </PixelCard>
+                  <ApplicationCard application={application} />
                 </li>
               ))}
             </ul>

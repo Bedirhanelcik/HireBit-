@@ -5,7 +5,7 @@
 
 import { cn } from "@/lib/utils";
 
-const ICONS = {
+export const ICONS = {
   play: [
     "................",
     "....##..........",

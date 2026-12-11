@@ -74,12 +74,13 @@ export function initialState(input: {
   applications: ApplicationSummary[];
   consented: boolean;
   threadId: string;
+  presetResumeId?: string | null;
 }): SimState {
   return {
     phase: "welcome",
     threadId: input.threadId,
     file: null,
-    savedPick: null,
+    savedPick: input.savedResumes.find((r) => r.id === input.presetResumeId) ?? null,
     resume: null,
     jobs: [],
     error: null,

@@ -70,14 +70,16 @@ export function Simulation({
   savedResumes,
   applications,
   consented,
+  presetResumeId = null,
 }: {
   savedResumes: SavedResume[];
   applications: ApplicationSummary[];
   consented: boolean;
+  presetResumeId?: string | null;
 }) {
   const [state, send] = useReducer(
     reduce,
-    { savedResumes, applications, consented, threadId: "" },
+    { savedResumes, applications, consented, threadId: "", presetResumeId },
     initialState,
   );
   const [chat, setChat] = useState<Chat>(null);

@@ -6,6 +6,7 @@ import { SceneEnter } from "@/components/motion/scene-enter";
 import { Mascot } from "@/components/pixel/mascot";
 import { PixelButton } from "@/components/pixel/pixel-button";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
+import { HeroArt } from "@/components/landing/hero-art";
 import { Logo } from "@/components/landing/logo";
 
 function Sparks({ className }: { className: string }) {
@@ -38,7 +39,7 @@ function Door({
   return (
     <SceneEnter className="flex flex-col items-center gap-7 px-6 py-14 text-center sm:py-20" itemClassName="flex w-full justify-center" delay={0.15}>
       <div className="relative">
-        <PixelIcon name={icon} size={128} />
+        {icon === "cv" ? <HeroArt /> : <PixelIcon name={icon} size={128} />}
         <Sparks className="absolute -right-12 -top-6" />
         {icon === "cv" ? <Sparks className="absolute -left-12 top-12 -scale-x-100" /> : null}
       </div>

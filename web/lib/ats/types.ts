@@ -124,4 +124,5 @@ export interface SavedResume {
   title: string;
   createdAt: string;
   versionId: string | null;
+  source?: "created" | "uploaded" | "tailored";
 }

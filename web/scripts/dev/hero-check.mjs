@@ -1,0 +1,13 @@
+import { chromium } from "playwright";
+const [out] = process.argv.slice(2);
+const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = []; p.on("pageerror", e => errs.push(String(e))); p.on("console", m => m.type()==="error" && errs.push(m.text()));
+await p.goto("http://localhost:3100/", { waitUntil: "networkidle" });
+await p.waitForTimeout(3000);
+console.log("voxel:", await p.locator("[data-testid=voxel-cv] canvas").count());
+await p.screenshot({ path: `${out}/hero-3d.png`, clip: { x: 0, y: 0, width: 760, height: 700 } });
+const m = await b.newPage({ viewport: { width: 412, height: 900 } });
+await m.goto("http://localhost:3100/", { waitUntil: "networkidle" });
+console.log("mobile voxel:", await m.locator("[data-testid=voxel-cv]").count());
+console.log(errs.slice(0,5)); await b.close();
