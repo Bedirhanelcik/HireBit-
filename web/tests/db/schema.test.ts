@@ -109,7 +109,7 @@ describe("enums", () => {
       "withdrawn",
     ],
     user_role: ["candidate", "employer"],
-    resume_version_origin: ["manual_edit", "optimization", "tailored", "upload"],
+    resume_version_origin: ["created", "manual_edit", "optimization", "tailored", "upload"],
     document_kind: ["knowledge", "resume_source", "user_upload"],
   };
 
