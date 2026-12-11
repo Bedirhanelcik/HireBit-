@@ -10,7 +10,7 @@ That distinction is the whole design:
   * a hallucinated capability name is dropped;
   * the execution plan is rebuilt from the dependency graph, so a plan that
     ran `skill_matching` before `job_analysis` cannot reach the executor;
-  * `selected` and `rejected` together always cover all ten capabilities, so a
+  * `selected` and `rejected` together always cover every capability, so a
     rejection is a recorded decision rather than an absence.
 
 The result is observable (it is written to `ai_runs`), testable (it is a pure

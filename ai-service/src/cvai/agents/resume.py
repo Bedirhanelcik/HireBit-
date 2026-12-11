@@ -1,6 +1,6 @@
 """The Resume Agent.
 
-Owns `resume_analysis` and `resume_optimization`. Its responsibility is
+Owns `resume_analysis`. Its responsibility is
 EXTRACTION and EXPLANATION, never measurement:
 
     classify   -> is this a resume at all?

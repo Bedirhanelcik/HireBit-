@@ -41,13 +41,16 @@ class TestRegistry:
             "keeping the Python Capability enum and the SQL ai_capability type "
             "in agreement."
         )
-        sql_path = MIGRATIONS / "0007_assistant_observability.sql"
-        assert sql_path.is_file(), f"migration missing: {sql_path}"
-
-        sql = sql_path.read_text(encoding="utf-8")
+        sql = "\n".join(
+            path.read_text(encoding="utf-8") for path in sorted(MIGRATIONS.glob("*.sql"))
+        )
         match = re.search(r"create type public\.ai_capability as enum\s*\(([^)]*)\)", sql)
-        assert match, "ai_capability enum not found in the migration"
+        assert match, "ai_capability enum not found in the migrations"
         in_sql = re.findall(r"'([^']+)'", match.group(1))
+        # Later migrations extend the type one value at a time.
+        in_sql += re.findall(
+            r"alter type public\.ai_capability add value (?:if not exists )?'([^']+)'", sql
+        )
 
         assert sorted(in_sql) == sorted(c.value for c in ALL_CAPABILITIES)
 
@@ -61,7 +64,7 @@ class TestRegistry:
             assert len(spec_.description) > 60, capability
 
     def test_dependency_graph_is_acyclic(self) -> None:
-        # topological_stages raises on a cycle; asking for all ten proves the
+        # topological_stages raises on a cycle; asking for all of them proves the
         # registry as shipped is orderable.
         stages = topological_stages(set(ALL_CAPABILITIES))
         assert sum(len(s) for s in stages) == len(ALL_CAPABILITIES)

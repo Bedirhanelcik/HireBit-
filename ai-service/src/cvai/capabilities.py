@@ -1,6 +1,6 @@
 """The capability registry.
 
-Ten capabilities, owned by five agents. This module is the single source of
+The capabilities and the agents that own them. This module is the single source of
 truth for what the orchestrator may choose from, what each one needs in order
 to run, and which agent executes it.
 
@@ -41,6 +41,8 @@ class Capability(str, Enum):
     CAREER_RECOMMENDATION = "career_recommendation"
     APPLICATION_ANALYSIS = "application_analysis"
     RESUME_OPTIMIZATION = "resume_optimization"
+    COMPETENCY_INTERVIEW = "competency_interview"
+    RESUME_CREATION = "resume_creation"
 
 
 class Agent(str, Enum):
@@ -50,6 +52,11 @@ class Agent(str, Enum):
     MATCHING = "matching"
     CAREER = "career"
     KNOWLEDGE = "knowledge"
+    INTERVIEW = "interview"
+    WRITER = "writer"
+    #: Reviews the Writer. Owns no capability, so it can never be routed to or
+    #: routed around: it runs whenever the Writer does.
+    CRITIC = "critic"
 
 
 class Requirement(str, Enum):
@@ -59,6 +66,8 @@ class Requirement(str, Enum):
     JOB = "job"
     COMPANY = "company"
     APPLICATION = "application"
+    #: Answers from the first-resume interview.
+    INTERVIEW = "interview"
     #: A signed-in account. Guests reach most of the product, but anything
     #: reading saved jobs or application history needs a real user.
     ACCOUNT = "account"
@@ -75,6 +84,9 @@ class CapabilitySpec:
     requires: frozenset[Requirement] = field(default_factory=frozenset)
     #: Capabilities whose output this one consumes.
     depends_on: frozenset[Capability] = field(default_factory=frozenset)
+    #: Runs after these when they are selected, but does not need them. The
+    #: executor adds a missing dependency; it never adds one of these.
+    runs_after: frozenset[Capability] = field(default_factory=frozenset)
 
 
 REGISTRY: dict[Capability, CapabilitySpec] = {
@@ -168,13 +180,38 @@ REGISTRY: dict[Capability, CapabilitySpec] = {
     ),
     Capability.RESUME_OPTIMIZATION: CapabilitySpec(
         capability=Capability.RESUME_OPTIMIZATION,
-        agent=Agent.RESUME,
+        agent=Agent.WRITER,
         description=(
             "Rewrite or restructure the resume to be stronger, optionally targeted at one job. "
             "Choose this only when the user asks for the document to be changed -- not when "
             "they merely ask how good it is."
         ),
         requires=frozenset({Requirement.RESUME}),
+        # The job and the match sharpen the rewrite when a job is attached.
+        # Without one, the resume alone is enough.
+        depends_on=frozenset(
+            {Capability.RESUME_ANALYSIS, Capability.JOB_ANALYSIS, Capability.SKILL_MATCHING}
+        ),
+    ),
+    Capability.COMPETENCY_INTERVIEW: CapabilitySpec(
+        capability=Capability.COMPETENCY_INTERVIEW,
+        agent=Agent.INTERVIEW,
+        description=(
+            "Continue the interview with someone who has no resume yet: propose competencies "
+            "from their answers and ask the next questions. Choose this when the user is "
+            "answering interview questions or wants help discovering what to put in a resume."
+        ),
+        requires=frozenset({Requirement.INTERVIEW}),
+    ),
+    Capability.RESUME_CREATION: CapabilitySpec(
+        capability=Capability.RESUME_CREATION,
+        agent=Agent.WRITER,
+        description=(
+            "Write a first resume from what the user told the interview. Choose this only when "
+            "the user asks for the resume to be produced and has no existing one to improve."
+        ),
+        requires=frozenset({Requirement.INTERVIEW}),
+        runs_after=frozenset({Capability.COMPETENCY_INTERVIEW}),
     ),
 }
 
@@ -205,15 +242,34 @@ def unavailable_capabilities(context: frozenset[Requirement]) -> dict[Capability
 
 
 def upstream_of(capability: Capability) -> frozenset[Capability]:
-    """Every capability this one depends on, directly or through another."""
+    """Every capability that must finish before this one, directly or not."""
     found: set[Capability] = set()
-    pending = list(REGISTRY[capability].depends_on)
+    pending = list(REGISTRY[capability].depends_on | REGISTRY[capability].runs_after)
     while pending:
         current = pending.pop()
         if current not in found:
             found.add(current)
-            pending.extend(REGISTRY[current].depends_on)
+            pending.extend(REGISTRY[current].depends_on | REGISTRY[current].runs_after)
     return frozenset(found)
+
+
+def with_dependencies(
+    selected: set[Capability], context: frozenset[Requirement]
+) -> set[Capability]:
+    """The selection plus every dependency this request can actually run.
+
+    The router reports what it chose; this is what executing that choice takes.
+    Keeping the two apart means the trace can show both without pretending the
+    model asked for a step it did not.
+    """
+    result = set(selected)
+    pending = list(selected)
+    while pending:
+        for dependency in REGISTRY[pending.pop()].depends_on - result:
+            if REGISTRY[dependency].requires <= context:
+                result.add(dependency)
+                pending.append(dependency)
+    return result
 
 
 def topological_stages(selected: set[Capability]) -> list[list[Capability]]:

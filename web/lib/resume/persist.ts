@@ -67,6 +67,8 @@ const REJECTED: AiCapability[] = [
   "career_recommendation",
   "application_analysis",
   "resume_optimization",
+  "competency_interview",
+  "resume_creation",
 ];
 
 export async function persistResumeAnalysis(input: PersistInput): Promise<PersistResult> {

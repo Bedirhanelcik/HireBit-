@@ -17,13 +17,13 @@ from pydantic import BaseModel, Field
 from cvai.knowledge.agent.config import AgentSettings
 from cvai.knowledge.agent.contracts import PassageAssessment, RetrievalDecision
 from cvai.knowledge.contracts import Passage
-from cvai.prompts import load_prompt
 from cvai.knowledge.i18n import (
     CORPUS_LANGUAGE_NAME,
     DEFAULT_LANGUAGE,
     LanguagePack,
     get_language_pack,
 )
+from cvai.prompts import load_prompt
 
 DEFAULT_MAX_OUTPUT_TOKENS = 1024
 # Free tier dakikada 5 istekle sinirli; kisa bir bekleyisle yeniden denemek

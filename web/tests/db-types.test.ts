@@ -33,7 +33,10 @@ function tablesInMigrations(): string[] {
 function enumValuesInMigrations(name: string): string[] {
   const match = sql.match(new RegExp(`create type public\\.${name} as enum\\s*\\(([^)]*)\\)`, "i"));
   if (!match) throw new Error(`enum public.${name} not found in the migrations`);
-  return [...match[1].matchAll(/'([^']+)'/g)].map((m) => m[1]).sort();
+  const added = sql.matchAll(
+    new RegExp(`alter type public\\.${name} add value (?:if not exists )?'([^']+)'`, "gi"),
+  );
+  return [...match[1].matchAll(/'([^']+)'/g), ...added].map((m) => m[1]).sort();
 }
 
 describe("generated types are current", () => {
@@ -69,7 +72,7 @@ describe("generated types are current", () => {
   it("exposes the capability list at runtime, not just as a type", () => {
     // The orchestrator UI renders this list; a type alone would leave it to be
     // retyped by hand somewhere, which is how the two fall out of step.
-    expect(Constants.public.Enums.ai_capability.length).toBe(10);
+    expect(Constants.public.Enums.ai_capability.length).toBe(12);
     expect(AI_CAPABILITIES).toContain("skill_matching");
   });
 
