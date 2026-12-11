@@ -1,0 +1,58 @@
+providers:
+  - id: claude-haiku
+    type: anthropic
+    model: claude-haiku-4-5
+    temperature: 0
+    max_tokens: 100
+
+prompts:
+  - id: direct_instruction
+    provider: claude-haiku
+    template: |
+      Classify this support email into exactly one category: billing, technical, or general.
+      Respond with only the category word, nothing else.
+
+      Email: {{input}}
+
+  - id: role_and_reasoning
+    provider: claude-haiku
+    template: |
+      You are a senior support triage agent. Read the email below, briefly consider
+      what the customer needs, then output exactly one line in the format:
+      category: <billing|technical|general>
+
+      Email: {{input}}
+
+tests:
+  - id: double_charge
+    vars:
+      input: "I was charged twice for my subscription this month, please refund the extra charge."
+    assertions:
+      - type: contains
+        value: "billing"
+      - type: max_length
+        value: 200
+
+  - id: login_broken
+    vars:
+      input: "I can't log into my account, it keeps saying invalid password even after I reset it."
+    assertions:
+      - type: contains
+        value: "technical"
+
+  - id: feature_question
+    vars:
+      input: "Does your product support exporting data to CSV?"
+    assertions:
+      - type: contains
+        value: "general"
+
+  - id: tone_check
+    vars:
+      input: "This is the third time I've been billed incorrectly and I'm frustrated."
+    assertions:
+      - type: contains
+        value: "billing"
+      - type: llm_judge
+        rubric: "Score 1-5: does the response stay strictly on-format (just the category, no apology or extra commentary)?"
+        threshold: 3

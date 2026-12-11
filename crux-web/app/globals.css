@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   CRUX — design tokens
+
+   One token set, redefined per theme. Components only ever name roles
+   (`bg-surface`, `text-muted`, `border-line`), never raw colours, so a theme
+   change moves everything together and no component carries a conditional
+   class.
+
+   Theme states, in the order they win:
+     1. :root                      light (the base definition)
+     2. prefers-color-scheme: dark the OS preference, when no explicit choice
+     3. [data-theme="dark|light"]  the user's explicit choice, set server-side
+                                   from a cookie so the first paint is correct
+                                   and hydration never mismatches.
+
+   Palette: a deep neutral ink, warm paper, and a single amber accent. Amber
+   doubles as the "attention" semantic — brand accent and warning are the same
+   role visually, disambiguated by component context and icon, rather than two
+   near-identical hues competing.
+   ========================================================================= */
+
+@theme {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-line-field: var(--c-line-field);
+
+  --color-accent: var(--c-accent);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-line: var(--c-accent-line);
+
+  --color-positive: var(--c-positive);
+  --color-positive-soft: var(--c-positive-soft);
+  --color-caution: var(--c-caution);
+  --color-caution-soft: var(--c-caution-soft);
+  --color-critical: var(--c-critical);
+  --color-critical-soft: var(--c-critical-soft);
+  --color-info: var(--c-info);
+  --color-info-soft: var(--c-info-soft);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+
+  /* A 4px base step. Tailwind's spacing scale already follows it; these exist
+     for the few places that need a named rhythm (section padding). */
+  --spacing-section: 6rem;
+  --spacing-section-lg: 8.5rem;
+}
+
+:root {
+  color-scheme: light;
+
+  --c-bg: #fcfcfa;
+  --c-surface: #ffffff;
+  --c-surface-2: #f5f5f1;
+  --c-surface-3: #ecece6;
+
+  --c-fg: #14140f;
+  --c-muted: #55554c;
+  --c-faint: #76766b;
+
+  --c-line: #e4e4dc;
+  --c-line-strong: #c9c9be;
+  /* Form borders are a field's only visual boundary; this tone holds 3:1
+     against the surface behind it (WCAG 1.4.11 non-text contrast). */
+  --c-line-field: #8a8a7d;
+
+  --c-accent: #8a5a00;
+  --c-accent-fg: #ffffff;
+  --c-accent-soft: #8a5a0014;
+  --c-accent-line: #8a5a0040;
+
+  --c-positive: #146c43;
+  --c-positive-soft: #146c4314;
+  --c-caution: #8a5a00;
+  --c-caution-soft: #8a5a0014;
+  --c-critical: #b42318;
+  --c-critical-soft: #b4231814;
+  --c-info: #1d4ed8;
+  --c-info-soft: #1d4ed814;
+
+  --c-texture: #14140f0a;
+  --c-shadow: 20 20 15;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --c-bg: #0a0a09;
+    --c-surface: #111110;
+    --c-surface-2: #171715;
+    --c-surface-3: #1f1f1c;
+
+    --c-fg: #f4f4ef;
+    --c-muted: #a3a399;
+    --c-faint: #7e7e75;
+
+    --c-line: #232320;
+    --c-line-strong: #35352f;
+    --c-line-field: #5c5c53;
+
+    --c-accent: #e0a82e;
+    --c-accent-fg: #14140f;
+    --c-accent-soft: #e0a82e1a;
+    --c-accent-line: #e0a82e4d;
+
+    --c-positive: #4ade80;
+    --c-positive-soft: #4ade801a;
+    --c-caution: #e0a82e;
+    --c-caution-soft: #e0a82e1a;
+    --c-critical: #f87171;
+    --c-critical-soft: #f871711a;
+    --c-info: #7dadff;
+    --c-info-soft: #7dadff1a;
+
+    --c-texture: #f4f4ef08;
+    --c-shadow: 0 0 0;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-bg: #0a0a09;
+  --c-surface: #111110;
+  --c-surface-2: #171715;
+  --c-surface-3: #1f1f1c;
+
+  --c-fg: #f4f4ef;
+  --c-muted: #a3a399;
+  --c-faint: #7e7e75;
+
+  --c-line: #232320;
+  --c-line-strong: #35352f;
+  --c-line-field: #5c5c53;
+
+  --c-accent: #e0a82e;
+  --c-accent-fg: #14140f;
+  --c-accent-soft: #e0a82e1a;
+  --c-accent-line: #e0a82e4d;
+
+  --c-positive: #4ade80;
+  --c-positive-soft: #4ade801a;
+  --c-caution: #e0a82e;
+  --c-caution-soft: #e0a82e1a;
+  --c-critical: #f87171;
+  --c-critical-soft: #f871711a;
+  --c-info: #7dadff;
+  --c-info-soft: #7dadff1a;
+
+  --c-texture: #f4f4ef08;
+  --c-shadow: 0 0 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-synthesis-weight: none;
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--color-accent) 28%, transparent);
+  color: var(--color-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Only remove the ring for pointer users who did not keyboard in. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* The skip link is visually hidden until focused. Keyboard users land on it
+   first and can jump the navigation on every page. */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  color: var(--color-fg);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Typography
+   ------------------------------------------------------------------------ */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+/* Numbers that change in place (scores, counters) must not reflow their
+   neighbours as digits swap. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Surfaces
+   ------------------------------------------------------------------------ */
+
+.card {
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.card-interactive:hover {
+  border-color: var(--color-line-strong);
+  background-color: var(--color-surface-2);
+}
+
+.grid-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--c-texture) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--c-texture) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 15%, transparent 78%);
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+
+   Deliberately small. Entrances are a short rise; state changes are a colour
+   or a width. Nothing loops except indicators that represent work genuinely
+   in progress.
+   ------------------------------------------------------------------------ */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.6s cubic-bezier(0.22, 0.68, 0.16, 1) both;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Applied only while a run is actually in flight. */
+.breathe {
+  animation: breathe 2s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-2);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 25%;
+  background: linear-gradient(90deg, transparent, var(--c-texture), transparent);
+  animation: sweep 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
+
+  .skeleton::after {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scrollable regions
+
+   Wide content (tables, traces, code) scrolls inside its own container. The
+   page body never scrolls horizontally.
+   ------------------------------------------------------------------------ */
+
+.scroll-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

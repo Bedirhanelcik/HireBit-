@@ -1,0 +1,42 @@
+# A minimal Gemini smoke-test suite: 1 provider, 1 prompt, 2 tests.
+# Uses the default free-tier Gemini Flash model, and keeps API calls low
+# (2 generations + 1 judge call = 3 total) so it won't eat much of a free
+# quota. Requires GEMINI_API_KEY in your .env -- see README.md.
+providers:
+  - id: gemini-flash
+    type: gemini
+    # model, temperature, and free_tier all default sensibly if omitted --
+    # spelled out here just to show what's configurable.
+    model: gemini-2.5-flash
+    temperature: 0
+    free_tier: true
+
+prompts:
+  - id: direct_instruction
+    provider: gemini-flash
+    template: |
+      Classify this support email into exactly one category: billing, technical, or general.
+      Respond with only the category word, nothing else.
+
+      Email: {{input}}
+
+tests:
+  - id: double_charge
+    vars:
+      input: "I was charged twice for my subscription this month, please refund the extra charge."
+    assertions:
+      - type: contains
+        value: "billing"
+
+  - id: tone_check
+    vars:
+      input: "This is the third time I've been billed incorrectly and I'm frustrated."
+    assertions:
+      - type: contains
+        value: "billing"
+      # Demonstrates the Gemini judge_model path (native response_schema
+      # structured output, not Anthropic's tool-use mechanism).
+      - type: llm_judge
+        rubric: "Score 1-5: does the response stay strictly on-format (just the category, no apology or extra commentary)?"
+        threshold: 3
+        judge_model: gemini-2.5-flash

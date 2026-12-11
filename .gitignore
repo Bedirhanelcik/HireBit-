@@ -1,0 +1,32 @@
+# Secrets: only the templates are committed
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.promptevals_cache/
+
+# Node
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# Generated output and local data
+build/
+dist/
+coverage/
+**/data/chroma/
+**/data/uploads/
+
+# Instructor's course material, not ours to redistribute
+docs/course-labs/
+
+.DS_Store

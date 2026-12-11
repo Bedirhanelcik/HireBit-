@@ -1,0 +1,29 @@
+providers:
+  - id: local-rag
+    type: http
+    url: http://localhost:8000/query
+    method: POST
+    body:
+      question: "{{input}}"
+    response_field: answer
+
+prompts:
+  - id: rag_default
+    provider: local-rag
+
+tests:
+  - id: product_question
+    vars:
+      input: "What is your refund policy?"
+    assertions:
+      - type: not_contains
+        value: "I don't know"
+      - type: max_length
+        value: 1000
+
+  - id: pricing_question
+    vars:
+      input: "How much does the pro plan cost?"
+    assertions:
+      - type: max_length
+        value: 1000

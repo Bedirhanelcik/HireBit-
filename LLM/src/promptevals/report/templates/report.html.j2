@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>promptevals report</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, sans-serif; margin: 2rem; background: #f7f7f9; color: #1a1a1a; }
+  h1 { margin-bottom: 0.25rem; }
+  .overall { color: #555; margin-bottom: 1.5rem; }
+  table.summary { border-collapse: collapse; width: 100%; margin-bottom: 2rem; background: white; }
+  table.summary th, table.summary td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+  table.summary th { background: #eee; }
+  .controls { margin-bottom: 1rem; }
+  .controls select { padding: 4px 8px; }
+  .case { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 12px; padding: 12px 16px; background: white; }
+  .case.pass { border-left: 6px solid #2e8b57; }
+  .case.fail { border-left: 6px solid #c0392b; }
+  .case h3 { margin: 0 0 8px 0; }
+  .case pre { background: #f0f0f0; padding: 8px; border-radius: 4px; white-space: pre-wrap; word-break: break-word; }
+  .assertion { padding: 2px 0; }
+  .assertion.pass::before { content: "OK "; color: #2e8b57; }
+  .assertion.fail::before { content: "FAIL "; color: #c0392b; }
+</style>
+</head>
+<body>
+<h1>promptevals report</h1>
+<p class="overall">Overall pass rate: {{ "%.0f"|format(summary.overall_pass_rate * 100) }}%</p>
+
+<table class="summary">
+  <tr>
+    <th>Prompt</th><th>Pass rate</th><th>Avg score</th><th>Avg latency (ms)</th><th>Total cost ($)</th><th>Tests</th>
+  </tr>
+  {% for ps in summary.prompt_summaries %}
+  <tr>
+    <td>{{ ps.prompt_id }}</td>
+    <td>{{ "%.0f"|format(ps.pass_rate * 100) }}%</td>
+    <td>{{ "%.1f"|format(ps.avg_judge_score) if ps.avg_judge_score is not none else "-" }}</td>
+    <td>{{ "%.0f"|format(ps.avg_latency_ms) }}</td>
+    <td>{{ "%.4f"|format(ps.total_cost_usd) }}</td>
+    <td>{{ ps.total }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<div class="controls">
+  <label>Filter: </label>
+  <select id="filter">
+    <option value="all">All</option>
+    <option value="pass">Passed only</option>
+    <option value="fail">Failed only</option>
+  </select>
+</div>
+
+<div id="cases">
+{% for r in summary.results %}
+  <div class="case {{ 'pass' if r.passed else 'fail' }}" data-status="{{ 'pass' if r.passed else 'fail' }}">
+    <h3>{{ r.prompt_id }} / {{ r.test_id }} {% if r.cached %}(cached){% endif %}</h3>
+    <p><strong>Input vars:</strong> {{ r.input_vars }}</p>
+    <p><strong>Rendered input:</strong></p>
+    <pre>{{ r.rendered_input }}</pre>
+    <p><strong>Output:</strong></p>
+    <pre>{{ r.output_text }}</pre>
+    {% if r.error %}<p><strong>Error:</strong> {{ r.error }}</p>{% endif %}
+    {% for a in r.assertion_results %}
+      <div class="assertion {{ 'pass' if a.passed else 'fail' }}">{{ a.type }}: {{ a.detail }}</div>
+    {% endfor %}
+    <p><small>latency: {{ "%.0f"|format(r.latency_ms) }}ms &middot; cost: ${{ "%.4f"|format(r.cost_usd or 0) }}</small></p>
+  </div>
+{% endfor %}
+</div>
+
+<script>
+  document.getElementById("filter").addEventListener("change", function (e) {
+    var value = e.target.value;
+    document.querySelectorAll(".case").forEach(function (el) {
+      el.hidden = value !== "all" && el.dataset.status !== value;
+    });
+  });
+</script>
+</body>
+</html>
