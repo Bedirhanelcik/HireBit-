@@ -57,8 +57,30 @@ def spearman(x: Sequence[float | None], y: Sequence[float | None]) -> dict[str, 
         "n": len(pairs),
         "rho": round(float(result.statistic), 4),
         "p_value": float(result.pvalue),
+        "ci95": _spearman_ci(np.asarray(a, float), np.asarray(b, float)),
         "status": "ok",
     }
+
+
+def _spearman_ci(
+    a: np.ndarray, b: np.ndarray, *, resamples: int = 2000, level: float = 0.95, seed: int = 7
+) -> list[float] | None:
+    """Percentile bootstrap interval of rho, resampling pairs."""
+    from scipy.stats import spearmanr
+
+    rng = np.random.default_rng(seed)
+    rhos = []
+    for _ in range(resamples):
+        idx = rng.integers(0, a.size, a.size)
+        x, y = a[idx], b[idx]
+        if np.unique(x).size < 2 or np.unique(y).size < 2:
+            continue
+        rhos.append(float(spearmanr(x, y).statistic))
+    if len(rhos) < resamples // 2:
+        return None
+    tail = (1 - level) / 2 * 100
+    low, high = np.percentile(rhos, [tail, 100 - tail])
+    return [round(float(low), 4), round(float(high), 4)]
 
 
 def cohen_kappa(a: Sequence[Any], b: Sequence[Any], *, weights: str | None = None) -> float | None:
