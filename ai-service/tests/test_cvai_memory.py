@@ -86,14 +86,33 @@ class TestSemanticMemory:
 
     @pytest.mark.parametrize(
         "content",
-        ["Diyabet hastası", "Müslüman", "Bir siyasi partiye üye", "E-postası deniz@example.com", "Telefonu 0532 111 22 33"],
+        [
+            "Diyabet hastası",
+            "Kalp hastalığı var",
+            "Müslüman",
+            "Bir siyasi partiye üye",
+            "Hamile olduğu için uzaktan çalışmak istiyor",
+            "Has a chronic illness",
+            "E-postası deniz@example.com",
+            "Telefonu 0532 111 22 33",
+        ],
     )
     def test_sensitive_data_is_refused(self, content: str) -> None:
         memory, _ = memory_graph()
         assert semantic.MemoryAgent.apply(memory.store, USER, [upsert(content)], set()) == []
         assert semantic.load(memory.store, USER) == []
 
-    @pytest.mark.parametrize("content", ["Hastanede çalışmak istiyor", "Sağlık sektörüne geçmek istiyor"])
+    @pytest.mark.parametrize(
+        "content",
+        [
+            "Hastanede çalışmak istiyor",
+            "Sağlık sektörüne geçmek istiyor",
+            "Hasta kabul görevlisi olmak istiyor",
+            "Fizyoterapist olarak çalışmak istiyor",
+            "Dinamik bir ekipte çalışmak istiyor",
+            "Political science okudu",
+        ],
+    )
     def test_a_career_in_health_care_is_not_sensitive(self, content: str) -> None:
         assert semantic.is_allowed(content)
 
@@ -315,3 +334,21 @@ class TestProcedural:
         model = FakeModel(RoutingDecisionOut=routed())
         turn(model, graph, "bu iş bana uygun mu", user=None)
         assert "'bu işe uygun muyum' -> skill_matching" in model.prompts["RoutingDecisionOut"][0]
+
+
+class TestRememberedLanguage:
+    def test_a_remembered_resume_language_wins(self) -> None:
+        from cvai.orchestrator.specialists import resume_language
+
+        memories = [{"category": "preference", "content": "İngilizce CV tercih ediyor"}]
+        assert resume_language("tr", memories) == "English"
+
+    def test_other_memories_leave_the_run_language(self) -> None:
+        from cvai.orchestrator.specialists import resume_language
+
+        memories = [
+            {"category": "skill", "content": "İngilizce B2"},
+            {"category": "preference", "content": "Uzaktan çalışmak istiyor"},
+        ]
+        assert resume_language("tr", memories) == "Turkish"
+        assert resume_language("en", None) == "English"

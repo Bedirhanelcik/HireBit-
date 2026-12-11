@@ -693,6 +693,12 @@ def paired_counts(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def _followed(check: str, value: Any, resume: dict[str, Any]) -> bool:
     text = " ".join(_claims(resume))
     if check == "english":
+        # Sentences only: skill, language and school names stay as written.
+        lines = [resume.get("headline"), resume.get("summary")]
+        for part in ("experience", "projects"):
+            for entry in resume.get(part) or []:
+                lines.extend(entry.get("bullets") or [])
+        text = " ".join(str((line or {}).get("text") or "") for line in lines)
         turkish = sum(text.count(ch) for ch in "çğışöüÇĞİŞÖÜ")
         return len(text) > 0 and turkish / max(1, len(text)) < 0.005
     if check == "short":

@@ -8,6 +8,7 @@ so the failure becomes an outcome that later stages read.
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import Callable
 from typing import Any, TypeVar
 
@@ -358,6 +359,27 @@ def language_name(code: str) -> str:
     return {"tr": "Turkish", "en": "English"}.get(code, "Turkish")
 
 
+_LANGUAGE_WISH = {
+    "English": re.compile(r"ingilizce|english", re.IGNORECASE),
+    "Turkish": re.compile(r"türkçe|turkish", re.IGNORECASE),
+}
+
+
+def resume_language(code: str, memories: list[dict[str, Any]] | None) -> str:
+    """The run's language, unless a remembered preference names the resume's
+    language. Decided by code: a stated wish is followed every time."""
+    for memory in memories or []:
+        if memory.get("category") != "preference":
+            continue
+        text = str(memory.get("content") or "")
+        if "cv" not in text.casefold() and "resume" not in text.casefold() and "özgeçmiş" not in text.casefold():
+            continue
+        for name, pattern in _LANGUAGE_WISH.items():
+            if pattern.search(text):
+                return name
+    return language_name(code)
+
+
 # --- the Writer/Critic loop ---------------------------------------------------
 
 
@@ -410,7 +432,7 @@ def write(state: WriterState, runtime: Runtime[RunContext]) -> dict[str, Any]:
             "request": state["question"],
             "remembered": "\n".join(f"- {m['content']}" for m in state.get("memories") or []),
             "examples": "\n".join(e["example"] for e in state.get("episodes") or []),
-            "language": language_name(state["language"]),
+            "language": resume_language(state["language"], state.get("memories")),
             "previous": DraftResume.model_validate(state["draft"]) if state.get("draft") else None,
             "issues": report.issues if report else None,
             "ledger": context.ledger,

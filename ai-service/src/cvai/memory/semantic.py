@@ -67,15 +67,18 @@ class Memory(BaseModel):
 #: The prompt forbids these; this catches what slips through. Special category
 #: data under KVKK article 6, contact details, and identity numbers.
 _SENSITIVE = re.compile(
-    # Health. Working in health care is a career goal, so the sector itself is not blocked.
-    r"hasta|hastas[ıi]|hastalı|rahatsızlı|sağlık (?:sorun|durum|problem)|tanı kon|ilaç kullan"
-    r"|tedavi gör|engelli|hamile|gebe|depresy|terapi|psikiyatr"
+    # Health, about the person. Words are bounded so that health-care careers
+    # ("hasta kabul görevlisi", "fizyoterapist") and words like "dinamik" pass.
+    r"\b(?:\w+ )?hastas[ıi]\b|\bhastayım|\bhastalı[kğ]|\brahatsızlı[kğ]|sağlık (?:sorun|durum|problem)"
+    r"|tanı kon|ilaç kullan|tedavi gör|\bengelli|\bhamile|\bgebe(?:yim|lik)?\b|\bdepresy|terapiye (?:gid|gör)"
+    r"|psikiyatriste|psikolojik (?:destek|tedavi)"
     # Belief, politics, ethnicity, sexual life, unions, criminal records.
-    r"|din[iı]?|dindar|inancı|namaz|oruç|ateist|müslüman|hristiyan|yahudi|alevi"
-    r"|siyasi|siyaset|partili|partiye üye|etnik|ırkı|cinsel|eşcinsel|sendika|sabıka|hapis|mahkum"
-    r"|health condition|illness|disease|pregnan|disab|religio|politic|union member|ethnic|sexual"
+    r"|\bdin(?:i|im|ine|ini)?\b|\bdindar|inancı|\bnamaz|\boruç|\bateist|\bmüslüman|\bhristiyan|\byahudi|\balevi"
+    r"|siyasi (?:görüş|parti)|siyasete|\bpartili|partiye üye|\betnik|\bırkı|\bcinsel|\beşcinsel|sendika üye|\bsabıka|\bhapis|\bmahkum"
+    r"|health condition|\billness|\bdisease|\bpregnan|\bdisabilit|\bdisabled|\breligio|political (?:view|party|affiliation|belief)"
+    r"|union member|\bethnic|sexual orientation"
     # Identity numbers and contact details.
-    r"|tc kimlik|kimlik no|\d{11}|@|\+?\d[\d\s()-]{8,}\d",
+    r"|tc kimlik|kimlik no|\b\d{11}\b|@|\+?\d[\d\s()-]{8,}\d",
     re.IGNORECASE,
 )
 

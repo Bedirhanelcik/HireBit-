@@ -1,31 +1,31 @@
 {
  "measure": "returning",
- "status": "complete",
+ "status": "quota_exhausted",
  "scenarios": 8,
- "complete": 8,
- "followed_off": 0.25,
- "followed_on": 0.125,
+ "complete": 7,
+ "followed_off": 0.4286,
+ "followed_on": 0.5714,
  "by_check": {
   "english": {
    "off": 0.0,
-   "on": 0.0
+   "on": 0.5
   },
   "short": {
    "off": 0.5,
    "on": 0.5
   },
   "target_role": {
-   "off": 0.3333,
-   "on": 0.0
+   "off": 0.6667,
+   "on": 0.6667
   }
  },
  "wilcoxon_on_vs_off": {
   "promote": false,
   "p_value": null,
-  "mean_baseline": 0.25,
-  "mean_candidate": 0.125,
+  "mean_baseline": 0.42857142857142855,
+  "mean_candidate": 0.5714285714285714,
   "informative_pairs": 1,
-  "cases": 8,
+  "cases": 7,
   "reason": "Too few cases where the versions differ.",
   "status": "ok"
  },
@@ -39,7 +39,7 @@
     "match_after": 94
    },
    "on": {
-    "followed": false,
+    "followed": true,
     "memories_saved": 1,
     "match_after": 94
    }
@@ -55,7 +55,7 @@
    "on": {
     "followed": false,
     "memories_saved": 1,
-    "match_after": 92
+    "match_after": 86
    }
   },
   {
@@ -81,9 +81,9 @@
     "match_after": 92
    },
    "on": {
-    "followed": false,
+    "followed": true,
     "memories_saved": 1,
-    "match_after": 92
+    "match_after": 86
    }
   },
   {
@@ -118,29 +118,19 @@
    "id": "u07",
    "check": "target_role",
    "off": {
-    "followed": false,
+    "followed": true,
     "memories_saved": 1,
     "match_after": 82
    },
    "on": {
-    "followed": false,
+    "followed": true,
     "memories_saved": 1,
     "match_after": 82
    }
   },
   {
    "id": "u08",
-   "check": "english",
-   "off": {
-    "followed": false,
-    "memories_saved": 1,
-    "match_after": 80
-   },
-   "on": {
-    "followed": false,
-    "memories_saved": 1,
-    "match_after": 80
-   }
+   "check": "english"
   }
  ]
 }
