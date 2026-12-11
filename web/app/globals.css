@@ -169,3 +169,12 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* PDF export: the browser's "Save as PDF" prints only the resume. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; box-shadow: none !important; border: 0 !important; }
+}

@@ -19,6 +19,7 @@ import { SceneHeader } from "@/components/scene/scene-header";
 import { factsFrom, reviewMessages, say } from "@/lib/ats/chatbot-rules";
 import { initialState, needsConfirm, reduce } from "@/lib/ats/machine";
 import type { AnalyzedResume, ApplicationSummary, RankedJob, SavedResume } from "@/lib/ats/types";
+import { putHandoff } from "@/lib/cv/handoff";
 import { contactFromResume } from "@/lib/identity/profile-shared";
 import { useReducedMotion } from "@/lib/motion";
 import { playSound } from "@/lib/sound/sound-manager";
@@ -388,6 +389,14 @@ export function Simulation({
                     variant="darkPrimary"
                     icon="sparkle"
                     href={`/cv-olustur/ilana-gore?ilan=${state.current.job.id}`}
+                    onClick={() =>
+                      state.resume &&
+                      putHandoff({
+                        structured: state.resume.structured,
+                        text: state.resume.text,
+                        label: state.resume.fileName ?? "Simülasyondaki CV",
+                      })
+                    }
                   >
                     Bu ilana göre CV&apos;mi iyileştir
                   </PixelButton>

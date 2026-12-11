@@ -459,14 +459,14 @@ isOneToOne: false
                   ]
                 },"resumes": {
                   Row: {
-                    "created_at": string,"current_version_id": string | null,"guest_token": string | null,"id": string,"is_archived": boolean,"source_file_name": string | null,"storage_path": string | null,"title": string,"updated_at": string,"user_id": string | null
+                    "created_at": string,"current_version_id": string | null,"guest_token": string | null,"id": string,"is_archived": boolean,"source": string,"source_file_name": string | null,"storage_path": string | null,"title": string,"updated_at": string,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"current_version_id"?: string | null,"guest_token"?: string | null,"id"?: string,"is_archived"?: boolean,"source_file_name"?: string | null,"storage_path"?: string | null,"title"?: string,"updated_at"?: string,"user_id"?: string | null
+                    "created_at"?: string,"current_version_id"?: string | null,"guest_token"?: string | null,"id"?: string,"is_archived"?: boolean,"source"?: string,"source_file_name"?: string | null,"storage_path"?: string | null,"title"?: string,"updated_at"?: string,"user_id"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"current_version_id"?: string | null,"guest_token"?: string | null,"id"?: string,"is_archived"?: boolean,"source_file_name"?: string | null,"storage_path"?: string | null,"title"?: string,"updated_at"?: string,"user_id"?: string | null
+                    "created_at"?: string,"current_version_id"?: string | null,"guest_token"?: string | null,"id"?: string,"is_archived"?: boolean,"source"?: string,"source_file_name"?: string | null,"storage_path"?: string | null,"title"?: string,"updated_at"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -571,7 +571,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "agent_step_status": "ok"|"empty"|"failed"|"skipped","ai_capability": "resume_analysis"|"job_analysis"|"skill_matching"|"rag_search"|"document_search"|"job_search"|"company_analysis"|"career_recommendation"|"application_analysis"|"resume_optimization"|"competency_interview"|"resume_creation","ai_run_status": "running"|"succeeded"|"failed"|"rejected","application_status": "applied"|"reviewing"|"shortlisted"|"interview"|"offer"|"rejected"|"withdrawn","company_member_role": "owner"|"admin"|"recruiter","conversation_scope": "general"|"job"|"resume","document_kind": "knowledge"|"user_upload"|"resume_source","employment_type": "full_time"|"part_time"|"contract"|"internship"|"temporary","job_status": "draft"|"published"|"closed","message_role": "user"|"assistant","proficiency": "exposure"|"working"|"proficient"|"expert","resume_version_origin": "upload"|"manual_edit"|"optimization"|"tailored","seniority_level": "intern"|"junior"|"mid"|"senior"|"lead"|"principal"|"director","skill_requirement": "required"|"preferred","user_role": "candidate"|"employer","work_mode": "onsite"|"hybrid"|"remote"
+            "agent_step_status": "ok"|"empty"|"failed"|"skipped","ai_capability": "resume_analysis"|"job_analysis"|"skill_matching"|"rag_search"|"document_search"|"job_search"|"company_analysis"|"career_recommendation"|"application_analysis"|"resume_optimization"|"competency_interview"|"resume_creation","ai_run_status": "running"|"succeeded"|"failed"|"rejected","application_status": "applied"|"reviewing"|"shortlisted"|"interview"|"offer"|"rejected"|"withdrawn","company_member_role": "owner"|"admin"|"recruiter","conversation_scope": "general"|"job"|"resume","document_kind": "knowledge"|"user_upload"|"resume_source","employment_type": "full_time"|"part_time"|"contract"|"internship"|"temporary","job_status": "draft"|"published"|"closed","message_role": "user"|"assistant","proficiency": "exposure"|"working"|"proficient"|"expert","resume_version_origin": "upload"|"manual_edit"|"optimization"|"tailored"|"created","seniority_level": "intern"|"junior"|"mid"|"senior"|"lead"|"principal"|"director","skill_requirement": "required"|"preferred","user_role": "candidate"|"employer","work_mode": "onsite"|"hybrid"|"remote"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -687,7 +687,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "agent_step_status": ["ok", "empty", "failed", "skipped"],"ai_capability": ["resume_analysis", "job_analysis", "skill_matching", "rag_search", "document_search", "job_search", "company_analysis", "career_recommendation", "application_analysis", "resume_optimization", "competency_interview", "resume_creation"],"ai_run_status": ["running", "succeeded", "failed", "rejected"],"application_status": ["applied", "reviewing", "shortlisted", "interview", "offer", "rejected", "withdrawn"],"company_member_role": ["owner", "admin", "recruiter"],"conversation_scope": ["general", "job", "resume"],"document_kind": ["knowledge", "user_upload", "resume_source"],"employment_type": ["full_time", "part_time", "contract", "internship", "temporary"],"job_status": ["draft", "published", "closed"],"message_role": ["user", "assistant"],"proficiency": ["exposure", "working", "proficient", "expert"],"resume_version_origin": ["upload", "manual_edit", "optimization", "tailored"],"seniority_level": ["intern", "junior", "mid", "senior", "lead", "principal", "director"],"skill_requirement": ["required", "preferred"],"user_role": ["candidate", "employer"],"work_mode": ["onsite", "hybrid", "remote"]
+            "agent_step_status": ["ok", "empty", "failed", "skipped"],"ai_capability": ["resume_analysis", "job_analysis", "skill_matching", "rag_search", "document_search", "job_search", "company_analysis", "career_recommendation", "application_analysis", "resume_optimization", "competency_interview", "resume_creation"],"ai_run_status": ["running", "succeeded", "failed", "rejected"],"application_status": ["applied", "reviewing", "shortlisted", "interview", "offer", "rejected", "withdrawn"],"company_member_role": ["owner", "admin", "recruiter"],"conversation_scope": ["general", "job", "resume"],"document_kind": ["knowledge", "user_upload", "resume_source"],"employment_type": ["full_time", "part_time", "contract", "internship", "temporary"],"job_status": ["draft", "published", "closed"],"message_role": ["user", "assistant"],"proficiency": ["exposure", "working", "proficient", "expert"],"resume_version_origin": ["upload", "manual_edit", "optimization", "tailored", "created"],"seniority_level": ["intern", "junior", "mid", "senior", "lead", "principal", "director"],"skill_requirement": ["required", "preferred"],"user_role": ["candidate", "employer"],"work_mode": ["onsite", "hybrid", "remote"]
           }
         }
 } as const

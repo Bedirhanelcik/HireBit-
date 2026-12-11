@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
 
   const { data: resume, error } = await supabase
     .from("resumes")
-    .insert({ user_id: user.id, title, source_file_name: fileName, storage_path: storagePath })
+    .insert({ user_id: user.id, title, source: "uploaded", source_file_name: fileName, storage_path: storagePath })
     .select("id")
     .single();
   if (error || !resume) return fail(500, "not_saved", "CV kaydedilemedi.");

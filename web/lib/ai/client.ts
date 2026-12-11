@@ -239,6 +239,9 @@ export async function runAgents(payload: {
   thread_id?: string | null;
   resume?: Record<string, unknown>;
   job?: Record<string, unknown>;
+  interview_answers?: { question: string; answer: string; kind: string }[];
+  confirmed_competencies?: { competency: string; evidence: string }[];
+  contact?: Record<string, string | null>;
   capabilities?: string[];
 }): Promise<AiResult<RunPayload>> {
   return post<RunPayload>("/v1/run", { language: "tr", ...payload });
