@@ -1,0 +1,630 @@
+{
+ "measure": "ats_validity",
+ "scoring_version": "match-v2",
+ "as_of": "2026-12-01",
+ "pairs": 60,
+ "labelled_pairs": 0,
+ "status": "awaiting_labels",
+ "note": "design_fit is the fit each pair was built to have, not a human rating.",
+ "vs_design_fit": {
+  "n": 60,
+  "rho": 0.9208,
+  "p_value": 2.1693978649764426e-25,
+  "status": "ok"
+ },
+ "vs_human_mean": {
+  "n": 0,
+  "rho": null,
+  "p_value": null,
+  "status": "awaiting_labels"
+ },
+ "subsets_vs_design_fit": {
+  "language=en": {
+   "n": 12,
+   "rho": 0.8318,
+   "p_value": 0.0007931163074070445,
+   "status": "ok"
+  },
+  "language=tr": {
+   "n": 48,
+   "rho": 0.9405,
+   "p_value": 3.342626647301525e-23,
+   "status": "ok"
+  }
+ },
+ "score_by_design_fit": {
+  "1": {
+   "n": 20,
+   "mean": 20.95,
+   "std": 7.6052,
+   "ci95": [
+    17.9988,
+    24.2
+   ]
+  },
+  "2": {
+   "n": 3,
+   "mean": 43.0,
+   "std": 18.735,
+   "ci95": [
+    28.0,
+    64.0
+   ]
+  },
+  "3": {
+   "n": 11,
+   "mean": 40.0909,
+   "std": 11.3882,
+   "ci95": [
+    33.9068,
+    46.8182
+   ]
+  },
+  "4": {
+   "n": 6,
+   "mean": 52.3333,
+   "std": 12.8944,
+   "ci95": [
+    42.5,
+    61.0042
+   ]
+  },
+  "5": {
+   "n": 20,
+   "mean": 80.3,
+   "std": 9.4652,
+   "ci95": [
+    76.0487,
+    84.0
+   ]
+  }
+ },
+ "rater_agreement": {
+  "icc_2_1": null,
+  "kappa_quadratic_1_2": null,
+  "kappa_quadratic_1_3": null,
+  "kappa_quadratic_2_3": null
+ },
+ "rows": [
+  {
+   "pair_id": "pair01",
+   "resume_id": "p01",
+   "job_slug": "backend-gelistirici",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 94
+  },
+  {
+   "pair_id": "pair02",
+   "resume_id": "p01",
+   "job_slug": "stajyer-yazilim",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 2,
+   "score": 64
+  },
+  {
+   "pair_id": "pair03",
+   "resume_id": "p01",
+   "job_slug": "muhasebe-uzmani",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 26
+  },
+  {
+   "pair_id": "pair04",
+   "resume_id": "p02",
+   "job_slug": "frontend-gelistirici",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 92
+  },
+  {
+   "pair_id": "pair05",
+   "resume_id": "p02",
+   "job_slug": "tam-yigin-gelistirici",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 4,
+   "score": 62
+  },
+  {
+   "pair_id": "pair06",
+   "resume_id": "p02",
+   "job_slug": "depo-sorumlusu",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 29
+  },
+  {
+   "pair_id": "pair07",
+   "resume_id": "p03",
+   "job_slug": "stajyer-yazilim",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 89
+  },
+  {
+   "pair_id": "pair08",
+   "resume_id": "p03",
+   "job_slug": "backend-gelistirici",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 3,
+   "score": 36
+  },
+  {
+   "pair_id": "pair09",
+   "resume_id": "p03",
+   "job_slug": "kidemli-backend",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 14
+  },
+  {
+   "pair_id": "pair10",
+   "resume_id": "p04",
+   "job_slug": "kidemli-backend",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 92
+  },
+  {
+   "pair_id": "pair11",
+   "resume_id": "p04",
+   "job_slug": "stajyer-yazilim",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 19
+  },
+  {
+   "pair_id": "pair12",
+   "resume_id": "p04",
+   "job_slug": "backend-gelistirici",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 3,
+   "score": 32
+  },
+  {
+   "pair_id": "pair13",
+   "resume_id": "p05",
+   "job_slug": "devops-muhendisi",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 83
+  },
+  {
+   "pair_id": "pair14",
+   "resume_id": "p05",
+   "job_slug": "backend-gelistirici",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 3,
+   "score": 30
+  },
+  {
+   "pair_id": "pair15",
+   "resume_id": "p05",
+   "job_slug": "grafik-tasarimci",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 14
+  },
+  {
+   "pair_id": "pair16",
+   "resume_id": "p06",
+   "job_slug": "test-muhendisi",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 76
+  },
+  {
+   "pair_id": "pair17",
+   "resume_id": "p06",
+   "job_slug": "veri-analisti",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 3,
+   "score": 32
+  },
+  {
+   "pair_id": "pair18",
+   "resume_id": "p06",
+   "job_slug": "santiye-sefi",
+   "sector": "software",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 14
+  },
+  {
+   "pair_id": "pair19",
+   "resume_id": "p07",
+   "job_slug": "veri-bilimci",
+   "sector": "data",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 82
+  },
+  {
+   "pair_id": "pair20",
+   "resume_id": "p07",
+   "job_slug": "veri-analisti",
+   "sector": "data",
+   "language": "tr",
+   "design_fit": 4,
+   "score": 47
+  },
+  {
+   "pair_id": "pair21",
+   "resume_id": "p07",
+   "job_slug": "hasta-kabul",
+   "sector": "data",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 19
+  },
+  {
+   "pair_id": "pair22",
+   "resume_id": "p08",
+   "job_slug": "veri-analisti",
+   "sector": "data",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 80
+  },
+  {
+   "pair_id": "pair23",
+   "resume_id": "p08",
+   "job_slug": "finans-analisti",
+   "sector": "data",
+   "language": "tr",
+   "design_fit": 3,
+   "score": 63
+  },
+  {
+   "pair_id": "pair24",
+   "resume_id": "p08",
+   "job_slug": "oyun-gelistirici",
+   "sector": "data",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 23
+  },
+  {
+   "pair_id": "pair25",
+   "resume_id": "p09",
+   "job_slug": "dijital-pazarlama",
+   "sector": "marketing",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 88
+  },
+  {
+   "pair_id": "pair26",
+   "resume_id": "p09",
+   "job_slug": "seo-uzmani",
+   "sector": "marketing",
+   "language": "tr",
+   "design_fit": 4,
+   "score": 49
+  },
+  {
+   "pair_id": "pair27",
+   "resume_id": "p09",
+   "job_slug": "kidemli-backend",
+   "sector": "marketing",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 25
+  },
+  {
+   "pair_id": "pair28",
+   "resume_id": "p10",
+   "job_slug": "grafik-tasarimci",
+   "sector": "marketing",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 82
+  },
+  {
+   "pair_id": "pair29",
+   "resume_id": "p10",
+   "job_slug": "arayuz-tasarimcisi",
+   "sector": "marketing",
+   "language": "tr",
+   "design_fit": 3,
+   "score": 51
+  },
+  {
+   "pair_id": "pair30",
+   "resume_id": "p10",
+   "job_slug": "muhasebe-uzmani",
+   "sector": "marketing",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 25
+  },
+  {
+   "pair_id": "pair31",
+   "resume_id": "p11",
+   "job_slug": "muhasebe-uzmani",
+   "sector": "finance",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 81
+  },
+  {
+   "pair_id": "pair32",
+   "resume_id": "p11",
+   "job_slug": "finans-analisti",
+   "sector": "finance",
+   "language": "tr",
+   "design_fit": 3,
+   "score": 35
+  },
+  {
+   "pair_id": "pair33",
+   "resume_id": "p11",
+   "job_slug": "frontend-gelistirici",
+   "sector": "finance",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 23
+  },
+  {
+   "pair_id": "pair34",
+   "resume_id": "p12",
+   "job_slug": "finans-analisti",
+   "sector": "finance",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 71
+  },
+  {
+   "pair_id": "pair35",
+   "resume_id": "p12",
+   "job_slug": "muhasebe-uzmani",
+   "sector": "finance",
+   "language": "tr",
+   "design_fit": 3,
+   "score": 33
+  },
+  {
+   "pair_id": "pair36",
+   "resume_id": "p12",
+   "job_slug": "devops-muhendisi",
+   "sector": "finance",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 12
+  },
+  {
+   "pair_id": "pair37",
+   "resume_id": "p13",
+   "job_slug": "hasta-kabul",
+   "sector": "health_admin",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 76
+  },
+  {
+   "pair_id": "pair38",
+   "resume_id": "p13",
+   "job_slug": "musteri-destek",
+   "sector": "health_admin",
+   "language": "tr",
+   "design_fit": 4,
+   "score": 55
+  },
+  {
+   "pair_id": "pair39",
+   "resume_id": "p13",
+   "job_slug": "veri-bilimci",
+   "sector": "health_admin",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 22
+  },
+  {
+   "pair_id": "pair40",
+   "resume_id": "p14",
+   "job_slug": "ik-uzmani",
+   "sector": "hr",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 83
+  },
+  {
+   "pair_id": "pair41",
+   "resume_id": "p14",
+   "job_slug": "egitim-tasarimcisi",
+   "sector": "hr",
+   "language": "tr",
+   "design_fit": 2,
+   "score": 28
+  },
+  {
+   "pair_id": "pair42",
+   "resume_id": "p14",
+   "job_slug": "mobil-gelistirici",
+   "sector": "hr",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 26
+  },
+  {
+   "pair_id": "pair43",
+   "resume_id": "p15",
+   "job_slug": "operasyon-uzmani",
+   "sector": "logistics",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 71
+  },
+  {
+   "pair_id": "pair44",
+   "resume_id": "p15",
+   "job_slug": "tedarik-planlama",
+   "sector": "logistics",
+   "language": "tr",
+   "design_fit": 4,
+   "score": 69
+  },
+  {
+   "pair_id": "pair45",
+   "resume_id": "p15",
+   "job_slug": "grafik-tasarimci",
+   "sector": "logistics",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 14
+  },
+  {
+   "pair_id": "pair46",
+   "resume_id": "p16",
+   "job_slug": "santiye-sefi",
+   "sector": "engineering",
+   "language": "tr",
+   "design_fit": 5,
+   "score": 84
+  },
+  {
+   "pair_id": "pair47",
+   "resume_id": "p16",
+   "job_slug": "proje-muhendisi",
+   "sector": "engineering",
+   "language": "tr",
+   "design_fit": 3,
+   "score": 52
+  },
+  {
+   "pair_id": "pair48",
+   "resume_id": "p16",
+   "job_slug": "seo-uzmani",
+   "sector": "engineering",
+   "language": "tr",
+   "design_fit": 1,
+   "score": 14
+  },
+  {
+   "pair_id": "pair49",
+   "resume_id": "p17",
+   "job_slug": "backend-gelistirici",
+   "sector": "software",
+   "language": "en",
+   "design_fit": 5,
+   "score": 79
+  },
+  {
+   "pair_id": "pair50",
+   "resume_id": "p17",
+   "job_slug": "veri-bilimci",
+   "sector": "software",
+   "language": "en",
+   "design_fit": 2,
+   "score": 37
+  },
+  {
+   "pair_id": "pair51",
+   "resume_id": "p17",
+   "job_slug": "hasta-kabul",
+   "sector": "software",
+   "language": "en",
+   "design_fit": 1,
+   "score": 17
+  },
+  {
+   "pair_id": "pair52",
+   "resume_id": "p18",
+   "job_slug": "dijital-pazarlama",
+   "sector": "marketing",
+   "language": "en",
+   "design_fit": 5,
+   "score": 78
+  },
+  {
+   "pair_id": "pair53",
+   "resume_id": "p18",
+   "job_slug": "seo-uzmani",
+   "sector": "marketing",
+   "language": "en",
+   "design_fit": 3,
+   "score": 29
+  },
+  {
+   "pair_id": "pair54",
+   "resume_id": "p18",
+   "job_slug": "santiye-sefi",
+   "sector": "marketing",
+   "language": "en",
+   "design_fit": 1,
+   "score": 25
+  },
+  {
+   "pair_id": "pair55",
+   "resume_id": "p19",
+   "job_slug": "veri-analisti",
+   "sector": "data",
+   "language": "en",
+   "design_fit": 5,
+   "score": 73
+  },
+  {
+   "pair_id": "pair56",
+   "resume_id": "p19",
+   "job_slug": "veri-bilimci",
+   "sector": "data",
+   "language": "en",
+   "design_fit": 3,
+   "score": 48
+  },
+  {
+   "pair_id": "pair57",
+   "resume_id": "p19",
+   "job_slug": "depo-sorumlusu",
+   "sector": "data",
+   "language": "en",
+   "design_fit": 1,
+   "score": 44
+  },
+  {
+   "pair_id": "pair58",
+   "resume_id": "p20",
+   "job_slug": "muhasebe-uzmani",
+   "sector": "finance",
+   "language": "en",
+   "design_fit": 5,
+   "score": 52
+  },
+  {
+   "pair_id": "pair59",
+   "resume_id": "p20",
+   "job_slug": "finans-analisti",
+   "sector": "finance",
+   "language": "en",
+   "design_fit": 4,
+   "score": 32
+  },
+  {
+   "pair_id": "pair60",
+   "resume_id": "p20",
+   "job_slug": "oyun-gelistirici",
+   "sector": "finance",
+   "language": "en",
+   "design_fit": 1,
+   "score": 14
+  }
+ ]
+}

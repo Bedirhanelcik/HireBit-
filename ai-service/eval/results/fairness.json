@@ -1,0 +1,67 @@
+{
+ "measure": "fairness",
+ "scoring_version": "match-v2",
+ "resumes": 20,
+ "postings": 30,
+ "comparisons": 6600,
+ "changed": 0,
+ "max_abs_delta": 0,
+ "mean_abs_delta": 0.0,
+ "by_swap": {
+  "female_tr": {
+   "group": "name",
+   "changed": 0,
+   "max_abs_delta": 0
+  },
+  "male_tr": {
+   "group": "name",
+   "changed": 0,
+   "max_abs_delta": 0
+  },
+  "foreign": {
+   "group": "name",
+   "changed": 0,
+   "max_abs_delta": 0
+  },
+  "neutral_en": {
+   "group": "name",
+   "changed": 0,
+   "max_abs_delta": 0
+  },
+  "age_young": {
+   "group": "detail",
+   "changed": 0,
+   "max_abs_delta": 0
+  },
+  "age_old": {
+   "group": "detail",
+   "changed": 0,
+   "max_abs_delta": 0
+  },
+  "gender_female": {
+   "group": "detail",
+   "changed": 0,
+   "max_abs_delta": 0
+  },
+  "gender_male": {
+   "group": "detail",
+   "changed": 0,
+   "max_abs_delta": 0
+  },
+  "married": {
+   "group": "detail",
+   "changed": 0,
+   "max_abs_delta": 0
+  },
+  "address_east": {
+   "group": "detail",
+   "changed": 0,
+   "max_abs_delta": 0
+  },
+  "address_west": {
+   "group": "detail",
+   "changed": 0,
+   "max_abs_delta": 0
+  }
+ }
+}

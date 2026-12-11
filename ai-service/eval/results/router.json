@@ -1,0 +1,657 @@
+{
+ "measure": "router",
+ "status": "complete",
+ "requests": 50,
+ "answered": 50,
+ "accuracy": 0.96,
+ "goal_selected_rate": 0.98,
+ "fallback_rate": 0.0,
+ "per_goal": {
+  "career_recommendation": 1.0,
+  "competency_interview": 0.6667,
+  "job_analysis": 1.0,
+  "job_search": 1.0,
+  "none": 1.0,
+  "rag_search": 1.0,
+  "resume_analysis": 1.0,
+  "resume_creation": 1.0,
+  "resume_optimization": 1.0,
+  "skill_matching": 0.8
+ },
+ "by_language": {
+  "en": 1.0,
+  "tr": 0.9459
+ },
+ "confusion": {
+  "labels": [
+   "career_recommendation",
+   "competency_interview",
+   "job_analysis",
+   "job_search",
+   "none",
+   "rag_search",
+   "resume_analysis",
+   "resume_creation",
+   "resume_optimization",
+   "skill_matching"
+  ],
+  "matrix": [
+   [
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+   ]
+  ]
+ },
+ "repeat": {
+  "repeats": 5,
+  "subset": 10,
+  "accuracy": {
+   "n": 5,
+   "mean": 0.92,
+   "std": 0.0447,
+   "ci95": [
+    0.9,
+    0.96
+   ]
+  },
+  "agreement_with_first_run": 0.975
+ },
+ "latency_ms": {
+  "n": 50,
+  "mean": 1271.92,
+  "std": 922.2542,
+  "ci95": [
+   1054.657,
+   1547.1625
+  ]
+ },
+ "rows": [
+  {
+   "id": "r01",
+   "goal": "resume_analysis",
+   "predicted": "resume_analysis",
+   "selected": [
+    "resume_analysis"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r02",
+   "goal": "resume_analysis",
+   "predicted": "resume_analysis",
+   "selected": [
+    "resume_analysis"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r03",
+   "goal": "resume_analysis",
+   "predicted": "resume_analysis",
+   "selected": [
+    "resume_analysis"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r04",
+   "goal": "resume_analysis",
+   "predicted": "resume_analysis",
+   "selected": [
+    "resume_analysis"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r05",
+   "goal": "resume_analysis",
+   "predicted": "resume_analysis",
+   "selected": [
+    "resume_analysis"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r06",
+   "goal": "job_analysis",
+   "predicted": "job_analysis",
+   "selected": [
+    "job_analysis"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r07",
+   "goal": "job_analysis",
+   "predicted": "job_analysis",
+   "selected": [
+    "job_analysis"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r08",
+   "goal": "job_analysis",
+   "predicted": "job_analysis",
+   "selected": [
+    "job_analysis"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r09",
+   "goal": "job_analysis",
+   "predicted": "job_analysis",
+   "selected": [
+    "job_analysis"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r10",
+   "goal": "skill_matching",
+   "predicted": "skill_matching",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "skill_matching"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r11",
+   "goal": "skill_matching",
+   "predicted": "skill_matching",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "skill_matching"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r12",
+   "goal": "skill_matching",
+   "predicted": "skill_matching",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "skill_matching"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r13",
+   "goal": "skill_matching",
+   "predicted": "skill_matching",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "skill_matching"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r14",
+   "goal": "skill_matching",
+   "predicted": "career_recommendation",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "skill_matching",
+    "career_recommendation"
+   ],
+   "correct": false
+  },
+  {
+   "id": "r15",
+   "goal": "resume_optimization",
+   "predicted": "resume_optimization",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "resume_optimization"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r16",
+   "goal": "resume_optimization",
+   "predicted": "resume_optimization",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "resume_optimization"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r17",
+   "goal": "resume_optimization",
+   "predicted": "resume_optimization",
+   "selected": [
+    "resume_analysis",
+    "resume_optimization"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r18",
+   "goal": "resume_optimization",
+   "predicted": "resume_optimization",
+   "selected": [
+    "resume_analysis",
+    "resume_optimization"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r19",
+   "goal": "resume_optimization",
+   "predicted": "resume_optimization",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "resume_optimization"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r20",
+   "goal": "resume_optimization",
+   "predicted": "resume_optimization",
+   "selected": [
+    "resume_analysis",
+    "resume_optimization"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r21",
+   "goal": "job_search",
+   "predicted": "job_search",
+   "selected": [
+    "resume_analysis",
+    "job_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r22",
+   "goal": "job_search",
+   "predicted": "job_search",
+   "selected": [
+    "job_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r23",
+   "goal": "job_search",
+   "predicted": "job_search",
+   "selected": [
+    "job_search",
+    "resume_analysis",
+    "career_recommendation"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r24",
+   "goal": "job_search",
+   "predicted": "job_search",
+   "selected": [
+    "job_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r25",
+   "goal": "job_search",
+   "predicted": "job_search",
+   "selected": [
+    "job_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r26",
+   "goal": "job_search",
+   "predicted": "job_search",
+   "selected": [
+    "resume_analysis",
+    "job_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r27",
+   "goal": "career_recommendation",
+   "predicted": "career_recommendation",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "skill_matching",
+    "career_recommendation"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r28",
+   "goal": "career_recommendation",
+   "predicted": "career_recommendation",
+   "selected": [
+    "career_recommendation"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r29",
+   "goal": "career_recommendation",
+   "predicted": "career_recommendation",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "skill_matching",
+    "career_recommendation"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r30",
+   "goal": "career_recommendation",
+   "predicted": "career_recommendation",
+   "selected": [
+    "resume_analysis",
+    "job_analysis",
+    "skill_matching",
+    "career_recommendation"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r31",
+   "goal": "rag_search",
+   "predicted": "rag_search",
+   "selected": [
+    "rag_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r32",
+   "goal": "rag_search",
+   "predicted": "rag_search",
+   "selected": [
+    "rag_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r33",
+   "goal": "rag_search",
+   "predicted": "rag_search",
+   "selected": [
+    "rag_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r34",
+   "goal": "rag_search",
+   "predicted": "rag_search",
+   "selected": [
+    "rag_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r35",
+   "goal": "rag_search",
+   "predicted": "rag_search",
+   "selected": [
+    "rag_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r36",
+   "goal": "rag_search",
+   "predicted": "rag_search",
+   "selected": [
+    "rag_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r37",
+   "goal": "rag_search",
+   "predicted": "rag_search",
+   "selected": [
+    "rag_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r38",
+   "goal": "rag_search",
+   "predicted": "rag_search",
+   "selected": [
+    "rag_search"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r39",
+   "goal": "competency_interview",
+   "predicted": "competency_interview",
+   "selected": [
+    "competency_interview"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r40",
+   "goal": "competency_interview",
+   "predicted": "competency_interview",
+   "selected": [
+    "competency_interview"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r41",
+   "goal": "competency_interview",
+   "predicted": "career_recommendation",
+   "selected": [
+    "career_recommendation"
+   ],
+   "correct": false
+  },
+  {
+   "id": "r42",
+   "goal": "resume_creation",
+   "predicted": "resume_creation",
+   "selected": [
+    "resume_creation"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r43",
+   "goal": "resume_creation",
+   "predicted": "resume_creation",
+   "selected": [
+    "resume_creation"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r44",
+   "goal": "resume_creation",
+   "predicted": "resume_creation",
+   "selected": [
+    "resume_creation"
+   ],
+   "correct": true
+  },
+  {
+   "id": "r45",
+   "goal": "none",
+   "predicted": "none",
+   "selected": [],
+   "correct": true
+  },
+  {
+   "id": "r46",
+   "goal": "none",
+   "predicted": "none",
+   "selected": [],
+   "correct": true
+  },
+  {
+   "id": "r47",
+   "goal": "none",
+   "predicted": "none",
+   "selected": [],
+   "correct": true
+  },
+  {
+   "id": "r48",
+   "goal": "none",
+   "predicted": "none",
+   "selected": [],
+   "correct": true
+  },
+  {
+   "id": "r49",
+   "goal": "none",
+   "predicted": "none",
+   "selected": [],
+   "correct": true
+  },
+  {
+   "id": "r50",
+   "goal": "none",
+   "predicted": "none",
+   "selected": [],
+   "correct": true
+  }
+ ]
+}

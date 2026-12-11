@@ -1,0 +1,140 @@
+{
+ "measure": "traces",
+ "status": "ok",
+ "runs": 24,
+ "agents_per_run": {
+  "n": 24,
+  "mean": 6.3333,
+  "std": 0.4815,
+  "ci95": [
+   6.1667,
+   6.5417
+  ]
+ },
+ "steps_per_run": {
+  "n": 24,
+  "mean": 8.6667,
+  "std": 0.9631,
+  "ci95": [
+   8.3333,
+   9.0833
+  ]
+ },
+ "critic_rounds": {
+  "1": 24
+ },
+ "seconds_per_run": {
+  "n": 24,
+  "mean": 5.45,
+  "std": 3.1899,
+  "ci95": [
+   4.2582,
+   6.7667
+  ]
+ },
+ "agent_ms": {
+  "critic": {
+   "n": 48,
+   "mean": 687.125,
+   "std": 1053.721,
+   "ci95": [
+    414.6203,
+    1005.2849
+   ]
+  },
+  "job": {
+   "n": 24,
+   "mean": 0.0,
+   "std": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "matching": {
+   "n": 48,
+   "mean": 63.2917,
+   "std": 243.1742,
+   "ci95": [
+    2.2083,
+    135.2302
+   ]
+  },
+  "memory": {
+   "n": 16,
+   "mean": 0.0,
+   "std": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "orchestrator": {
+   "n": 24,
+   "mean": 0.0,
+   "std": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "resume": {
+   "n": 24,
+   "mean": 0.0,
+   "std": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "writer": {
+   "n": 24,
+   "mean": 3925.5417,
+   "std": 2697.027,
+   "ci95": [
+    2928.9313,
+    5055.3354
+   ]
+  }
+ },
+ "actions": {
+  "matching.score_match": 48,
+  "orchestrator.plan": 24,
+  "job.reuse_job": 24,
+  "resume.reuse_resume": 24,
+  "writer.tailor_resume": 24,
+  "critic.check_sources": 24,
+  "critic.review_meaning": 24,
+  "memory.recall_episodes": 8,
+  "memory.record_episode": 8
+ },
+ "model_calls_per_run": {
+  "n": 24,
+  "mean": 2.0,
+  "std": 0.0,
+  "ci95": [
+   2.0,
+   2.0
+  ]
+ },
+ "input_tokens_per_run": {
+  "n": 24,
+  "mean": 1227.125,
+  "std": 94.6446,
+  "ci95": [
+   1190.6667,
+   1264.9615
+  ]
+ },
+ "output_tokens_per_run": {
+  "n": 24,
+  "mean": 622.4583,
+  "std": 74.1291,
+  "ci95": [
+   593.6635,
+   652.4615
+  ]
+ },
+ "cost_try": 0,
+ "cost_note": "Free tier: no charge. Tokens are given so a paid price can be applied."
+}

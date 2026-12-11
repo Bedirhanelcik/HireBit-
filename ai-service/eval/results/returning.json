@@ -1,0 +1,146 @@
+{
+ "measure": "returning",
+ "status": "complete",
+ "scenarios": 8,
+ "complete": 8,
+ "followed_off": 0.25,
+ "followed_on": 0.125,
+ "by_check": {
+  "english": {
+   "off": 0.0,
+   "on": 0.0
+  },
+  "short": {
+   "off": 0.5,
+   "on": 0.5
+  },
+  "target_role": {
+   "off": 0.3333,
+   "on": 0.0
+  }
+ },
+ "wilcoxon_on_vs_off": {
+  "promote": false,
+  "p_value": null,
+  "mean_baseline": 0.25,
+  "mean_candidate": 0.125,
+  "informative_pairs": 1,
+  "cases": 8,
+  "reason": "Too few cases where the versions differ.",
+  "status": "ok"
+ },
+ "rows": [
+  {
+   "id": "u01",
+   "check": "target_role",
+   "off": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 94
+   },
+   "on": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 94
+   }
+  },
+  {
+   "id": "u02",
+   "check": "english",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 92
+   },
+   "on": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 92
+   }
+  },
+  {
+   "id": "u03",
+   "check": "short",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 89
+   },
+   "on": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 89
+   }
+  },
+  {
+   "id": "u04",
+   "check": "english",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 92
+   },
+   "on": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 92
+   }
+  },
+  {
+   "id": "u05",
+   "check": "target_role",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 83
+   },
+   "on": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 83
+   }
+  },
+  {
+   "id": "u06",
+   "check": "short",
+   "off": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 76
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 76
+   }
+  },
+  {
+   "id": "u07",
+   "check": "target_role",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 82
+   },
+   "on": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 82
+   }
+  },
+  {
+   "id": "u08",
+   "check": "english",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 80
+   },
+   "on": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 80
+   }
+  }
+ ]
+}
