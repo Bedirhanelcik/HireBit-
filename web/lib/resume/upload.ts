@@ -50,14 +50,14 @@ export type UploadValidation =
  */
 export function validateUpload(file: { name: string; size: number } | null): UploadValidation {
   if (!file || !file.name || file.size === 0) {
-    return { ok: false, code: "no_file", message: "Choose a PDF or DOCX file to upload." };
+    return { ok: false, code: "no_file", message: "Bir PDF ya da DOCX dosyası seç." };
   }
 
   if (file.size > MAX_UPLOAD_BYTES) {
     return {
       ok: false,
       code: "file_too_large",
-      message: `That file is ${(file.size / 1_048_576).toFixed(1)} MB. The limit is ${
+      message: `Bu dosya ${(file.size / 1_048_576).toFixed(1)} MB. Sınır ${
         MAX_UPLOAD_BYTES / 1_048_576
       } MB.`,
     };
@@ -70,7 +70,7 @@ export function validateUpload(file: { name: string; size: number } | null): Upl
     return {
       ok: false,
       code: "unsupported_file_type",
-      message: "Only PDF and DOCX files are supported. Export your resume as one of those.",
+      message: "Yalnızca PDF ve DOCX dosyaları olur. CV'ni bu biçimlerden birine aktar.",
     };
   }
 

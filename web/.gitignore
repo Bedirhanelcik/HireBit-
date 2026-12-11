@@ -47,3 +47,7 @@ next-env.d.ts
 .env*.local
 .env.local.backup
 !.env.example
+
+# Playwright
+/test-results/
+/playwright-report/

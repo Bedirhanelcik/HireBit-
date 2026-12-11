@@ -182,6 +182,13 @@ def _document_text(
     kind: str, agent: Agent, capability: Capability, context: RunContext, recorder: RunRecorder
 ) -> str | None:
     """The text of an uploaded file, read by the `parse_resume`/`parse_job` tool."""
+    document = _read_document(kind, agent, capability, context, recorder)
+    return document["text"] if document else None
+
+
+def _read_document(
+    kind: str, agent: Agent, capability: Capability, context: RunContext, recorder: RunRecorder
+) -> dict[str, Any] | None:
     file = context.files.get(kind)
     if file is None:
         return None
@@ -197,7 +204,7 @@ def _document_text(
             tracked.detail = f"Not readable ({error['code']})."
             raise NotUsable(error["code"], error["message"])
         tracked.detail = f"{document['word_count']} words, {document['page_count']} page(s)."
-    return document["text"]
+    return document
 
 
 def run_resume(task: Task, context: RunContext, recorder: RunRecorder) -> dict[str, Any]:
@@ -218,9 +225,11 @@ def run_resume(task: Task, context: RunContext, recorder: RunRecorder) -> dict[s
             "text": given.get("text"),
         }
 
-    text = given.get("text") or _document_text(
-        "resume", Agent.RESUME, Capability.RESUME_ANALYSIS, context, recorder
-    )
+    text, pages = given.get("text"), None
+    if not text:
+        document = _read_document("resume", Agent.RESUME, Capability.RESUME_ANALYSIS, context, recorder)
+        if document:
+            text, pages = document["text"], document["page_count"]
     if not text:
         raise NotUsable("empty_document", "There is no text to read in that resume.")
     result = analyze_resume(
@@ -232,7 +241,8 @@ def run_resume(task: Task, context: RunContext, recorder: RunRecorder) -> dict[s
     )
     if not result["is_resume"]:
         raise NotUsable("not_a_resume", str(result["reason"] or "That document is not a resume."))
-    return {**result, "text": text}
+    # Page count is known only for a file; the site's chatbot comments on it.
+    return {**result, "text": text, "page_count": pages}
 
 
 def run_job(task: Task, context: RunContext, recorder: RunRecorder) -> dict[str, Any]:

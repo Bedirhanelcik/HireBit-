@@ -87,18 +87,18 @@ export interface ResumeAnalysisPayload {
 }
 
 const USER_MESSAGES: Record<AiErrorCode, string> = {
-  not_configured: "AI analysis is not configured on this deployment yet.",
-  unauthorized: "The analysis service rejected this request.",
+  not_configured: "AI analizi bu kurulumda henüz ayarlanmamış.",
+  unauthorized: "Analiz servisi bu isteği reddetti.",
   quota_exhausted:
-    "The AI service has reached its usage limit for now. This is expected on the free tier — try again shortly.",
-  provider_unavailable: "The AI service is temporarily unavailable. Trying again usually works.",
-  provider_misconfigured: "The AI service is not configured correctly.",
-  invalid_model_output: "The analysis came back in an unexpected shape. Trying again usually works.",
-  document_rejected: "That document could not be analysed.",
-  invalid_request: "That request was not valid.",
-  timeout: "The analysis took too long and was stopped.",
-  network: "The analysis service could not be reached.",
-  unexpected: "Something went wrong running the analysis.",
+    "AI servisi şimdilik kullanım sınırına ulaştı. Ücretsiz katmanda bu olabilir; birazdan tekrar dene.",
+  provider_unavailable: "AI servisine şu an ulaşılamıyor. Tekrar denemek genelde işe yarar.",
+  provider_misconfigured: "AI servisi doğru ayarlanmamış.",
+  invalid_model_output: "Analiz beklenmedik bir biçimde döndü. Tekrar denemek genelde işe yarar.",
+  document_rejected: "Bu belge analiz edilemedi.",
+  invalid_request: "Bu istek geçerli değil.",
+  timeout: "Analiz çok uzun sürdü ve durduruldu.",
+  network: "Analiz servisine ulaşılamadı.",
+  unexpected: "Analiz sırasında bir şeyler ters gitti.",
 };
 
 /** Maps the service's `detail.code` onto our closed set. */
@@ -217,4 +217,29 @@ export async function analyzeResume(input: {
     text: input.text,
     job_skills: input.jobSkills ?? [],
   });
+}
+
+export interface RunPayload {
+  run_id: string;
+  thread_id: string;
+  status: "succeeded" | "partial" | "failed";
+  outputs: Record<string, unknown>;
+  outcomes: Record<string, { status: string; code: string | null; message: string | null }>;
+  steps: Record<string, unknown>[];
+  usage: Record<string, unknown>;
+}
+
+/**
+ * One request to the agent team (POST /v1/run). `capabilities` skips the
+ * router when the button pressed already says what is wanted.
+ */
+export async function runAgents(payload: {
+  question: string;
+  user_id?: string | null;
+  thread_id?: string | null;
+  resume?: Record<string, unknown>;
+  job?: Record<string, unknown>;
+  capabilities?: string[];
+}): Promise<AiResult<RunPayload>> {
+  return post<RunPayload>("/v1/run", { language: "tr", ...payload });
 }

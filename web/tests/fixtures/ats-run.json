@@ -1,0 +1,769 @@
+{
+ "outputs": {
+  "resume_analysis": {
+   "is_resume": true,
+   "structured": {
+    "contact": {
+     "full_name": "Deniz Kaya",
+     "email": "deniz.kaya@example.com",
+     "phone": null,
+     "location": null,
+     "linkedin_url": null,
+     "github_url": null,
+     "website_url": null
+    },
+    "summary": null,
+    "experience": [
+     {
+      "title": "Backend Geliştirici",
+      "company": "Northwind Yazılım",
+      "location": null,
+      "start_date": "2021",
+      "end_date": "2024",
+      "is_current": false,
+      "bullets": [
+       "Python ve FastAPI ile sipariş servisini geliştirdi, yanıt süresini %43 azalttı.",
+       "PostgreSQL geçişinde ekibe yardım etti."
+      ]
+     }
+    ],
+    "education": [
+     {
+      "institution": "Örnek Üniversitesi",
+      "degree": "Lisans",
+      "field_of_study": "Bilgisayar Mühendisliği",
+      "start_date": "2017",
+      "end_date": "2021",
+      "grade": null
+     }
+    ],
+    "projects": [],
+    "skills": [
+     {
+      "name": "Python",
+      "evidence": null,
+      "level_hint": null
+     },
+     {
+      "name": "FastAPI",
+      "evidence": null,
+      "level_hint": null
+     },
+     {
+      "name": "PostgreSQL",
+      "evidence": null,
+      "level_hint": null
+     },
+     {
+      "name": "Git",
+      "evidence": null,
+      "level_hint": null
+     }
+    ],
+    "certifications": [],
+    "languages": [],
+    "unresolved_terms": [
+     "DENEYİM",
+     "EĞİTİM",
+     "BECERİLER"
+    ]
+   },
+   "ats": {
+    "score": 69,
+    "scoring_version": "ats-v1",
+    "factors": [
+     {
+      "key": "section_completeness",
+      "label": "Section completeness",
+      "weight": 0.18,
+      "raw_score": 0.8333333333333334,
+      "weighted_points": 15,
+      "detail": "5 of 6 expected sections found; missing a summary."
+     },
+     {
+      "key": "achievement_quality",
+      "label": "Achievement quality",
+      "weight": 0.18,
+      "raw_score": 0.8333333333333334,
+      "weighted_points": 15,
+      "detail": "1 of 2 achievement lines name a measurable result."
+     },
+     {
+      "key": "skill_coverage",
+      "label": "Skill coverage",
+      "weight": 0.16,
+      "raw_score": 0.4,
+      "weighted_points": 6.4,
+      "detail": "4 distinct skills listed, 0 supported by a phrase in the body."
+     },
+     {
+      "key": "experience_depth",
+      "label": "Experience depth",
+      "weight": 0.14,
+      "raw_score": 0.5333333333333333,
+      "weighted_points": 7.466666666666668,
+      "detail": "1 role(s) listed, 1 with achievement lines."
+     },
+     {
+      "key": "readability",
+      "label": "Readability",
+      "weight": 0.12,
+      "raw_score": 0.5,
+      "weighted_points": 6,
+      "detail": "1 of 2 lines are a comfortable length."
+     },
+     {
+      "key": "keyword_alignment",
+      "label": "Keyword alignment",
+      "weight": 0.12,
+      "raw_score": 0.75,
+      "weighted_points": 9,
+      "detail": "No specific role given, so this measures corroboration: 3 of 4 listed skills are backed by a phrase in the resume body."
+     },
+     {
+      "key": "structure_consistency",
+      "label": "Structure consistency",
+      "weight": 0.1,
+      "raw_score": 1,
+      "weighted_points": 10,
+      "detail": "2 of 2 dated entries carry a recognisable year."
+     }
+    ]
+   },
+   "narrative": {
+    "strengths": [
+     "Structure consistency is excellent, with all dated entries carrying a recognizable year.",
+     "Achievement quality is strong, with one of your achievement lines naming a measurable result."
+    ],
+    "weaknesses": [
+     "Your resume is missing a summary section.",
+     "Skill coverage is low because none of your four listed skills are supported by a phrase in the body.",
+     "Readability is limited as only half of your lines are a comfortable length."
+    ],
+    "recommendations": [
+     "Add a professional summary section at the top of your resume.",
+     "Rewrite your second bullet point under Northwind Yazılım to include a measurable result.",
+     "Incorporate your listed skills of Python, FastAPI, PostgreSQL, and Git into the body achievement phrases."
+    ],
+    "missing_keywords": []
+   },
+   "text": "Deniz Kaya\ndeniz.kaya@example.com\n\nDENEYİM\nBackend Geliştirici, Northwind Yazılım (2021 - 2024)\n- Python ve FastAPI ile sipariş servisini geliştirdi, yanıt süresini %43 azalttı.\n- PostgreSQL geçişinde ekibe yardım etti.\n\nEĞİTİM\nÖrnek Üniversitesi, Bilgisayar Mühendisliği, Lisans (2017 - 2021)\n\nBECERİLER\nPython, FastAPI, PostgreSQL, Git",
+   "page_count": 1
+  },
+  "job_search": {
+   "ranked": true,
+   "matched_query": false,
+   "jobs": [
+    {
+     "id": "e6fa940e-28a4-5a1d-bc31-b3596e9d1dbf",
+     "description": "Öğrenmeye hevesli öğrenciler için dört aylık ücretli staj.",
+     "seniority": "intern",
+     "work_mode": "onsite",
+     "company": {
+      "slug": "nefelon-yazilim",
+      "name": "Nefelon Yazılım",
+      "description": "Orta ölçekli işletmeler için sipariş ve stok yönetimi yazılımı geliştirir.",
+      "industry": "Yazılım",
+      "employee_count": "51-200",
+      "founded_year": 2014,
+      "location": "İstanbul"
+     },
+     "structured": {
+      "is_job_posting": true,
+      "rejection_reason": "",
+      "title": "Yazılım Stajyeri",
+      "company": "Nefelon Yazılım",
+      "summary": "Öğrenmeye hevesli öğrenciler için dört aylık ücretli staj.",
+      "required_skills": [
+       "Python",
+       "Git"
+      ],
+      "preferred_skills": [
+       "SQL",
+       "HTML"
+      ],
+      "responsibilities": [
+       "Küçük özellikler geliştirme",
+       "Test yazma",
+       "Ekip toplantılarına katılma"
+      ],
+      "min_years_experience": null,
+      "education_level": "bachelor",
+      "education_fields": [
+       "Bilgisayar Mühendisliği",
+       "Yazılım Mühendisliği"
+      ],
+      "location": "İstanbul",
+      "employment_type": "full_time"
+     },
+     "match": {
+      "score": 76,
+      "scoring_version": "match-v1",
+      "factors": [
+       {
+        "key": "required_skills",
+        "label": "Required skills",
+        "weight": 0.5294117647058824,
+        "raw_score": 1,
+        "weighted_points": 52.94117647058824,
+        "detail": "2 of 2 required skills found."
+       },
+       {
+        "key": "preferred_skills",
+        "label": "Preferred skills",
+        "weight": 0.17647058823529413,
+        "raw_score": 0.35,
+        "weighted_points": 6.176470588235294,
+        "detail": "0 of 2 preferred skills found, 1 related."
+       },
+       {
+        "key": "education",
+        "label": "Education",
+        "weight": 0.11764705882352942,
+        "raw_score": 1,
+        "weighted_points": 11.764705882352942,
+        "detail": "Level met. Field matches."
+       },
+       {
+        "key": "keywords",
+        "label": "Role keywords",
+        "weight": 0.11764705882352942,
+        "raw_score": 0,
+        "weighted_points": 0,
+        "detail": "0 of 10 role terms appear."
+       },
+       {
+        "key": "format",
+        "label": "Format",
+        "weight": 0.05882352941176471,
+        "raw_score": 0.8,
+        "weighted_points": 4.7058823529411775,
+        "detail": "Needs attention: length."
+       }
+      ],
+      "skills": [
+       {
+        "skill": "Python",
+        "required": true,
+        "status": "matched",
+        "matched_by": "listed",
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "Git",
+        "required": true,
+        "status": "matched",
+        "matched_by": "listed",
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "SQL",
+        "required": false,
+        "status": "partial",
+        "matched_by": "similar",
+        "resume_term": "PostgreSQL",
+        "similarity": 0.924
+       },
+       {
+        "skill": "HTML",
+        "required": false,
+        "status": "missing",
+        "matched_by": null,
+        "resume_term": null,
+        "similarity": null
+       }
+      ],
+      "penalty": 0,
+      "stuffed_terms": [],
+      "not_stated": [
+       "experience_years"
+      ],
+      "similarity_used": true,
+      "esco_used": true
+     }
+    },
+    {
+     "id": "e37cd4df-ca03-5b13-88cb-09abe657de4e",
+     "description": "Sipariş servisimizi büyütecek, temiz kod yazmayı seven bir geliştirici arıyoruz.",
+     "seniority": "mid",
+     "work_mode": "hybrid",
+     "company": {
+      "slug": "nefelon-yazilim",
+      "name": "Nefelon Yazılım",
+      "description": "Orta ölçekli işletmeler için sipariş ve stok yönetimi yazılımı geliştirir.",
+      "industry": "Yazılım",
+      "employee_count": "51-200",
+      "founded_year": 2014,
+      "location": "İstanbul"
+     },
+     "structured": {
+      "is_job_posting": true,
+      "rejection_reason": "",
+      "title": "Backend Geliştirici",
+      "company": "Nefelon Yazılım",
+      "summary": "Sipariş servisimizi büyütecek, temiz kod yazmayı seven bir geliştirici arıyoruz.",
+      "required_skills": [
+       "Python",
+       "REST API",
+       "PostgreSQL",
+       "Git"
+      ],
+      "preferred_skills": [
+       "FastAPI",
+       "Docker",
+       "Redis"
+      ],
+      "responsibilities": [
+       "Servis geliştirme",
+       "Veritabanı tasarımı",
+       "Kod inceleme"
+      ],
+      "min_years_experience": 2,
+      "education_level": "bachelor",
+      "education_fields": [
+       "Bilgisayar Mühendisliği",
+       "Yazılım Mühendisliği"
+      ],
+      "location": "İstanbul",
+      "employment_type": "full_time"
+     },
+     "match": {
+      "score": 73,
+      "scoring_version": "match-v1",
+      "factors": [
+       {
+        "key": "required_skills",
+        "label": "Required skills",
+        "weight": 0.45,
+        "raw_score": 0.75,
+        "weighted_points": 33.75,
+        "detail": "3 of 4 required skills found."
+       },
+       {
+        "key": "preferred_skills",
+        "label": "Preferred skills",
+        "weight": 0.15,
+        "raw_score": 0.3333333333333333,
+        "weighted_points": 5,
+        "detail": "1 of 3 preferred skills found."
+       },
+       {
+        "key": "experience_years",
+        "label": "Experience",
+        "weight": 0.15,
+        "raw_score": 1,
+        "weighted_points": 15,
+        "detail": "3 years listed, 2 asked for."
+       },
+       {
+        "key": "education",
+        "label": "Education",
+        "weight": 0.1,
+        "raw_score": 1,
+        "weighted_points": 10,
+        "detail": "Level met. Field matches."
+       },
+       {
+        "key": "keywords",
+        "label": "Role keywords",
+        "weight": 0.1,
+        "raw_score": 0.5714285714285714,
+        "weighted_points": 5.714285714285714,
+        "detail": "2 of 7 role terms appear."
+       },
+       {
+        "key": "format",
+        "label": "Format",
+        "weight": 0.05,
+        "raw_score": 0.8,
+        "weighted_points": 4.000000000000001,
+        "detail": "Needs attention: length."
+       }
+      ],
+      "skills": [
+       {
+        "skill": "Python",
+        "required": true,
+        "status": "matched",
+        "matched_by": "listed",
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "REST API",
+        "required": true,
+        "status": "missing",
+        "matched_by": null,
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "PostgreSQL",
+        "required": true,
+        "status": "matched",
+        "matched_by": "listed",
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "Git",
+        "required": true,
+        "status": "matched",
+        "matched_by": "listed",
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "FastAPI",
+        "required": false,
+        "status": "matched",
+        "matched_by": "listed",
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "Docker",
+        "required": false,
+        "status": "missing",
+        "matched_by": null,
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "Redis",
+        "required": false,
+        "status": "missing",
+        "matched_by": null,
+        "resume_term": null,
+        "similarity": null
+       }
+      ],
+      "penalty": 0,
+      "stuffed_terms": [],
+      "not_stated": [],
+      "similarity_used": true,
+      "esco_used": true
+     }
+    },
+    {
+     "id": "d6379422-2aa9-573a-b369-a3885e1b07af",
+     "description": "Ürünlerimizin kalitesini sağlayacak dikkatli bir çalışma arkadaşı arıyoruz.",
+     "seniority": "junior",
+     "work_mode": "hybrid",
+     "company": {
+      "slug": "kuzgunay-teknoloji",
+      "name": "Kuzgunay Teknoloji",
+      "description": "Kamu ve sağlık kurumlarına veri platformları kurar.",
+      "industry": "Yazılım",
+      "employee_count": "201-500",
+      "founded_year": 2009,
+      "location": "Ankara"
+     },
+     "structured": {
+      "is_job_posting": true,
+      "rejection_reason": "",
+      "title": "Yazılım Test Mühendisi",
+      "company": "Kuzgunay Teknoloji",
+      "summary": "Ürünlerimizin kalitesini sağlayacak dikkatli bir çalışma arkadaşı arıyoruz.",
+      "required_skills": [
+       "Test otomasyonu",
+       "SQL",
+       "Git"
+      ],
+      "preferred_skills": [
+       "Selenium",
+       "Python"
+      ],
+      "responsibilities": [
+       "Test senaryosu yazma",
+       "Hata raporlama",
+       "Otomasyon geliştirme"
+      ],
+      "min_years_experience": 1,
+      "education_level": "bachelor",
+      "education_fields": [
+       "Bilgisayar Mühendisliği",
+       "Yazılım Mühendisliği",
+       "Matematik"
+      ],
+      "location": "Ankara",
+      "employment_type": "full_time"
+     },
+     "match": {
+      "score": 62,
+      "scoring_version": "match-v1",
+      "factors": [
+       {
+        "key": "required_skills",
+        "label": "Required skills",
+        "weight": 0.45,
+        "raw_score": 0.5666666666666667,
+        "weighted_points": 25.5,
+        "detail": "1 of 3 required skills found, 1 related."
+       },
+       {
+        "key": "preferred_skills",
+        "label": "Preferred skills",
+        "weight": 0.15,
+        "raw_score": 0.5,
+        "weighted_points": 7.5,
+        "detail": "1 of 2 preferred skills found."
+       },
+       {
+        "key": "experience_years",
+        "label": "Experience",
+        "weight": 0.15,
+        "raw_score": 1,
+        "weighted_points": 15,
+        "detail": "3 years listed, 1 asked for."
+       },
+       {
+        "key": "education",
+        "label": "Education",
+        "weight": 0.1,
+        "raw_score": 1,
+        "weighted_points": 10,
+        "detail": "Level met. Field matches."
+       },
+       {
+        "key": "keywords",
+        "label": "Role keywords",
+        "weight": 0.1,
+        "raw_score": 0,
+        "weighted_points": 0,
+        "detail": "0 of 9 role terms appear."
+       },
+       {
+        "key": "format",
+        "label": "Format",
+        "weight": 0.05,
+        "raw_score": 0.8,
+        "weighted_points": 4.000000000000001,
+        "detail": "Needs attention: length."
+       }
+      ],
+      "skills": [
+       {
+        "skill": "Test otomasyonu",
+        "required": true,
+        "status": "missing",
+        "matched_by": null,
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "SQL",
+        "required": true,
+        "status": "partial",
+        "matched_by": "similar",
+        "resume_term": "PostgreSQL",
+        "similarity": 0.924
+       },
+       {
+        "skill": "Git",
+        "required": true,
+        "status": "matched",
+        "matched_by": "listed",
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "Selenium",
+        "required": false,
+        "status": "missing",
+        "matched_by": null,
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "Python",
+        "required": false,
+        "status": "matched",
+        "matched_by": "listed",
+        "resume_term": null,
+        "similarity": null
+       }
+      ],
+      "penalty": 0,
+      "stuffed_terms": [],
+      "not_stated": [],
+      "similarity_used": true,
+      "esco_used": true
+     }
+    },
+    {
+     "id": "01b2e2b1-8919-515a-84a4-494c7c4ecf75",
+     "description": "Mağazalar için talep tahmini modelleri kuracaksın.",
+     "seniority": "mid",
+     "work_mode": "remote",
+     "company": {
+      "slug": "mavisarmal-analitik",
+      "name": "Mavisarmal Analitik",
+      "description": "Perakende zincirlerine talep tahmini modelleri hazırlar.",
+      "industry": "Veri ve Yapay Zekâ",
+      "employee_count": "11-50",
+      "founded_year": 2019,
+      "location": "İzmir"
+     },
+     "structured": {
+      "is_job_posting": true,
+      "rejection_reason": "",
+      "title": "Veri Bilimci",
+      "company": "Mavisarmal Analitik",
+      "summary": "Mağazalar için talep tahmini modelleri kuracaksın.",
+      "required_skills": [
+       "Python",
+       "Makine öğrenmesi",
+       "SQL",
+       "İstatistik"
+      ],
+      "preferred_skills": [
+       "PyTorch",
+       "Docker"
+      ],
+      "responsibilities": [
+       "Model geliştirme",
+       "Deney tasarımı",
+       "Sonuçları sunma"
+      ],
+      "min_years_experience": 2,
+      "education_level": "bachelor",
+      "education_fields": [
+       "Bilgisayar Mühendisliği",
+       "İstatistik",
+       "Matematik"
+      ],
+      "location": "İzmir",
+      "employment_type": "full_time"
+     },
+     "match": {
+      "score": 48,
+      "scoring_version": "match-v1",
+      "factors": [
+       {
+        "key": "required_skills",
+        "label": "Required skills",
+        "weight": 0.45,
+        "raw_score": 0.425,
+        "weighted_points": 19.125,
+        "detail": "1 of 4 required skills found, 1 related."
+       },
+       {
+        "key": "preferred_skills",
+        "label": "Preferred skills",
+        "weight": 0.15,
+        "raw_score": 0,
+        "weighted_points": 0,
+        "detail": "0 of 2 preferred skills found."
+       },
+       {
+        "key": "experience_years",
+        "label": "Experience",
+        "weight": 0.15,
+        "raw_score": 1,
+        "weighted_points": 15,
+        "detail": "3 years listed, 2 asked for."
+       },
+       {
+        "key": "education",
+        "label": "Education",
+        "weight": 0.1,
+        "raw_score": 1,
+        "weighted_points": 10,
+        "detail": "Level met. Field matches."
+       },
+       {
+        "key": "keywords",
+        "label": "Role keywords",
+        "weight": 0.1,
+        "raw_score": 0,
+        "weighted_points": 0,
+        "detail": "0 of 8 role terms appear."
+       },
+       {
+        "key": "format",
+        "label": "Format",
+        "weight": 0.05,
+        "raw_score": 0.8,
+        "weighted_points": 4.000000000000001,
+        "detail": "Needs attention: length."
+       }
+      ],
+      "skills": [
+       {
+        "skill": "Python",
+        "required": true,
+        "status": "matched",
+        "matched_by": "listed",
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "Makine öğrenmesi",
+        "required": true,
+        "status": "missing",
+        "matched_by": null,
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "SQL",
+        "required": true,
+        "status": "partial",
+        "matched_by": "similar",
+        "resume_term": "PostgreSQL",
+        "similarity": 0.924
+       },
+       {
+        "skill": "İstatistik",
+        "required": true,
+        "status": "missing",
+        "matched_by": null,
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "PyTorch",
+        "required": false,
+        "status": "missing",
+        "matched_by": null,
+        "resume_term": null,
+        "similarity": null
+       },
+       {
+        "skill": "Docker",
+        "required": false,
+        "status": "missing",
+        "matched_by": null,
+        "resume_term": null,
+        "similarity": null
+       }
+      ],
+      "penalty": 0,
+      "stuffed_terms": [],
+      "not_stated": [],
+      "similarity_used": true,
+      "esco_used": true
+     }
+    }
+   ]
+  }
+ },
+ "outcomes": {
+  "resume_analysis": {
+   "status": "ok",
+   "code": null,
+   "message": null
+  },
+  "job_search": {
+   "status": "ok",
+   "code": null,
+   "message": null
+  }
+ },
+ "run_id": "93c690fb-6758-43dd-bead-f64b5d3a0068",
+ "thread_id": "60caa59c-cb50-40f1-95b5-ee0b21ea3755",
+ "status": "succeeded"
+}

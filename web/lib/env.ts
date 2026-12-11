@@ -63,7 +63,7 @@ const serverSchema = z.object({
   AI_SERVICE_URL: z.string().url(),
   /** Shared secret for Next -> AI service calls. Never reaches the browser. */
   AI_SERVICE_TOKEN: z.string().min(1),
-  AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().positive().default(60_000),
+  AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().positive().default(180_000),
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;
