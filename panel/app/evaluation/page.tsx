@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
 import { EvaluationReport } from "@/components/evaluation-report";
+import { Measurements } from "@/components/measurements";
 import { SectionHeading } from "@/components/section-heading";
 import { getI18n } from "@/lib/i18n/server";
 import { EVAL_RESULTS_RELATIVE_PATH, loadEvalReport } from "@/lib/eval-results";
+import { MEASUREMENTS_RELATIVE_DIR, loadMeasurements } from "@/lib/measurements-load";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -13,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function EvaluationPage() {
   const { t } = await getI18n();
   const state = loadEvalReport();
+  const measurements = loadMeasurements();
 
   return (
     <>
@@ -28,6 +31,23 @@ export default async function EvaluationPage() {
             style={{ animationDelay: "120ms" }}
           >
             {t.evaluation.heroSubtitle}
+          </p>
+        </div>
+      </section>
+
+      {/* Faz 4 ölçümleri: ai-service/eval/results/*.json dosyalarından okunur. */}
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+          <SectionHeading
+            eyebrow="Ölçümler"
+            title="Sistemin ölçülen davranışı"
+            description="Her kart bir ölçüm betiğinin sonuç dosyasını gösterir. Dosya yoksa ya da kota dolduysa kart bunu söyler."
+          />
+          <div className="mt-12">
+            <Measurements cards={measurements} />
+          </div>
+          <p className="mt-6 font-mono text-xs break-all text-faint">
+            {`${MEASUREMENTS_RELATIVE_DIR}/*.json · scripts/evaluate.py`}
           </p>
         </div>
       </section>
