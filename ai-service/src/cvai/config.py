@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from cvai.provider.keypool import (
@@ -54,7 +55,10 @@ class CvaiSettings(BaseSettings):
     #: Postgres connection string for retrieval (pgvector + full-text search).
     #: Supabase exposes this as the pooled connection URI. Optional so the
     #: service still starts for routing-only work and local tests.
-    database_url: str | None = None
+    #: `SUPABASE_DB_URL` is the name the web app and the migrations use.
+    database_url: str | None = Field(
+        default=None, validation_alias=AliasChoices("SUPABASE_DB_URL", "DATABASE_URL")
+    )
 
     #: Embeddings. Must match the dimension the migration declared (768).
     embedding_model_name: str = "gemini-embedding-001"

@@ -14,7 +14,12 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.requests import Request
 
+from cvai.agents.knowledge import KnowledgeAgent
+from cvai.agents.matching import EmbeddingSimilarity, MatchingAgent
 from cvai.config import CvaiSettings, get_settings
+from cvai.knowledge.retrieval.embeddings import EmbeddingModel
+from cvai.orchestrator.run_store import NullRunStore, PostgresRunStore, RunStore
+from cvai.orchestrator.state import AgentTeam
 from cvai.provider.errors import AIError
 from cvai.provider.gemini import AIProvider
 from cvai.provider.keypool import KeyPool
@@ -59,6 +64,20 @@ def build_provider(settings: CvaiSettings) -> AIProvider | None:
     )
 
 
+def build_similarity(settings: CvaiSettings) -> EmbeddingSimilarity | None:
+    """Synonym detection for skill names, when there is a key to embed with."""
+    keys = settings.key_list
+    if not keys:
+        return None
+    return EmbeddingSimilarity(
+        EmbeddingModel(
+            settings.embedding_model_name,
+            api_key=keys[0],
+            dimensions=settings.embedding_dimensions,
+        )
+    )
+
+
 def register_error_handlers(app: FastAPI) -> None:
     """One error shape for the whole service: {"detail": {"code", "message"}}.
 
@@ -96,8 +115,10 @@ def create_app(
     settings: CvaiSettings | None = None,
     provider: Any | None = None,
     include_rag: bool = True,
+    run_store: RunStore | None = None,
 ) -> FastAPI:
-    """`provider` is injectable so tests run with a fake and make no API calls."""
+    """`provider` and `run_store` are injectable so tests make no API calls and
+    need no database."""
     settings = settings or get_settings()
 
     app = FastAPI(
@@ -114,16 +135,40 @@ def create_app(
 
     from cvai.api.resume_routes import router as resume_router
     from cvai.api.routes import router as cvai_router
+    from cvai.api.run_routes import router as run_router
 
     app.include_router(cvai_router)
     app.include_router(resume_router)
+    app.include_router(run_router)
 
+    knowledge: KnowledgeAgent | None = None
     if include_rag:
         # The existing retrieval service, mounted unchanged. Its own routes and
         # its INGEST_API_TOKEN rule are untouched by anything in cvai.
+        from cvai.knowledge.api.deps import research_agent_for
         from cvai.knowledge.api.main import create_app as create_rag_app
 
-        app.mount("/rag", create_rag_app())
+        rag_app = create_rag_app()
+        app.mount("/rag", rag_app)
+        # The same agent the /rag endpoints use, so there is one index and one
+        # set of embeddings in the process.
+        knowledge = KnowledgeAgent(lambda language: research_agent_for(rag_app, language))
+
+    app.state.team = (
+        AgentTeam.build(
+            app.state.provider,
+            matching=MatchingAgent(build_similarity(settings)),
+            knowledge=knowledge,
+        )
+        if app.state.provider is not None
+        else None
+    )
+    if run_store is not None:
+        app.state.run_store = run_store
+    else:
+        app.state.run_store = (
+            PostgresRunStore(settings.database_url) if settings.database_url else NullRunStore()
+        )
 
     return app
 

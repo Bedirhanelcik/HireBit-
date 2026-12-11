@@ -1,0 +1,130 @@
+"""The data that moves through the run graph.
+
+Everything in the state is plain JSON (dicts, lists, strings, numbers). That is
+what allows a checkpointer to store it later without teaching it our classes.
+Things that are not data, such as the agents and the usage ledger, travel in
+`RunContext` instead and are never stored.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from operator import add
+from typing import Annotated, Any, TypedDict
+
+from cvai.agents.advisor import AdvisorAgent
+from cvai.agents.critic import CriticAgent
+from cvai.agents.interview import InterviewAgent
+from cvai.agents.job import JobAgent
+from cvai.agents.knowledge import KnowledgeAgent
+from cvai.agents.matching import MatchingAgent
+from cvai.agents.writer import WriterAgent
+from cvai.provider.gemini import AIProvider, MediaPart, UsageLedger
+
+
+def merge(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
+    """Combine results from agents that ran at the same time."""
+    return {**left, **right}
+
+
+class Results(TypedDict):
+    """What every specialist node may write. Parallel nodes write these
+    together, so each field says how to combine."""
+
+    #: Capability name -> that agent's output.
+    outputs: Annotated[dict[str, Any], merge]
+    #: Capability name -> {"status": ok | empty | failed | skipped, "code", "message"}.
+    outcomes: Annotated[dict[str, Any], merge]
+    #: Anonymous step records. Counts and codes, never resume text.
+    steps: Annotated[list[dict[str, Any]], add]
+
+
+class RunState(Results):
+    user_id: str | None
+    thread_id: str
+    question: str
+    language: str
+    inputs: dict[str, Any]
+    #: Capability names the caller chose directly; null lets the router decide.
+    requested: list[str] | None
+
+    #: What the router decided.
+    decision: dict[str, Any]
+    #: What runs: the decision plus the dependencies it needs, in stages.
+    plan: list[list[str]]
+    stage: int
+    status: str
+
+    #: Filled by the memory nodes in phase 3.
+    memories: list[dict[str, Any]]
+    episodes: list[dict[str, Any]]
+
+
+class Task(TypedDict):
+    """One capability handed to one specialist node."""
+
+    capability: str
+    question: str
+    language: str
+    inputs: dict[str, Any]
+    outputs: dict[str, Any]
+    outcomes: dict[str, Any]
+    plan: list[list[str]]
+    selected: list[str]
+
+
+class WriterState(Results):
+    """The Writer/Critic loop: a Task plus the draft being worked on."""
+
+    capability: str
+    question: str
+    language: str
+    inputs: dict[str, Any]
+    plan: list[list[str]]
+    selected: list[str]
+    facts: list[dict[str, Any]]
+    draft: dict[str, Any] | None
+    report: dict[str, Any] | None
+    rounds: int
+
+
+@dataclass
+class AgentTeam:
+    """The specialists. A missing one removes its capabilities from the menu."""
+
+    provider: AIProvider
+    job: JobAgent
+    matching: MatchingAgent
+    writer: WriterAgent
+    critic: CriticAgent
+    advisor: AdvisorAgent
+    interview: InterviewAgent
+    knowledge: KnowledgeAgent | None = None
+
+    @classmethod
+    def build(
+        cls,
+        provider: AIProvider,
+        *,
+        matching: MatchingAgent | None = None,
+        knowledge: KnowledgeAgent | None = None,
+    ) -> "AgentTeam":
+        return cls(
+            provider=provider,
+            job=JobAgent(provider),
+            matching=matching or MatchingAgent(),
+            writer=WriterAgent(provider),
+            critic=CriticAgent(provider),
+            advisor=AdvisorAgent(provider),
+            interview=InterviewAgent(provider),
+            knowledge=knowledge,
+        )
+
+
+@dataclass
+class RunContext:
+    team: AgentTeam
+    ledger: UsageLedger = field(default_factory=UsageLedger)
+    #: The posting as a picture. Kept out of the state so that a stored
+    #: checkpoint never carries an upload.
+    job_image: MediaPart | None = None

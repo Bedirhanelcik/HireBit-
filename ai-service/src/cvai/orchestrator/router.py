@@ -108,10 +108,14 @@ def route(
     provider: AIProvider,
     context: frozenset[Requirement] = frozenset(),
     ledger: UsageLedger | None = None,
+    enabled: frozenset[Capability] | None = None,
 ) -> RoutingDecision:
-    """Decide which capabilities this request needs."""
-    offered = available_capabilities(context)
-    blocked = unavailable_capabilities(context)
+    """Decide which capabilities this request needs.
+
+    `enabled` limits the choice to what the caller can execute. Left out, every
+    registered capability is on offer.
+    """
+    offered = [c for c in available_capabilities(context) if enabled is None or c in enabled]
 
     try:
         raw = provider.structured(
@@ -126,13 +130,14 @@ def route(
         )
     except InvalidModelOutput as exc:
         logger.warning("Routing output could not be parsed: %s", exc.detail)
-        return _fallback(question, context, blocked)
+        return _fallback(context, enabled)
 
     return validate(
         intent=raw.intent,
         proposed=raw.selected_capabilities,
         reason=raw.reason,
         context=context,
+        enabled=enabled,
     )
 
 
@@ -142,6 +147,7 @@ def validate(
     proposed: list[str],
     reason: str,
     context: frozenset[Requirement],
+    enabled: frozenset[Capability] | None = None,
 ) -> RoutingDecision:
     """Turn a proposed capability list into an executable decision.
 
@@ -165,6 +171,10 @@ def validate(
             continue
 
         if capability in seen:
+            continue
+
+        if enabled is not None and capability not in enabled:
+            rejection_reasons[capability] = "Not available yet"
             continue
 
         missing = blocked.get(capability)
@@ -203,9 +213,7 @@ def validate(
 
 
 def _fallback(
-    question: str,
-    context: frozenset[Requirement],
-    blocked: dict[Capability, list[Requirement]],
+    context: frozenset[Requirement], enabled: frozenset[Capability] | None
 ) -> RoutingDecision:
     """Used when the routing model's reply cannot be parsed.
 
@@ -220,6 +228,7 @@ def _fallback(
         proposed=[Capability.RAG_SEARCH.value],
         reason="Routing could not be parsed; answering from cited sources only.",
         context=context,
+        enabled=enabled,
     )
     return RoutingDecision(
         intent=decision.intent,
