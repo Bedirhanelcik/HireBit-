@@ -130,6 +130,24 @@ class _TimedStep:
         return False  # never swallow the exception
 
 
+class _NullStep:
+    """Stands in when nothing is recording, so agents need no branching."""
+
+    detail: str | None = None
+    status: str | None = None
+
+    def __enter__(self) -> "_NullStep":
+        return self
+
+    def __exit__(self, *_: object) -> bool:
+        return False
+
+
+def optional_step(recorder: RunRecorder | None, **kwargs):
+    """`recorder.timed(...)`, or a step that records nothing."""
+    return recorder.timed(**kwargs) if recorder else _NullStep()
+
+
 def _trim(text: str | None) -> str | None:
     if text is None:
         return None

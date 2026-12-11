@@ -55,6 +55,14 @@ DEFAULT_MAX_BACKOFF_SECONDS = 20.0
 _RETRY_AFTER_RE = re.compile(r"retryDelay['\"]?\s*:\s*['\"]?(\d+(?:\.\d+)?)s", re.IGNORECASE)
 
 
+@dataclass(frozen=True)
+class MediaPart:
+    """An image or document sent alongside the prompt."""
+
+    data: bytes
+    mime_type: str
+
+
 @dataclass
 class UsageLedger:
     """Accumulates what one logical operation cost.
@@ -140,6 +148,7 @@ class AIProvider:
         ledger: UsageLedger | None = None,
         model: str | None = None,
         max_output_tokens: int | None = None,
+        media: MediaPart | None = None,
     ) -> TModel:
         """Ask for a validated instance of `schema`.
 
@@ -155,6 +164,7 @@ class AIProvider:
             ledger=ledger,
             model=model,
             max_output_tokens=max_output_tokens,
+            media=media,
         )
 
         parsed = getattr(response, "parsed", None)
@@ -208,8 +218,15 @@ class AIProvider:
         ledger: UsageLedger | None,
         model: str | None,
         max_output_tokens: int | None,
+        media: MediaPart | None = None,
     ):
         model_name = model or self.default_model
+        contents: object = prompt
+        if media is not None:
+            contents = [
+                types.Part.from_bytes(data=media.data, mime_type=media.mime_type),
+                prompt,
+            ]
         config = self._build_config(system, schema, max_output_tokens)
 
         last_error: Exception | None = None
@@ -229,7 +246,7 @@ class AIProvider:
             try:
                 client = self._client(key)
                 response = client.models.generate_content(  # type: ignore[attr-defined]
-                    model=model_name, contents=prompt, config=config
+                    model=model_name, contents=contents, config=config
                 )
             except genai_errors.APIError as exc:
                 status = getattr(exc, "code", None)

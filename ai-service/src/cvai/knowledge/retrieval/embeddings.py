@@ -36,6 +36,9 @@ DEFAULT_BATCH_SIZE = 32
 
 _QUERY_TASK = "RETRIEVAL_QUERY"
 _DOCUMENT_TASK = "RETRIEVAL_DOCUMENT"
+#: Iki kisa metnin ne kadar ayni sey oldugu (beceri eslestirme). Arama degil,
+#: bu yuzden sorgu/pasaj ayrimi yok.
+_SIMILARITY_TASK = "SEMANTIC_SIMILARITY"
 
 
 class EmbeddingModel:
@@ -119,6 +122,9 @@ class EmbeddingModel:
 
     def encode_passages(self, texts: list[str]) -> np.ndarray:
         return self._embed(list(texts), _DOCUMENT_TASK)
+
+    def encode_similarity(self, texts: list[str]) -> np.ndarray:
+        return self._embed(list(texts), _SIMILARITY_TASK)
 
     def encode_query(self, text: str) -> np.ndarray:
         return self._embed([text], _QUERY_TASK)[0]

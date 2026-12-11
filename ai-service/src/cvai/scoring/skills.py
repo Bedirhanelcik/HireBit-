@@ -116,6 +116,29 @@ def count_mentions(name: str, normalized_text: str) -> int:
     return len(re.findall(rf"(?<![a-z0-9+#])(?:{pattern})(?![a-z0-9+#])", normalized_text))
 
 
+def _whole_word(term: str, text: str, flags: int = 0) -> bool:
+    return bool(re.search(rf"(?<![\w+#]){re.escape(term)}(?![\w+#])", text, flags))
+
+
+def mentions_skill(name: str, text: str) -> bool:
+    """Does free text name this skill?
+
+    An ordinary word that is also a skill counts only when written as the skill
+    is ("React", not "react to changes").
+    """
+    return count_mentions(name, normalize_skill(text)) > 0 or _whole_word(name.strip(), text)
+
+
+def states_skill(name: str, text: str) -> bool:
+    """Is this skill supported by the text, under any spelling?
+
+    More lenient than `mentions_skill` on purpose: that one looks for claims,
+    this one for evidence.
+    """
+    normalized = normalize_skill(text)
+    return any(_whole_word(term, normalized) for term in spellings(name) if term)
+
+
 def known_skills_in(text: str) -> set[str]:
     """Canonical names of every catalogued skill a text mentions."""
     normalized = normalize_skill(text)

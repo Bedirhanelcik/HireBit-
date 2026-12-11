@@ -21,7 +21,7 @@ import logging
 from pydantic import BaseModel, Field
 
 from cvai.capabilities import Agent, Capability
-from cvai.observability import RunRecorder
+from cvai.observability import RunRecorder, optional_step
 from cvai.prompts import load_prompt
 from cvai.provider.errors import InvalidModelOutput
 from cvai.provider.gemini import AIProvider, UsageLedger
@@ -110,12 +110,9 @@ class ResumeAgent:
         back advice about a career history that is not in the document.
         """
         snippet = text[:MAX_INPUT_CHARS]
-        step = (
-            recorder.timed(agent=Agent.RESUME, action="classify_document", capability=Capability.RESUME_ANALYSIS)
-            if recorder
-            else _NullStep()
-        )
-        with step as tracked:
+        with optional_step(
+            recorder, agent=Agent.RESUME, action="classify_document", capability=Capability.RESUME_ANALYSIS
+        ) as tracked:
             result = self._provider.structured(
                 system=_CLASSIFY_SYSTEM,
                 prompt=f"Document:\n{snippet}",
@@ -139,12 +136,9 @@ class ResumeAgent:
         recorder: RunRecorder | None = None,
     ) -> StructuredResume:
         snippet = text[:MAX_INPUT_CHARS]
-        step = (
-            recorder.timed(agent=Agent.RESUME, action="parse_resume", capability=Capability.RESUME_ANALYSIS)
-            if recorder
-            else _NullStep()
-        )
-        with step as tracked:
+        with optional_step(
+            recorder, agent=Agent.RESUME, action="parse_resume", capability=Capability.RESUME_ANALYSIS
+        ) as tracked:
             result = self._provider.structured(
                 system=_PARSE_SYSTEM,
                 prompt=f"Resume:\n{snippet}",
@@ -173,12 +167,9 @@ class ResumeAgent:
         losing the analysis. Returning a fabricated narrative would be worse
         than returning none.
         """
-        step = (
-            recorder.timed(agent=Agent.RESUME, action="explain_assessment", capability=Capability.RESUME_ANALYSIS)
-            if recorder
-            else _NullStep()
-        )
-        with step as tracked:
+        with optional_step(
+            recorder, agent=Agent.RESUME, action="explain_assessment", capability=Capability.RESUME_ANALYSIS
+        ) as tracked:
             try:
                 result = self._provider.structured(
                     system=_NARRATIVE_SYSTEM,
@@ -202,24 +193,12 @@ class ResumeAgent:
                 return ResumeNarrative()
 
 
-class _NullStep:
-    """Used when no recorder was supplied, so the agent needs no branching."""
-
-    detail: str | None = None
-    status: str | None = None
-
-    def __enter__(self) -> "_NullStep":
-        return self
-
-    def __exit__(self, *_: object) -> bool:
-        return False
-
-
 def analyze_resume(
     text: str,
     *,
     provider: AIProvider,
     job_skills: list[str] | None = None,
+    explain: bool = True,
     ledger: UsageLedger | None = None,
     recorder: RunRecorder | None = None,
 ) -> dict[str, object]:
@@ -228,6 +207,10 @@ def analyze_resume(
     Returns a serialisable payload. Raises nothing for a non-resume -- that is
     a legitimate outcome and is reported in the payload so the caller can show
     the reason instead of an error.
+
+    `explain=False` skips the prose. Used when the structure is only an input
+    for another agent, so nobody would read the explanation it costs a model
+    call to write.
     """
     agent = ResumeAgent(provider)
 
@@ -243,16 +226,17 @@ def analyze_resume(
 
     # Deterministic, no model involved. Recorded as a step anyway because the
     # trace should show where the number came from.
-    step = (
-        recorder.timed(agent=Agent.RESUME, action="score_ats")
-        if recorder
-        else _NullStep()
-    )
-    with step as tracked:
+    with optional_step(
+        recorder, agent=Agent.RESUME, action="score_ats"
+    ) as tracked:
         score = score_resume(structured, job_skills=job_skills)
         tracked.detail = f"Computed {score.score}/100 from {len(score.factors)} weighted factors."
 
-    narrative = agent.explain(structured, score, ledger=ledger, recorder=recorder)
+    narrative = (
+        agent.explain(structured, score, ledger=ledger, recorder=recorder)
+        if explain
+        else ResumeNarrative()
+    )
 
     return {
         "is_resume": True,
