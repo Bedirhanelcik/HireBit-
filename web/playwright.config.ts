@@ -25,7 +25,8 @@ export default defineConfig({
   webServer: external
     ? undefined
     : {
-        command: "npm run dev -- --port 3200",
+        // CI runs the production build; locally the dev server is quicker to start.
+        command: process.env.CI ? "npm run start -- --port 3200" : "npm run dev -- --port 3200",
         url: "http://localhost:3200",
         reuseExistingServer: !process.env.CI,
         timeout: 180_000,
