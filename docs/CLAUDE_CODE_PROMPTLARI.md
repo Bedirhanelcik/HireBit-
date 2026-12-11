@@ -46,7 +46,7 @@ docs/PROJE_PLANI.md 1. ve 3. bölümleri oku. Faz 1'i uygula:
 
 ```
 docs/PROJE_PLANI.md'yi oku, Faz 2'yi uygula:
-1. Resmi Python mcp SDK (FastMCP) ile mcp_server/ altında bir MCP sunucusu yaz. Araçlar: rag_search, parse_resume, parse_job, score_match, esco_lookup, list_jobs, get_examples.
+1. Resmi Python mcp SDK (2.x, MCPServer) ile mcp_server/ altında bir MCP sunucusu yaz. Araçlar: rag_search, parse_resume, parse_job, score_match, esco_lookup, list_jobs, get_examples.
 2. Ajanlar bu araçları doğrudan import ederek DEĞİL, MCP istemcisi üzerinden çağırsın (stdio). Gerçek bir MCP entegrasyonu olduğu raporda gösterilebilmeli. Sunucunun Claude Desktop'a nasıl bağlanacağını README'ye yaz.
 3. ESCO API istemcisi: beceri adlarını normalize etsin, sonuçları diskte önbelleğe alsın. Türkçe desteğini kontrol et ve bana söyle.
 4. RAG korpusunu büyüt: CV yazımı, ATS kuralları, yetkinlik anlatımı, sektör bazlı beceri rehberleri. En az 30 doküman. Kaynakları açık lisanslı olsun ya da kendimiz yazalım, her dokümanın kaynağını corpus/SOURCES.md'ye yaz.

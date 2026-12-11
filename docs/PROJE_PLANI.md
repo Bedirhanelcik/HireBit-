@@ -200,9 +200,9 @@ Interview  Resume   Job      Matching   Writer    Critic   Advisor  Knowledge
 - **LangGraph**, `langgraph-checkpoint-postgres` (PostgresSaver + PostgresStore), Supabase Postgres + **pgvector** (hafızada anlamsal arama)
 - Gemini API ücretsiz katmanı. Limitler değişebilir, bu yüzden önbellek ve gereksiz çağrı yok.
 - Opsiyonel: **Ollama + llama3.1:8b** (lab'daki `ChatOllama` ile aynı). Yerel ve ücretsiz bir yedek LLM. Değerlendirmede Gemini ile karşılaştırılır; bu, rubrikteki "algoritma deneyleri" maddesine katkı sağlar.
-- Embedding: yerel `sentence-transformers` çok dilli model (ücretsiz, offline)
+- Embedding: Gemini `gemini-embedding-001`, 768 boyut (ücretsiz katman). Yerel model ~1,26 GB bellek istediği için seçilmedi
 - Chroma + BM25 + RRF (mevcut)
-- MCP: resmi Python `mcp` SDK (FastMCP)
+- MCP: resmi Python `mcp` SDK (2.x'te sunucu sınıfı `MCPServer`)
 - ESCO API (AB beceri taksonomisi, anahtarsız). Türkçe desteği kontrol edilmeli; yoksa İngilizce beceri adlarıyla eşlenir.
 - PDF/DOCX okuma: `pypdf` / `python-docx`
 
@@ -275,7 +275,7 @@ Diğer tablolar:
 | **Kalıcı hafıza** (Persistent Memory in LangGraph) | Thread'lerin yeniden başlatmadan sonra da sürmesi | `PostgresSaver` checkpointer, Supabase Postgres | Sayfa yenilense ya da kullanıcı ertesi gün gelse de yarım kalan CV sohbeti kaldığı yerden devam eder |
 | **Uzun süreli semantik hafıza** (Long-term semantic memory for facts and preferences, PostgreSQL EX1/EX2) | Kullanıcı hakkındaki gerçekler ve tercihleri | `PostgresStore` + pgvector indeksi, namespace `("memories", user_id)`. Ajana lab'daki gibi **`upsert_memory` / `delete_memory` araçları** verilir. Her ajan düğümünün başında `store.search(namespace, query=…, limit=20)` çalışır, sonuçlar system prompt'a "Bildiklerin" olarak eklenir | "Hedef pozisyon: backend", "CV'm 1 sayfa olsun", "Python ve React biliyor", "resmi dil tercih ediyor". Yeni CV'de, Advisor yorumunda ve ilan sıralamasında kullanılır |
 | **Epizodik hafıza** (Episodic memory and learning from past runs) | Geçmiş çalıştırmaların özeti: görev, yapılan, sonuç, ATS değişimi, kullanıcı geri bildirimi | Namespace `("episodes", agent_name)`. Her çalışmanın sonunda bir **reflection düğümü** "ne işe yaradı, ne yaramadı" diye yazar. Benzer görevde en iyi 2–3 epizod few-shot olarak gelir | Writer şunu öğrenir: "İlana göre uyarlamada eşleşen becerileri en üste taşımak ATS'yi ortalama +15 artırdı." Sonraki uyarlamada önce bunu dener |
-| **Prosedürel hafıza** (All Memory Types) | Ajanın kendi talimatları | `prompt_versions` + test seti kapısı (5.2) | Critic, Writer'ı sık reddediyorsa Writer prompt'u güncellenir. Testte daha iyiyse aktif olur |
+| **Prosedürel hafıza** (lab'larda yok, projenin eklemesi) | Ajanın kendi talimatları | `prompt_versions` + test seti kapısı (5.2) | Critic, Writer'ı sık reddediyorsa Writer prompt'u güncellenir. Testte daha iyiyse aktif olur |
 
 **Hafızanın görünür olması (demo ve etik için):**
 - Chatbot tekrar gelen kullanıcıyı hatırlar: "Tekrar hoş geldin Ali! Geçen sefer backend ilanlarına bakmıştın." Bu mesaj AI çağrısı yapmaz, hafızadan okur.
@@ -358,7 +358,8 @@ Lab notebook'ları `docs/course-labs/` altındadır. Lab'lardan **başlıklar ve
 | Multi-Agent LangGraph with 2 agents using Ollama (W10) | Writer + Critic ikilisi (Ollama sağlayıcısıyla da çalışır) |
 | LangGraph: Looping (W10) | Writer ↔ Critic döngüsü (en fazla 2 tur), ResearchAgent sorgu yenileme döngüsü |
 | Generate Your MCP Server, MCP, TOOLS-MCP (W9) | `mcp_server/` araçları + ajanların MCP istemcisi |
-| Memory lab'ları (W12) | Bölüm 5.1'deki beş hafıza türü |
+| Agentic RAG: belge yeterli mi, sorguyu yeniden yaz (W11) | ResearchAgent: en fazla 2 arama, yetersizse "bilmiyorum" |
+| Memory lab'ları (W12) | Bölüm 5.1: kısa süreli, kalıcı, semantik ve epizodik hafıza |
 
 Bu tablo raporda da yer alır (Program Design bölümü).
 
