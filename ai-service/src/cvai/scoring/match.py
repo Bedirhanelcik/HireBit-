@@ -32,7 +32,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from cvai.contracts.job import EducationLevel, StructuredJob
+from cvai.contracts.job import EducationLevel, Seniority, StructuredJob
 from cvai.resume.contracts import StructuredResume
 from cvai.scoring.ats import Factor
 from cvai.scoring.skills import (
@@ -43,7 +43,9 @@ from cvai.scoring.skills import (
     normalize_skill,
 )
 
-MATCH_VERSION = "match-v1"
+#: v2: the experience factor reads the posting's level and also counts being
+#: far above it; the keyword factor compares word stems, not whole words.
+MATCH_VERSION = "match-v2"
 
 MATCH_WEIGHTS: dict[str, float] = {
     "required_skills": 0.45,
@@ -356,14 +358,33 @@ def _coverage(matches: list[SkillMatch], label: str) -> Measure:
     return sum(_CREDIT[m.status] for m in matches) / len(matches), detail
 
 
+#: Usual years of experience per level: (least, most). None means no ceiling.
+LEVEL_YEARS: dict[Seniority, tuple[float, float | None]] = {
+    Seniority.INTERN: (0, 1),
+    Seniority.JUNIOR: (0, 2),
+    Seniority.MID: (2, 6),
+    Seniority.SENIOR: (5, None),
+    Seniority.LEAD: (7, None),
+}
+#: Credit lost per year above a level's ceiling, and the least that remains.
+#: An intern post is a poor match for someone with years of work behind them,
+#: and recruiters screen such applications out, so a fit must show it.
+OVER_RATE = 0.3
+OVER_FLOOR = 0.2
+
+
 def _experience(resume: ScorableResume, job: StructuredJob) -> Measure:
-    needed = job.min_years_experience
-    if not needed or needed <= 0:
+    least, most = LEVEL_YEARS.get(job.seniority, (0, None)) if job.seniority else (0, None)
+    needed = job.min_years_experience if job.min_years_experience else least
+    if not needed and most is None:
         return None
-    return (
-        min(1.0, resume.experience_years / needed),
-        f"{resume.experience_years:g} years listed, {needed:g} asked for.",
-    )
+    years = resume.experience_years
+    value = min(1.0, years / needed) if needed else 1.0
+    detail = f"{years:g} years listed, {needed:g} asked for." if needed else f"{years:g} years listed."
+    if most is not None and years > most:
+        value *= max(OVER_FLOOR, 1 - OVER_RATE * (years - most))
+        detail = f"{years:g} years listed; well above a {job.seniority.value} role."
+    return value, detail
 
 
 def _education(resume: ScorableResume, job: StructuredJob) -> Measure:
@@ -402,12 +423,18 @@ def _words(text: str) -> set[str]:
     }
 
 
+def _stems(words: set[str]) -> set[str]:
+    # Turkish adds suffixes ("geliştirme", "geliştirici", "geliştirdim"); the
+    # first five letters are what the forms of a word share.
+    return {word[:5] for word in words}
+
+
 def _keywords(resume: ScorableResume, job: StructuredJob) -> Measure:
-    """Overlap with how the posting describes the work itself."""
-    wanted = _words(" ".join([job.title or "", *job.responsibilities]))
+    """Overlap with how the posting describes the work itself, by word stem."""
+    wanted = _stems(_words(" ".join([job.title or "", *job.responsibilities])))
     if not wanted:
         return None
-    have = _words(f"{resume.work_text} {' '.join(resume.skills)}")
+    have = _stems(_words(f"{resume.work_text} {' '.join(resume.skills)}"))
     hits = len(wanted & have)
     # Nobody repeats a posting word for word; half of it is a full match.
     return min(1.0, hits / (len(wanted) * 0.5)), f"{hits} of {len(wanted)} role terms appear."

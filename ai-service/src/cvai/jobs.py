@@ -15,7 +15,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from cvai.contracts.job import StructuredJob
+from cvai.contracts.job import Seniority, StructuredJob
 from cvai.scoring.skills import normalize_skill
 
 SEED_PATH = Path("data/demo_jobs.json")
@@ -52,6 +52,20 @@ order by c.name, j.title
 """
 
 
+def _seniority(value: str | None) -> Seniority | None:
+    try:
+        return Seniority(value) if value else None
+    except ValueError:
+        return None
+
+
+def _with_seniority(job: StructuredJob, level: str | None) -> StructuredJob:
+    """The catalogue knows each posting's level; the scorer reads it from the posting."""
+    if job.seniority is not None:
+        return job
+    return job.model_copy(update={"seniority": _seniority(level)})
+
+
 def from_database(dsn: str) -> list[JobListing]:
     import psycopg
 
@@ -63,7 +77,7 @@ def from_database(dsn: str) -> list[JobListing]:
             description=row[1],
             seniority=row[2],
             work_mode=row[3],
-            structured=StructuredJob.model_validate(row[4]),
+            structured=_with_seniority(StructuredJob.model_validate(row[4]), row[2]),
             company=Company(**dict(zip(Company.model_fields, row[5:]))),
         )
         for row in rows
@@ -81,6 +95,7 @@ def from_file(path: Path = SEED_PATH) -> list[JobListing]:
             work_mode=job["work_mode"],
             company=companies[job["company"]],
             structured=StructuredJob(
+                seniority=_seniority(job["seniority"]),
                 company=companies[job["company"]].name,
                 location=companies[job["company"]].location,
                 summary=job["description"],

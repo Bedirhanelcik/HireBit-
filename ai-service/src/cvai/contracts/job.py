@@ -19,6 +19,14 @@ class EducationLevel(str, Enum):
         return list(EducationLevel).index(self)
 
 
+class Seniority(str, Enum):
+    INTERN = "intern"
+    JUNIOR = "junior"
+    MID = "mid"
+    SENIOR = "senior"
+    LEAD = "lead"
+
+
 class StructuredJob(BaseModel):
     """A posting as stated. A null field means the posting does not say."""
 
@@ -33,6 +41,8 @@ class StructuredJob(BaseModel):
     preferred_skills: list[str] = Field(default_factory=list)
     responsibilities: list[str] = Field(default_factory=list)
     min_years_experience: float | None = None
+    #: The level the posting names ("Stajyer", "Kıdemli"). Null when unsaid.
+    seniority: Seniority | None = None
     education_level: EducationLevel | None = None
     education_fields: list[str] = Field(default_factory=list)
     location: str | None = None
