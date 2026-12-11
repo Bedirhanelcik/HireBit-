@@ -34,6 +34,7 @@ from cvai.capabilities import (
     topological_stages,
     unavailable_capabilities,
 )
+from cvai.prompts import load_prompt
 from cvai.provider.errors import InvalidModelOutput
 from cvai.provider.gemini import AIProvider, UsageLedger
 
@@ -80,28 +81,7 @@ class RoutingDecision:
         }
 
 
-_SYSTEM = """\
-You are the routing unit of a career-intelligence system. Given a user request \
-and the capabilities currently available, decide which capabilities are needed \
-to answer it well.
-
-Select the smallest set that genuinely answers the request. Do not select a \
-capability because it might be interesting, because it would make the system \
-look thorough, or because it is usually useful. Every selected capability costs \
-a model call and the user waits for it.
-
-Rules:
-- Select a capability only when its output changes the answer.
-- Asking how good a resume is needs analysis, not optimisation. Asking to \
-improve or rewrite it needs optimisation.
-- A question about one named role needs job analysis; a request to find roles \
-needs job search. These are rarely both correct.
-- Recommendation capabilities turn other findings into advice; select one only \
-when the user wants a judgement.
-- Greetings, thanks, and questions about the product itself need no \
-capabilities at all. Returning an empty list is a correct answer.
-
-Give the intent as a short snake_case label and the reason in one sentence."""
+_SYSTEM = load_prompt("orchestrator", "route")
 
 
 def build_prompt(question: str, offered: list[Capability], context: frozenset[Requirement]) -> str:

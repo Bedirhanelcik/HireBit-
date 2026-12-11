@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 
 from cvai.capabilities import Agent, Capability
 from cvai.observability import RunRecorder
+from cvai.prompts import load_prompt
 from cvai.provider.errors import InvalidModelOutput
 from cvai.provider.gemini import AIProvider, UsageLedger
 from cvai.resume.contracts import DocumentClassification, StructuredResume
@@ -43,53 +44,11 @@ class ResumeNarrative(BaseModel):
     missing_keywords: list[str] = Field(default_factory=list, max_length=12)
 
 
-_CLASSIFY_SYSTEM = """\
-Decide whether the document is a professional resume or CV.
+_CLASSIFY_SYSTEM = load_prompt("resume", "classify")
 
-A resume does NOT need every possible section. Treat it as a resume when it \
-describes ONE person's career: a name, some way to contact them, and at least \
-one of work experience, education, projects or skills. Missing sections make a \
-WEAK resume, not a non-resume -- do not reject on those grounds.
+_PARSE_SYSTEM = load_prompt("resume", "parse")
 
-Return is_resume=false only when the document is plainly something else: \
-lecture notes, an exam paper, homework, a book chapter, a research paper, an \
-article, a presentation, meeting notes, a contract, an invoice, or unstructured \
-text with no career content.
-
-When rejecting, say what the document appears to be in one short sentence."""
-
-_PARSE_SYSTEM = """\
-Extract the resume into the given structure. You are transcribing, not judging.
-
-Rules:
-- Copy facts as the document states them. Do not infer, improve or invent.
-- Leave a field null when the document does not state it. A null is correct and \
-useful; a plausible guess is neither.
-- Keep dates as written ("2021 - Present", "Mar 2019"). Do not normalise them.
-- Put each achievement line under the role it belongs to, as its own bullet.
-- For every skill, set `evidence` to the phrase in the document that shows it. \
-If a skill is only named in a list with nothing supporting it, leave evidence \
-null -- that distinction is measured later, so do not paper over it.
-- Put terms you could not confidently place into unresolved_terms rather than \
-dropping them."""
-
-_NARRATIVE_SYSTEM = """\
-You are explaining an already-computed resume assessment to its author.
-
-You are given the resume's structure and the SCORED FACTORS, each with the \
-measurement behind it. Write the explanation FROM those factors.
-
-Rules:
-- Never state or imply a different score, and never dispute a factor. The \
-numbers are computed, not negotiable.
-- Ground every weakness in a factor that actually scored low. If a factor \
-scored well, it is not a weakness.
-- Recommendations must be concrete and specific to this document: name the \
-section or the line to change, not general resume advice.
-- missing_keywords: skills or terms a reader would expect for this candidate's \
-apparent direction and which are genuinely absent. Leave it empty rather than \
-padding it.
-- Be direct and brief. One sentence per item."""
+_NARRATIVE_SYSTEM = load_prompt("resume", "explain")
 
 
 def _format_factors(score: AtsScore) -> str:

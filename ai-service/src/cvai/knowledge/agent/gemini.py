@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from cvai.knowledge.agent.config import AgentSettings
 from cvai.knowledge.agent.contracts import PassageAssessment, RetrievalDecision
 from cvai.knowledge.contracts import Passage
+from cvai.prompts import load_prompt
 from cvai.knowledge.i18n import (
     CORPUS_LANGUAGE_NAME,
     DEFAULT_LANGUAGE,
@@ -61,42 +62,17 @@ class SynthesisOut(BaseModel):
 # bir sorgu anahtar kelime tarafini tamamen kor birakir. Cevap ve kullaniciya
 # gorunen gerekceler ise kullanicinin sectigi dilde uretilir.
 
-_DECIDE_SYSTEM = (
-    "You are the decision unit of a research agent working over a document "
-    "archive. Decide whether the archive must be searched to answer the given "
-    "question. Greetings, small talk, pure arithmetic and formatting requests "
-    "need no search; questions asking for factual, historical, geographical or "
-    "technical information do. If a search is needed, produce a short search "
-    f"query reduced to keywords, written in {CORPUS_LANGUAGE_NAME}, because the "
-    "archive is written in that language and keyword matching is literal. "
-    "Give the reason in one short sentence."
+_DECIDE_SYSTEM = load_prompt(
+    "knowledge", "decide", corpus_language=CORPUS_LANGUAGE_NAME
 )
 
-_ASSESS_SYSTEM = (
-    "You are the assessment unit of a research agent. Decide whether the given "
-    "passages are sufficient to answer the question. If they answer it "
-    "directly, set sufficient=true. If not, set sufficient=false and suggest a "
-    "different search query (refined_query) that could retrieve better "
-    f"results, written in {CORPUS_LANGUAGE_NAME} like the archive; leave "
-    "refined_query empty when you have no new idea. Do not guess; look only at "
-    "the text you were given. Give the reason in one short sentence."
+_ASSESS_SYSTEM = load_prompt(
+    "knowledge", "assess", corpus_language=CORPUS_LANGUAGE_NAME
 )
 
-_SYNTHESIZE_SYSTEM = (
-    "You are a question answering assistant. Base your answer ONLY on the "
-    "passages you were given. After each claim, append the identifier of the "
-    "passage the information came from in square brackets, for example "
-    "[file.md::0]. Use only the passage identifiers you were given; never "
-    "invent a source and never add information that is not in the passages. "
-    "Keep passage identifiers, file names and numbers exactly as they appear; "
-    "do not translate or reformat them. Answer briefly and directly."
-)
+_SYNTHESIZE_SYSTEM = load_prompt("knowledge", "synthesize")
 
-_DIRECT_SYSTEM = (
-    "You are a helpful assistant. This question needs no document search. "
-    "Answer briefly and directly. Do not cite sources unless you are making a "
-    "factual claim."
-)
+_DIRECT_SYSTEM = load_prompt("knowledge", "direct")
 
 
 def _with_language(system: str, pack: LanguagePack) -> str:
