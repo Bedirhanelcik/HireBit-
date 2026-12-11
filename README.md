@@ -1,14 +1,57 @@
-# AI Proje
+# CV.AI
 
-Monorepo of AI projects. Each folder is an independent project with its own README, dependencies and `.env.example`.
+Türkçe, oyun hissi veren, ücretsiz bir CV hazırlama ve ATS simülasyonu. Arka planda
+çok ajanlı bir yapay zekâ sistemi çalışır. SENG360 Agentic AI dersi, Part 2 projesi.
 
-| Folder | Description |
+## Klasörler
+
+| Klasör | İçerik |
 |---|---|
-| `agent-lab-web/` | Agent Lab web app (Next.js) |
-| `crux-web/` | Crux web app (Next.js + Supabase) |
-| `CvMatch-app/CvMatch-app-main/` | CvMatch app (Next.js) |
-| `LLM/` | promptevals — LLM prompt evaluation toolkit (Python) |
-| `RAG/` | Turkish RAG service (Python, FastAPI + UI) |
+| `ai-service/` | Python backend: orchestrator, uzman ajanlar, RAG, API, değerlendirme |
+| `web/` | Ana site (Next.js + Supabase) |
+| `panel/` | Ajan izleme ve ölçüm paneli (Next.js) |
+| `docs/` | Proje planı, ödev dosyaları, eski tasarım notları (`history/`) |
+| `design/refs/` | Referans görseller |
 
-The git history of `agent-lab-web`, `crux-web`, `LLM` and `RAG` is preserved under their folders.
-Secrets are not committed — copy each project's `.env.example` to `.env` / `.env.local` and fill in your own values.
+Sistemin tamamı ve fazlar: [docs/PROJE_PLANI.md](docs/PROJE_PLANI.md).
+AI kullanımı kaydı: [AI_USAGE.md](AI_USAGE.md).
+
+## Çalıştırma
+
+Gerekenler: Python 3.11+, [uv](https://docs.astral.sh/uv/), Node.js 24+.
+
+Önce şablonları kopyalayıp doldurun. Gerçek değerler git'e girmez.
+
+| Şablon | Kopyası |
+|---|---|
+| `ai-service/.env.example` | `ai-service/.env` |
+| `web/.env.example` | `web/.env.local` |
+| `panel/.env.example` | `panel/.env.local` (isteğe bağlı; yoksa demo modu) |
+
+```bash
+# 1) Backend: http://localhost:8000
+cd ai-service
+uv sync --no-editable
+uv run --no-editable uvicorn --app-dir src cvai.api.main:app --port 8000
+
+# 2) Site: http://localhost:3000
+cd web && npm install && npm run dev
+
+# 3) Panel: http://localhost:3001
+cd panel && npm install && npm run dev -- --port 3001
+```
+
+Panelin canlı modu için `panel/.env.local`: `DEMO_MODE=false`,
+`AGENT_API_URL=http://localhost:8000/rag`.
+
+## Testler
+
+```bash
+cd ai-service && uv run --no-editable pytest                    # backend
+cd ai-service && uv run --no-editable pytest eval/promptevals   # değerlendirme aracı
+cd web && npm test
+cd panel && npm test
+```
+
+Bu testler ücretsizdir ve AI çağrısı yapmaz. `web` içindeki `npm run test:db`
+gerçek bir Supabase veritabanı ister, bu yüzden CI'da çalışmaz.

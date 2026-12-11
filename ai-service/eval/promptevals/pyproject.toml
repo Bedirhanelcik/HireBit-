@@ -1,0 +1,44 @@
+[project]
+name = "promptevals"
+version = "0.1.0"
+description = "A CLI tool for systematically evaluating LLM prompts and applications."
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.12",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "anthropic>=0.40",
+    "google-genai>=1.0.0",
+    "httpx>=0.27",
+    "jinja2>=3.1",
+    "jsonschema>=4.21",
+    "rich>=13.7",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+promptevals = "promptevals.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# The Jinja template is loaded from disk at runtime (report/html.py resolves it
+# relative to __file__), so it has to travel with the wheel. Without this it is
+# simply absent from an installed copy and `--output report.html` fails with
+# TemplateNotFound -- which is exactly how the RAG project installs promptevals
+# (`editable = false`), so the eval report was broken wherever it mattered most.
+[tool.setuptools.package-data]
+"promptevals.report" = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+# Import from the working tree. An editable install records an absolute path in
+# a .pth file, which broke every test here once the folder was moved.
+pythonpath = ["src"]

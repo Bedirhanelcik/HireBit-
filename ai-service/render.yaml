@@ -1,0 +1,64 @@
+# Render blueprint -- Free plan icin.
+#
+# Sirlar burada TUTULMAZ: `sync: false` isaretli degiskenler Render panelinden
+# (veya secret olarak) girilir ve repoya hicbir zaman yazilmaz.
+#
+# Free planda kalici disk YOKTUR. Bu yuzden Chroma index'i container'in gecici
+# dosya sisteminde yasar ve her deploy/restart sonrasi sifirlanir; dokumanlarin
+# `scripts/ingest.py` ile yeniden ingest edilmesi gerekir (README'ye bkz.).
+services:
+  - type: web
+    name: cvai-ai-service
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      # --- Gemini: tek LLM + embedding saglayicisi ---
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_AGENT_MODEL
+        value: gemini-2.5-flash
+
+      # --- Embedding (yerel ML modeli yuklenmez) ---
+      - key: EMBEDDING_MODEL_NAME
+        value: gemini-embedding-001
+      - key: EMBEDDING_DIMENSIONS
+        value: "768"
+
+      # --- Retrieval ---
+      - key: CHROMA_PERSIST_DIR
+        value: /app/data/chroma
+      - key: CHUNK_SIZE
+        value: "1000"
+      - key: CHUNK_OVERLAP
+        value: "150"
+      - key: TOP_K_VECTOR
+        value: "10"
+      - key: TOP_K_KEYWORD
+        value: "10"
+      - key: TOP_K_FINAL
+        value: "5"
+      - key: RRF_K
+        value: "60"
+
+      # --- Yazma yetkisi. Korpusu degistiren TUM uclar (/upload, /ingest,
+      #     dokuman silme ve sifirlama) bu token'i ister. Deger Render
+      #     tarafinda uretilir ve panelden okunur; repoya hic yazilmaz.
+      #     Token olmadan yazma uclari 503, yanlis token'la 401 doner. ---
+      - key: INGEST_API_TOKEN
+        generateValue: true
+
+      # --- `/upload` ortam anahtari -- YETKI DEGIL (onu token yapar). "true"
+      #     ise uc nokta gecerli token'la calisir; "false" yapilirsa gecerli
+      #     token'la bile 403 upload_disabled doner ve dagitim salt okunur olur
+      #     (token iptal etmeye gerek kalmadan, ornegin sunum sirasinda).
+      #     Silme/sifirlama bu bayraga bakmaz, yalnizca token ister. ---
+      - key: UPLOAD_ENABLED
+        value: "true"
+      - key: UPLOAD_MAX_BYTES
+        value: "10485760"
+
+      # --- CORS: tarayici backend'e dogrudan konusmadigi icin bos ---
+      # - key: ALLOWED_ORIGINS
+      #   value: https://ornek.vercel.app

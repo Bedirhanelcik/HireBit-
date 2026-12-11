@@ -1,0 +1,56 @@
+[project]
+name = "cvai-ai-service"
+version = "0.1.0"
+description = "CV.AI multi-agent backend: orchestrator, specialist agents, RAG and evaluation"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "chromadb>=0.5",
+    "numpy>=1.26",
+    "rank-bm25>=0.2.2",
+    "pydantic-settings>=2.4",
+    "pypdf>=4.3",
+    "python-multipart>=0.0.9",
+    "requests>=2.32",
+    "google-genai>=1.0.0",
+    "psycopg[binary]>=3.2",
+    "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+# LEGACY -- production path'inde kullanilmaz. Eski /query ucu (Claude ile cevap
+# uretme) ve Streamlit arayuzu icin. Uretim imaji bunlari icermez; gerekirse
+# `uv sync --extra legacy` ile kurulur.
+legacy = ["anthropic>=0.34", "streamlit>=1.38"]
+
+[dependency-groups]
+# promptevals yalnizca degerlendirme (eval) yolunda gerekiyor; dev grubunda
+# tutuluyor, Dockerfile'lar `uv sync --no-dev` kullandigi icin production
+# image'ina girmiyor.
+dev = ["pytest>=8.3", "pytest-asyncio>=0.23", "promptevals"]
+
+[tool.uv.sources]
+promptevals = { path = "eval/promptevals", editable = false }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cvai"]
+
+[tool.pytest.ini_options]
+# Import the packages from the working tree rather than from site-packages.
+#
+# This repo installs itself with `--no-editable` on purpose: it lives under a
+# OneDrive path containing non-ASCII characters, and the .pth file an editable
+# install writes cannot be read under Windows' cp1254 code page. The cost was
+# that every source edit needed a `uv sync --reinstall-package` before tests
+# saw it. Pointing pytest at `src` removes that round trip and has the better
+# property anyway -- the suite tests the code in the tree, not a stale copy.
+# "." lets test modules import their shared fixtures as `tests.fixtures`.
+pythonpath = ["src", "."]
+# promptevals has its own suite and pytest settings; run it separately with
+# `uv run --no-editable pytest eval/promptevals`.
+testpaths = ["tests"]

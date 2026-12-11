@@ -30,3 +30,6 @@ coverage/
 docs/course-labs/
 
 .DS_Store
+
+# Retired prototype, kept on disk only (also in git tag before-phase-0)
+archive/

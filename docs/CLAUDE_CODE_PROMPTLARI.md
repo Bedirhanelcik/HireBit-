@@ -71,7 +71,7 @@ docs/PROJE_PLANI.md 5. bölümü baştan sona oku. Dersin Week 12 lab'ındaki La
 ## Faz 4 (B) — Ölçüm
 
 ```
-docs/PROJE_PLANI.md 6. bölümü uygula. eval/ altında: veri setleri (60 CV–ilan çifti şablonu: etiket sütunlarını biz dolduracağız; 50 router isteği; 50 RAG sorusu), her ölçüm için script, 5 tekrarlı koşu, ort ± std, bootstrap %95 GA, Spearman, Cohen κ, Wilcoxon, recall@k/MRR, adalet testi (isim/cinsiyet/yaş değiştirerek). Sonuçlar eval/results/*.json; agent-lab-web değerlendirme sayfası bu dosyaları okusun; her grafiği rapor için PNG olarak da kaydet. Sahte CV'ler kurgusal kişilerle üretilsin.
+docs/PROJE_PLANI.md 6. bölümü uygula. eval/ altında: veri setleri (60 CV–ilan çifti şablonu: etiket sütunlarını biz dolduracağız; 50 router isteği; 50 RAG sorusu), her ölçüm için script, 5 tekrarlı koşu, ort ± std, bootstrap %95 GA, Spearman, Cohen κ, Wilcoxon, recall@k/MRR, adalet testi (isim/cinsiyet/yaş değiştirerek). Sonuçlar eval/results/*.json; panel değerlendirme sayfası bu dosyaları okusun; her grafiği rapor için PNG olarak da kaydet. Sahte CV'ler kurgusal kişilerle üretilsin.
 ```
 
 ---
@@ -79,7 +79,7 @@ docs/PROJE_PLANI.md 6. bölümü uygula. eval/ altında: veri setleri (60 CV–i
 ## Faz 5 (F) — Tasarım sistemi ve landing
 
 ```
-docs/PROJE_PLANI.md 2.1 ve 4.2'yi, .claude/skills/cvai-game-ui/SKILL.md'yi ve design/refs/landing.png'yi oku. crux-web'de Faz 5'i uygula:
+docs/PROJE_PLANI.md 2.1 ve 4.2'yi, .claude/skills/cvai-game-ui/SKILL.md'yi ve design/refs/landing.png'yi oku. web'de Faz 5'i uygula:
 1. Tasarım token'ları, fontlar, PixelButton, PixelPanel, SceneTransition (kararma), SoundManager (howler, sprite, ses aç/kapa), Mascot bileşeni.
 2. Landing: görseldeki iki panel, altında Lenis + GSAP ScrollTrigger ile 3–4 scroll sahnesi (Nasıl çalışır, Ajanlarımız, Verin sende, SSS).
 3. Kimlik (plan 4.4): klasik login/register YOK. Site açılınca arka planda sessizce Supabase anonim oturumu açılsın. İlk CV kaydında veya ilk başvuruda, tek seferlik onay kutusuyla profiles satırı CV'den çıkan ad/soyad/iletişim bilgileriyle otomatik oluşsun. 4.4 şeması için tipler. Sağ üstteki "CV'lerim/Başvurularım" butonu sadece kullanıcının en az bir CV'si veya başvurusu varsa görünsün.

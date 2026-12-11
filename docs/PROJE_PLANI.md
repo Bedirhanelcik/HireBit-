@@ -36,13 +36,13 @@ Hocanın rubriğine göre %70+ ve %80+ için şartlar ve bunları karşılayan p
 - Mevcut ajan kodları atılmaz, düğüm olarak sarmalanır.
 - Hafıza için LangGraph'ın kendi yapıları kullanılır: `PostgresSaver` (checkpointer) ve `PostgresStore`. Bağlantı Supabase'in Postgres'ine yapılır, yani ek bir servis gerekmez.
 
-Mevcut 5 projeden:
+Klasörler (Faz 0'da birleştirildi, tek ürün: CV.AI):
 
-- `RAG/` (Python, FastAPI, ajanlar) → **ana backend**. Adı `ai-service/` olabilir.
-- `crux-web/` (Next.js + Supabase) → **ana ürün sitesi**.
-- `agent-lab-web/` → **ajan izleme ve değerlendirme paneli** (rapor ekran görüntüleri buradan).
-- `LLM/` (promptevals) → değerlendirme kodu `ai-service/eval/` içine taşınır.
-- `CvMatch/` → arşivlenir (`archive/`), işe yarayan mantık varsa taşınır.
+- `ai-service/` (Python, FastAPI, ajanlar) → **ana backend**. Kod `src/cvai/` altında, RAG `src/cvai/knowledge/` içinde.
+- `web/` (Next.js + Supabase) → **ana ürün sitesi**.
+- `panel/` → **ajan izleme ve değerlendirme paneli** (rapor ekran görüntüleri buradan).
+- `ai-service/eval/` → değerlendirme kodu ve `promptevals` aracı.
+- `archive/` → emekli prototip. Diskte durur, git'e ve teslime girmez.
 
 ---
 
@@ -207,7 +207,7 @@ Interview  Resume   Job      Matching   Writer    Critic   Advisor  Knowledge
 - PDF/DOCX okuma: `pypdf` / `python-docx`
 
 ### 4.2 Frontend
-- Next.js + TypeScript + Tailwind (crux-web)
+- Next.js + TypeScript + Tailwind (web)
 - Animasyon:
   - **Motion (Framer Motion)**: UI geçişleri
   - **GSAP + ScrollTrigger**: scroll sahneleri
@@ -318,7 +318,7 @@ Raporda "öncesi / sonrası" grafiği bu fazdan gelir.
 | Maliyet / gecikme | Ajan başına ort. gecikme, LLM çağrı sayısı (ücretsiz katmanda kalma kanıtı) |
 
 - Sonuçlar `eval/results/*.json` dosyalarına yazılır.
-- agent-lab-web'de grafiklenir.
+- panel'de grafiklenir.
 - Rapor için PNG olarak dışa aktarılır.
 
 ---
@@ -400,6 +400,6 @@ Bu tablo raporda da yer alır (Program Design bölümü).
 3. Başvuru sonucu
 4. "Bu ilana göre CV'mi iyileştir" (Writer↔Critic canlı)
 5. Tekrar gelen kullanıcı ve hafıza
-6. agent-lab-web'de graf izi ve istatistikler
+6. panel'de graf izi ve istatistikler
 
 Her grup üyesi grafın bir parçasını anlatabilecek durumda olmalı.
