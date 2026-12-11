@@ -1,7 +1,15 @@
 # ai-service: CV.AI backend
 
 Orchestrator, uzman ajanlar ve API `src/cvai/` altındadır. Kurulum ve çalıştırma için kökteki
-[README](../README.md). Bu belgenin kalanı RAG ve araştırma ajanını (`src/cvai/knowledge/`) anlatır.
+[README](../README.md).
+
+| Uç | İş |
+|---|---|
+| `POST /v1/run` | İsteği planlar, gereken ajanları çalıştırır, her birinin sonucunu döner ([graf](../docs/graph.md)) |
+| `POST /v1/route` | Yalnızca plan |
+| `POST /v1/resume/analyze` | Yalnızca CV analizi |
+
+Hepsi `CVAI_SERVICE_TOKEN` ister. Bu belgenin kalanı RAG ve araştırma ajanını (`src/cvai/knowledge/`) anlatır.
 
 Türkçe dokümanlar (PDF, TXT, MD) üzerinde kaynak göstererek soru cevaplayan bir Retrieval-Augmented Generation (RAG) uygulaması. FastAPI tabanlı bir API, hibrit (vektör + anahtar kelime) arama, aramanın gerekip gerekmediğine kendisi karar veren bir araştırma agent'ı ve Gemini ile yanıt üretimi içerir. Arayüz `panel/` klasöründedir (Next.js); buradaki Streamlit uygulaması artık opsiyonel `legacy` eki olarak korunuyor.
 

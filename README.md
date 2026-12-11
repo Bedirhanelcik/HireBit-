@@ -14,6 +14,7 @@ Türkçe, oyun hissi veren, ücretsiz bir CV hazırlama ve ATS simülasyonu. Ark
 | `design/refs/` | Referans görseller |
 
 Sistemin tamamı ve fazlar: [docs/PROJE_PLANI.md](docs/PROJE_PLANI.md).
+Ajanların çalışma sırası: [docs/graph.md](docs/graph.md).
 AI kullanımı kaydı: [AI_USAGE.md](AI_USAGE.md).
 
 ## Çalıştırma
@@ -53,5 +54,8 @@ cd web && npm test
 cd panel && npm test
 ```
 
-Bu testler ücretsizdir ve AI çağrısı yapmaz. `web` içindeki `npm run test:db`
+Ajan ekibini gerçek modelle bir kez denemek için (Gemini kotası harcar, uydurma kişi verisi kullanır):
+`cd ai-service && uv run --no-editable python scripts/run_smoke.py match` ya da `tailor`.
+
+Yukarıdaki testler ücretsizdir ve AI çağrısı yapmaz. `web` içindeki `npm run test:db`
 gerçek bir Supabase veritabanı ister, bu yüzden CI'da çalışmaz.

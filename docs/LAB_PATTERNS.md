@@ -4,17 +4,17 @@ SENG360 Week 9–12 sunumları ve 20 lab notebook'undan çıkarıldı (2026-12-1
 başlıklar ve ana konular esas alındı; ders kodu kopyalanmadı. Kaynak dosyalar hocaya ait
 olduğu için `docs/course-labs/` altında, git dışında durur.
 
-Durum: ✅ çalışıyor · 🔨 Faz 1 · ⏳ sonraki faz
+Durum: ✅ çalışıyor · ⏳ sonraki faz
 
 ## Ajan tasarımı
 
 | Ders konusu | Kaynak | Projede | Durum |
 |---|---|---|---|
-| Manager-Worker | W12, sayfa 20–24 | Orchestrator yönetir, uzman ajanlar çalışır | 🔨 |
-| Plan-and-Execute: hata olunca körlemesine tekrar etmez, planı uyarlar | W12, 19 | Executor bir kez yeniden dener, sonra yalnızca bağımlı adımları atlar | 🔨 |
-| Sıralı ve paralel iş birliği | W12, 46 | Bağımlı yetenekler sırayla, bağımsızlar aynı aşamada paralel | 🔨 |
-| Reflection | W12, 44 | Writer yazar, Critic denetler, en fazla 2 tur | 🔨 |
-| Guardrails: kod denetimi + LLM-as-a-Judge + insan onayı | W12, 43 | Critic önce kodla, sonra LLM ile bakar; yetkinlikleri kullanıcı onaylar | 🔨 |
+| Manager-Worker | W12, sayfa 20–24 | Orchestrator yönetir, uzman ajanlar çalışır | ✅ |
+| Plan-and-Execute: hata olunca körlemesine tekrar etmez, planı uyarlar | W12, 19 | Executor bir kez yeniden dener, sonra yalnızca bağımlı adımları atlar | ✅ |
+| Sıralı ve paralel iş birliği | W12, 46 | Bağımlı yetenekler sırayla, bağımsızlar aynı aşamada paralel | ✅ |
+| Reflection | W12, 44 | Writer yazar, Critic denetler, en fazla 2 tur | ✅ |
+| Guardrails: kod denetimi + LLM-as-a-Judge + insan onayı | W12, 43 | Critic önce kodla, sonra LLM ile bakar; yetkinlikleri kullanıcı onaylar | ✅ |
 | "Define Interfaces, Not Vibes" | W12, 47 | Ajanlar arası bütün veri Pydantic şemalı | ✅ |
 | Tam iz kaydı, token ve deneme sayısı | W12, 47 ve 52 | `RunRecorder`, `UsageLedger` | ✅ |
 | Bileşen ve uçtan uca değerlendirme | W12, 41 | Ajan testleri + `/v1/run` senaryoları; istatistik Faz 4 | ⏳ |
@@ -23,11 +23,11 @@ Durum: ✅ çalışıyor · 🔨 Faz 1 · ⏳ sonraki faz
 
 | Lab | Projede | Durum |
 |---|---|---|
-| My First Graph, Multiple Inputs | `RunState`: kullanıcı, CV, ilan, soru | 🔨 |
-| Sequential Agent | Aşamalı plan: ilan ve CV → eşleştirme → tavsiye | 🔨 |
-| Conditional Agent, Multiple Edges | `dispatch` düğümünün plana göre yönlendirmesi | 🔨 |
-| Looping | Writer ⇄ Critic | 🔨 |
-| Multi-Agent (2 ajan) | Writer + Critic alt grafı. Lab'daki devir (handoff) yerine merkezî yönetim seçildi: izlemesi ve test etmesi daha kolay | 🔨 |
+| My First Graph, Multiple Inputs | `RunState`: kullanıcı, CV, ilan, soru | ✅ |
+| Sequential Agent | Aşamalı plan: ilan ve CV → eşleştirme → tavsiye | ✅ |
+| Conditional Agent, Multiple Edges | `dispatch` düğümünün plana göre yönlendirmesi | ✅ |
+| Looping | Writer ⇄ Critic | ✅ |
+| Multi-Agent (2 ajan) | Writer + Critic alt grafı. Lab'daki devir (handoff) yerine merkezî yönetim seçildi: izlemesi ve test etmesi daha kolay | ✅ |
 
 ## RAG (Week 11)
 
@@ -36,7 +36,7 @@ Durum: ✅ çalışıyor · 🔨 Faz 1 · ⏳ sonraki faz
 | Agentic RAG: arama gerekli mi kararı | `ResearchAgent.needs_retrieval` | ✅ |
 | Belge yeterli mi, değilse sorguyu yeniden yaz (en fazla 2) | `assess_passages` → yeni sorgu, `max_searches=2` | ✅ |
 | Embedding ve vektör veritabanı | Gemini embedding + Chroma, ek olarak BM25 ve RRF | ✅ |
-| Prompt tasarımı: görev, bağlam, kısıt, çıktı biçimi | `prompts/<ajan>/v1.md` | 🔨 |
+| Prompt tasarımı: görev, bağlam, kısıt, çıktı biçimi | `prompts/<ajan>/v1.md` | ✅ |
 
 ## MCP (Week 9)
 

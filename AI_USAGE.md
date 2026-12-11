@@ -10,3 +10,8 @@ Faz 0'dan önceki kod için kayıt tutulmadı; AI kullanıldıysa grup buraya ek
 | 2026-12-11 | Claude Code | promptevals testleri kaynaktan okuyor, tek sanal ortam | `ai-service/pyproject.toml`, `ai-service/eval/promptevals/pyproject.toml` | Eski ortam taşınan klasörü gösteriyordu |
 | 2026-12-11 | Claude Code | Tüm testleri çalıştıran tek CI | `.github/workflows/ci.yml` | Eski workflow alt klasördeydi, GitHub çalıştırmıyordu |
 | 2026-12-11 | Claude Code | README, proje kuralları ve env şablonları | `README.md`, `CLAUDE.md`, `*/.env.example` | Kurulumun ve kuralların tek yerden okunması |
+| 2026-12-11 | Claude Code | Ajanların veri şemaları, prompt'ların dosyalara taşınması, ilk CV yetenekleri | `ai-service/src/cvai/contracts/`, `prompts/`, `capabilities.py` | Ajanlar arası veri şemalı, prompt'lar sürümlü olsun |
+| 2026-12-11 | Claude Code | CV ile ilanı karşılaştıran eşleşme puanı; AI kullanmaz, kişisel bilgi alanı yoktur | `ai-service/src/cvai/scoring/match.py`, `skills.py` | Aynı girdi hep aynı puanı versin, puan açıklanabilsin |
+| 2026-12-11 | Claude Code | Job, Matching, Writer, Critic, Advisor, Interview ve Knowledge ajanları | `ai-service/src/cvai/agents/` | Plan bölüm 4; Critic kaynaksız iddiayı önce kodla yakalar |
+| 2026-12-11 | Claude Code | LangGraph executor, anonim çalışma kaydı ve `POST /v1/run` | `ai-service/src/cvai/orchestrator/`, `api/run_routes.py` | Router planı çıkarıyordu, çalıştıran kod yoktu |
+| 2026-12-11 | Claude Code | CV kalite puanı Türkçe ölçülebilir sonuçları da tanıyor (ör. %43); 11 test | `ai-service/src/cvai/scoring/ats.py` | Canlı denemede Türkçe CV haksız puan kaybediyordu |
