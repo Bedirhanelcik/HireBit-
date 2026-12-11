@@ -23,7 +23,7 @@ export function ContactFields({ value, onChange }: { value: Contact; onChange: (
             autoComplete={field.auto}
             value={value[field.key] ?? ""}
             onChange={(e) => onChange({ ...value, [field.key]: e.target.value || null })}
-            className="mt-1 w-full border-[3px] border-ink bg-white px-3 py-2"
+            className="mt-1 w-full border-[3px] border-ink bg-field px-3 py-2"
           />
         </label>
       ))}

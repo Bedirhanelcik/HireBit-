@@ -3,7 +3,11 @@ import { Pixelify_Sans, Space_Mono } from "next/font/google";
 
 import { AnonymousSession } from "@/components/identity/anonymous-session";
 import { SceneTransitionProvider } from "@/components/motion/scene-transition";
-import { SoundToggle } from "@/components/pixel/sound-toggle";
+import { Assistant } from "@/components/assistant/assistant";
+import { CornerDock } from "@/components/pixel/corner-dock";
+import { I18nProvider } from "@/lib/i18n/client";
+import { getLocale } from "@/lib/i18n/server";
+import { THEME_BOOT } from "@/lib/theme";
 
 import "./globals.css";
 
@@ -31,18 +35,25 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#fafaf7" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
   return (
-    <html lang="tr" className={`${pixelify.variable} ${spaceMono.variable}`}>
+    <html lang={locale} className={`${pixelify.variable} ${spaceMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body className="min-h-dvh antialiased">
+        <I18nProvider locale={locale}>
         <a href="#main" className="skip-link">
           İçeriğe geç
         </a>
         <SceneTransitionProvider>
           <AnonymousSession />
           {children}
-          <SoundToggle />
+          <CornerDock />
+          <Assistant />
         </SceneTransitionProvider>
+        </I18nProvider>
       </body>
     </html>
   );

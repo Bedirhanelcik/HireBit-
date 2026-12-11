@@ -34,7 +34,7 @@ export function ConsentCheckbox({
             tone === "light" ? "border-ink bg-paper checked:bg-primary" : "border-primary-glow bg-night checked:bg-primary",
           )}
         />
-        <PixelIcon name="check" size={16} className="pointer-events-none relative text-paper opacity-0 peer-checked:opacity-100" />
+        <PixelIcon name="check" size={16} className="pointer-events-none relative text-snow opacity-0 peer-checked:opacity-100" />
       </span>
       <label htmlFor={id} className="cursor-pointer text-sm">
         Bilgilerim tekrar kullanmak için kaydedilsin.{" "}

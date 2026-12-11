@@ -3,10 +3,12 @@
 import { useEffect, useSyncExternalStore } from "react";
 
 import { PixelIcon } from "@/components/pixel/pixel-icon";
+import { useT } from "@/lib/i18n/client";
 import { onSoundChange, playSound, preloadSounds, setSoundEnabled, soundEnabled } from "@/lib/sound/sound-manager";
 
-/** Always visible, bottom right. The choice is remembered. */
-export function SoundToggle() {
+/** Always visible in the corner dock. The choice is remembered. */
+export function SoundToggle({ className }: { className: string }) {
+  const t = useT();
   const on = useSyncExternalStore(onSoundChange, soundEnabled, () => true);
 
   useEffect(() => {
@@ -23,13 +25,13 @@ export function SoundToggle() {
     <button
       type="button"
       aria-pressed={on}
-      aria-label={on ? "Sesi kapat" : "Sesi aç"}
-      title={on ? "Sesi kapat" : "Sesi aç"}
+      aria-label={on ? t("dock.soundOff") : t("dock.soundOn")}
+      title={on ? t("dock.soundOff") : t("dock.soundOn")}
       onClick={() => {
         setSoundEnabled(!on);
         if (!on) playSound("click");
       }}
-      className="px-clip fixed bottom-4 right-4 z-[80] grid size-12 place-items-center border-[3px] border-ink bg-paper text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+      className={className}
     >
       <PixelIcon name={on ? "soundOn" : "soundOff"} size={24} />
     </button>

@@ -17,11 +17,11 @@ type Variant = "primary" | "secondary" | "danger" | "dark" | "darkPrimary";
 type Size = "sm" | "md" | "lg";
 
 const FACE: Record<Variant, string> = {
-  primary: "bg-primary text-paper",
+  primary: "bg-primary text-snow",
   secondary: "bg-primary-soft text-ink",
   danger: "bg-paper text-danger",
-  dark: "bg-night-2 text-paper",
-  darkPrimary: "bg-primary text-paper",
+  dark: "bg-night-2 text-snow",
+  darkPrimary: "bg-primary text-snow",
 };
 const FRAME: Record<Variant, string> = {
   primary: "bg-ink",

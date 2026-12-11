@@ -42,7 +42,7 @@ export function InputSlot({
             transition={reduced ? { duration: 0.15 } : { type: "spring", stiffness: 500, damping: 25 }}
             className="mt-6 flex flex-1 flex-col items-center justify-center gap-3 text-center"
           >
-            <span className="grid size-16 place-items-center bg-primary text-paper">
+            <span className="grid size-16 place-items-center bg-primary text-snow">
               <PixelIcon name="lock" size={36} />
             </span>
             <p className="font-pixel text-2xl">Tamamlandı ✓</p>

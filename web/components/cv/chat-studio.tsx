@@ -15,7 +15,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { ContactFields } from "@/components/cv/contact-fields";
-import { CvPreview } from "@/components/cv/cv-preview";
+import { CvDesigner, useCvLook } from "@/components/cv/cv-designer";
 import { SaveBar } from "@/components/cv/save-bar";
 import { WrittenReport } from "@/components/cv/written-report";
 import { Mascot } from "@/components/pixel/mascot";
@@ -57,6 +57,7 @@ export function ChatStudio({ consented }: { consented: boolean }) {
   const [written, setWritten] = useState<WrittenResume | null>(null);
   const [threadId, setThreadId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [look, setLook] = useCvLook();
   const log = useRef<HTMLOListElement>(null);
   const speech = useSpeech((text) => setInput((current) => (current ? `${current} ${text}` : text)));
 
@@ -153,7 +154,7 @@ export function ChatStudio({ consented }: { consented: boolean }) {
                 onChange={(e) => setJobText(e.target.value)}
                 aria-label="İlan şartları"
                 placeholder="Başvurmak istediğin ilanın şartlarını yapıştır…"
-                className="h-24 w-full border-[3px] border-ink bg-white p-2"
+                className="h-24 w-full border-[3px] border-ink bg-field p-2"
               />
             ) : null}
             {file ? (
@@ -183,7 +184,7 @@ export function ChatStudio({ consented }: { consented: boolean }) {
                 rows={2}
                 aria-label="Mesajın"
                 placeholder={written ? "“Projelerimi öne çıkar”, “daha profesyonel yap”…" : "Kendini anlat…"}
-                className="min-h-12 min-w-0 basis-full flex-1 resize-none border-[3px] border-ink bg-white p-2 sm:basis-auto"
+                className="min-h-12 min-w-0 basis-full flex-1 resize-none border-[3px] border-ink bg-field p-2 sm:basis-auto"
               />
               <label className="grid size-12 cursor-pointer place-items-center border-[3px] border-ink bg-paper hover:bg-primary-soft" title="CV dosyası ekle">
                 <input type="file" accept=".pdf,.docx" className="sr-only" aria-label="CV dosyası ekle" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
@@ -215,7 +216,7 @@ export function ChatStudio({ consented }: { consented: boolean }) {
 
         <section aria-label="Canlı önizleme" className="space-y-6">
           <ContactFields value={contact} onChange={setContact} />
-          <CvPreview draft={written?.resume ?? null} contact={shownContact} highlight={Boolean(written)} />
+          <CvDesigner draft={written?.resume ?? null} contact={shownContact} highlight={Boolean(written)} look={look} onLook={setLook} />
           {written ? (
             <>
               <WrittenReport written={written} />

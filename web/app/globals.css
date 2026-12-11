@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ============================================================================
    CV.AI design tokens (see .claude/skills/cvai-game-ui/SKILL.md)
 
@@ -25,6 +27,9 @@
   --color-score-mid: #f59e0b;
   --color-score-high: #22c55e;
   --color-danger: #dc2626;
+  --color-field: #ffffff;
+  /* Text on purple or night: white in both themes. */
+  --color-snow: #fafaf7;
 
   --font-pixel: var(--font-pixelify), "Courier New", monospace;
   --font-mono: var(--font-space-mono), ui-monospace, "Courier New", monospace;
@@ -70,6 +75,31 @@
 }
 
 /* Dark scenes, with an optional faint CRT scan line. */
+/* Dark mode flips the light tokens. Scenes that are already dark, and the
+   resume paper itself, keep the light-mode values so they look the same. */
+.dark {
+  color-scheme: dark;
+  --color-ink: #ececf1;
+  --color-paper: #101018;
+  --color-grid: #ffffff0f;
+  --color-primary: #8b5cf6;
+  --color-primary-soft: #2a2140;
+  --color-primary-deep: #c4b5fd;
+  --color-muted: #b4b4c4;
+  --color-field: #181822;
+}
+.dark .scene-dark,
+.dark .cv-paper {
+  --color-ink: #0e0e12;
+  --color-paper: #fafaf7;
+  --color-grid: #0e0e120a;
+  --color-primary: #7c3aed;
+  --color-primary-soft: #ede4ff;
+  --color-primary-deep: #5b21b6;
+  --color-muted: #4a4a55;
+  --color-field: #ffffff;
+}
+
 .scene-dark {
   background-color: var(--color-night);
   color: var(--color-paper);
@@ -177,4 +207,19 @@
   body * { visibility: hidden; }
   .print-area, .print-area * { visibility: visible; }
   .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; box-shadow: none !important; border: 0 !important; }
+}
+
+/* Template showcase: an endless, slow strip that pauses on hover. */
+.marquee {
+  animation: marquee 60s linear infinite;
+}
+.marquee-mask:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
 }

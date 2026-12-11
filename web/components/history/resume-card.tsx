@@ -81,7 +81,7 @@ export function ResumeCard({ resume, onDelete }: { resume: SavedResume; onDelete
                 <PixelIcon name="close" size={18} />
               </button>
             </div>
-            <div className="print-area min-h-40 flex-1 overflow-y-auto border-[3px] border-ink bg-white p-5">
+            <div className="print-area cv-paper min-h-40 flex-1 overflow-y-auto border-[3px] border-ink bg-white p-5">
               {text !== null ? (
                 <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed">{text || "Bu CV'nin metni yok."}</pre>
               ) : failed ? (

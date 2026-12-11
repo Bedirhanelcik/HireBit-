@@ -243,6 +243,7 @@ export async function runAgents(payload: {
   confirmed_competencies?: { competency: string; evidence: string }[];
   contact?: Record<string, string | null>;
   capabilities?: string[];
+  language?: "tr" | "en";
 }): Promise<AiResult<RunPayload>> {
   return post<RunPayload>("/v1/run", { language: "tr", ...payload });
 }

@@ -11,7 +11,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
 import { ContactFields } from "@/components/cv/contact-fields";
-import { CvPreview } from "@/components/cv/cv-preview";
+import { CvDesigner, useCvLook } from "@/components/cv/cv-designer";
 import { PixelScene } from "@/components/cv/pixel-scene";
 import { SaveBar } from "@/components/cv/save-bar";
 import { WrittenReport } from "@/components/cv/written-report";
@@ -56,6 +56,7 @@ export function InterviewGame({ consented }: { consented: boolean }) {
   const [written, setWritten] = useState<WrittenResume | null>(null);
   const [threadId, setThreadId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [look, setLook] = useCvLook();
 
   const total = queue.length;
   const current = step.kind === "question" ? queue[step.index] : null;
@@ -181,7 +182,7 @@ export function InterviewGame({ consented }: { consented: boolean }) {
                     aria-label={current.options.length ? "Kendi cevabın" : "Cevabın"}
                     placeholder={current.options.length ? "ya da kendi cevabını yaz…" : ((current as { placeholder?: string }).placeholder ?? "Cevabın…")}
                     rows={3}
-                    className="w-full border-[3px] border-ink bg-white p-3"
+                    className="w-full border-[3px] border-ink bg-field p-3"
                   />
                   <div className="flex flex-wrap gap-3">
                     <PixelButton type="submit" disabled={!draft.trim()} icon="arrowRight">
@@ -263,7 +264,7 @@ export function InterviewGame({ consented }: { consented: boolean }) {
             {step.kind === "done" && written ? (
               <div className="space-y-8">
                 <h1 className="text-4xl font-bold">İlk CV&apos;n hazır!</h1>
-                <CvPreview draft={written.resume} contact={written.contact} highlight />
+                <CvDesigner draft={written.resume} contact={written.contact} highlight look={look} onLook={setLook} />
                 <WrittenReport written={written} />
                 <SaveBar draft={written.resume} contact={written.contact} source="created" askConsent={!consented} />
                 <PixelButton variant="secondary" href="/ats-simulasyonu">

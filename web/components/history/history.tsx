@@ -73,7 +73,7 @@ export function History({
         <h1 className="text-4xl font-bold sm:text-6xl">CV&apos;lerim ve Başvurularım</h1>
 
         <PixelCard className="mt-8" innerClassName="flex items-center gap-5 bg-paper p-6">
-          <span className="grid size-16 place-items-center bg-primary font-pixel text-3xl text-paper">
+          <span className="grid size-16 place-items-center bg-primary font-pixel text-3xl text-snow">
             {(profile?.firstName ?? "?").charAt(0).toUpperCase()}
           </span>
           <div>

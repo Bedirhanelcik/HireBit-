@@ -9,7 +9,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-import { CvPreview } from "@/components/cv/cv-preview";
+import { CvDesigner, useCvLook } from "@/components/cv/cv-designer";
 import { FilePick, InputSlot, Tabs } from "@/components/cv/input-slot";
 import { SaveBar } from "@/components/cv/save-bar";
 import { WrittenReport } from "@/components/cv/written-report";
@@ -54,6 +54,7 @@ export function TailorStudio({
   const [error, setError] = useState<string | null>(null);
   const [written, setWritten] = useState<WrittenResume | null>(null);
   const [threadId, setThreadId] = useState<string | null>(null);
+  const [look, setLook] = useCvLook();
 
   useEffect(() => {
     const carried = takeHandoff();
@@ -168,7 +169,7 @@ export function TailorStudio({
                 onChange={(e) => setJobText(e.target.value)}
                 aria-label="İlan metni"
                 placeholder="İlanın metnini buraya yapıştır…"
-                className="min-h-48 flex-1 border-[3px] border-ink bg-white p-3"
+                className="min-h-48 flex-1 border-[3px] border-ink bg-field p-3"
               />
             ) : (
               <FilePick
@@ -230,7 +231,7 @@ export function TailorStudio({
                 onChange={(e) => setResumeText(e.target.value)}
                 aria-label="CV metni"
                 placeholder="CV'ni buraya yapıştır ya da yaz…"
-                className="min-h-48 flex-1 border-[3px] border-ink bg-white p-3"
+                className="min-h-48 flex-1 border-[3px] border-ink bg-field p-3"
               />
             )}
             <PixelButton onClick={lockResume}>CV&apos;yi ekle</PixelButton>
@@ -277,7 +278,7 @@ export function TailorStudio({
                       onChange={(e) => setPrompt(e.target.value)}
                       aria-label="Kendi isteğin"
                       placeholder="ya da kendi isteğini yaz: “projelerimi öne çıkar”"
-                      className="flex-1 border-[3px] border-ink bg-white px-3 py-2"
+                      className="flex-1 border-[3px] border-ink bg-field px-3 py-2"
                     />
                     <PixelButton type="submit" variant="secondary" disabled={busy !== null || !prompt.trim()}>
                       Gönder
@@ -312,14 +313,14 @@ export function TailorStudio({
                   onChange={(e) => setPrompt(e.target.value)}
                   aria-label="Bir değişiklik daha iste"
                   placeholder="Bir değişiklik daha iste…"
-                  className="flex-1 border-[3px] border-ink bg-white px-3 py-2"
+                  className="flex-1 border-[3px] border-ink bg-field px-3 py-2"
                 />
                 <PixelButton type="submit" variant="secondary" disabled={busy !== null || !prompt.trim()}>
                   {busy === "write" ? "Yazılıyor…" : "Tekrar yaz"}
                 </PixelButton>
               </form>
             </div>
-            <CvPreview draft={written.resume} contact={written.contact} highlight />
+            <CvDesigner draft={written.resume} contact={written.contact} highlight look={look} onLook={setLook} />
           </section>
         ) : null}
       </div>
