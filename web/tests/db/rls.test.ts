@@ -172,6 +172,17 @@ describe("profile creation trigger", () => {
   });
 });
 
+describe("profiles are private", () => {
+  it("lets a user read their own profile", async () => {
+    expect(await visibleCount(client, ids.candidateA, "profiles", "id = $1", [ids.candidateA])).toBe(1);
+  });
+
+  it("hides contact details from every other user", async () => {
+    // Every visitor holds an anonymous session, so "authenticated" is anyone.
+    expect(await visibleCount(client, ids.candidateB, "profiles", "id = $1", [ids.candidateA])).toBe(0);
+  });
+});
+
 describe("resumes are private to their owner", () => {
   it("lets the owner see their own resume", async () => {
     expect(await visibleCount(client, ids.candidateA, "resumes", "id = $1", [ids.resumeA])).toBe(1);

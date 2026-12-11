@@ -48,6 +48,8 @@ export const SCHEMA_TABLES = [
   "document_chunks",
   "ai_runs",
   "agent_steps",
+  "feedback",
+  "prompt_versions",
   "conversations",
   "messages",
 ] as const;

@@ -78,7 +78,8 @@ describe("tables", () => {
     );
 
     const withoutPolicies = counts.filter((r) => Number(r.policies) === 0).map((r) => r.tablename);
-    expect(withoutPolicies).toEqual(["guest_sessions"]);
+    // Both are read and written by the server only.
+    expect(withoutPolicies).toEqual(["guest_sessions", "prompt_versions"]);
   });
 });
 
@@ -193,7 +194,7 @@ describe("table privileges", () => {
   }
 
   it("lets authenticated read every table it has a select policy for", async () => {
-    const needsRead = SCHEMA_TABLES.filter((t) => t !== "guest_sessions");
+    const needsRead = SCHEMA_TABLES.filter((t) => t !== "guest_sessions" && t !== "prompt_versions");
     const missing: string[] = [];
     for (const table of needsRead) {
       if (!(await privilege("authenticated", table, "SELECT"))) missing.push(table);
@@ -257,9 +258,17 @@ describe("table privileges", () => {
     }
   });
 
-  it("does not let a user delete an application they sent or received", async () => {
-    // Withdrawing keeps the row so the history survives.
-    expect(await privilege("authenticated", "applications", "DELETE")).toBe(false);
+  it("lets a user delete applications, which RLS limits to their own", async () => {
+    // A simulated application is the user's own record and the right to
+    // erase it outweighs keeping the history.
+    expect(await privilege("authenticated", "applications", "DELETE")).toBe(true);
+  });
+
+  it("keeps prompt versions away from users", async () => {
+    for (const action of ["SELECT", "INSERT", "UPDATE", "DELETE"]) {
+      expect(await privilege("authenticated", "prompt_versions", action), action).toBe(false);
+      expect(await privilege("anon", "prompt_versions", action), action).toBe(false);
+    }
   });
 
   it("gives service_role full access to every table", async () => {

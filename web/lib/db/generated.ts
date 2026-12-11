@@ -71,14 +71,14 @@ isOneToOne: false
                   ]
                 },"applications": {
                   Row: {
-                    "cover_note": string | null,"created_at": string,"id": string,"job_id": string,"match_analysis_id": string | null,"resume_version_id": string,"status": Database["public"]['Enums']["application_status"],"updated_at": string,"user_id": string
+                    "advisor_comment": string | null,"ats_score": number | null,"breakdown": NonNullable<Json>,"cover_note": string | null,"created_at": string,"id": string,"job_id": string,"match_analysis_id": string | null,"resume_version_id": string | null,"status": Database["public"]['Enums']["application_status"],"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cover_note"?: string | null,"created_at"?: string,"id"?: string,"job_id": string,"match_analysis_id"?: string | null,"resume_version_id": string,"status"?: Database["public"]['Enums']["application_status"],"updated_at"?: string,"user_id": string
+                    "advisor_comment"?: string | null,"ats_score"?: number | null,"breakdown"?: NonNullable<Json>,"cover_note"?: string | null,"created_at"?: string,"id"?: string,"job_id": string,"match_analysis_id"?: string | null,"resume_version_id"?: string | null,"status"?: Database["public"]['Enums']["application_status"],"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "cover_note"?: string | null,"created_at"?: string,"id"?: string,"job_id"?: string,"match_analysis_id"?: string | null,"resume_version_id"?: string,"status"?: Database["public"]['Enums']["application_status"],"updated_at"?: string,"user_id"?: string
+                    "advisor_comment"?: string | null,"ats_score"?: number | null,"breakdown"?: NonNullable<Json>,"cover_note"?: string | null,"created_at"?: string,"id"?: string,"job_id"?: string,"match_analysis_id"?: string | null,"resume_version_id"?: string | null,"status"?: Database["public"]['Enums']["application_status"],"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -207,6 +207,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"feedback": {
+                  Row: {
+                    "comment": string | null,"created_at": string,"id": string,"rating": number,"target_id": string,"target_type": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "comment"?: string | null,"created_at"?: string,"id"?: string,"rating": number,"target_id": string,"target_type": string,"user_id": string
+                  }
+                  Update: {
+                    "comment"?: string | null,"created_at"?: string,"id"?: string,"rating"?: number,"target_id"?: string,"target_type"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"guest_sessions": {
                   Row: {
                     "actions_used": NonNullable<Json>,"claimed_at": string | null,"claimed_by_user_id": string | null,"created_at": string,"expires_at": string,"last_seen_at": string,"token": string
@@ -249,14 +263,14 @@ isOneToOne: false
                   ]
                 },"jobs": {
                   Row: {
-                    "analyzed_at": string | null,"closed_at": string | null,"company_id": string,"created_at": string,"created_by": string | null,"description": string,"employment_type": Database["public"]['Enums']["employment_type"] | null,"id": string,"is_demo": boolean,"location": string | null,"published_at": string | null,"requirements": string | null,"responsibilities": string | null,"salary_currency": string | null,"salary_max": number | null,"salary_min": number | null,"salary_period": string | null,"search_vector": unknown,"seniority": Database["public"]['Enums']["seniority_level"] | null,"status": Database["public"]['Enums']["job_status"],"title": string,"updated_at": string,"work_mode": Database["public"]['Enums']["work_mode"] | null
+                    "analyzed_at": string | null,"closed_at": string | null,"company_id": string,"created_at": string,"created_by": string | null,"description": string,"employment_type": Database["public"]['Enums']["employment_type"] | null,"id": string,"is_demo": boolean,"location": string | null,"published_at": string | null,"requirements": string | null,"responsibilities": string | null,"salary_currency": string | null,"salary_max": number | null,"salary_min": number | null,"salary_period": string | null,"search_vector": unknown,"seniority": Database["public"]['Enums']["seniority_level"] | null,"status": Database["public"]['Enums']["job_status"],"structured": NonNullable<Json>,"title": string,"updated_at": string,"work_mode": Database["public"]['Enums']["work_mode"] | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "analyzed_at"?: string | null,"closed_at"?: string | null,"company_id": string,"created_at"?: string,"created_by"?: string | null,"description": string,"employment_type"?: Database["public"]['Enums']["employment_type"] | null,"id"?: string,"is_demo"?: boolean,"location"?: string | null,"published_at"?: string | null,"requirements"?: string | null,"responsibilities"?: string | null,"salary_currency"?: string | null,"salary_max"?: number | null,"salary_min"?: number | null,"salary_period"?: string | null,"search_vector"?: never,"seniority"?: Database["public"]['Enums']["seniority_level"] | null,"status"?: Database["public"]['Enums']["job_status"],"title": string,"updated_at"?: string,"work_mode"?: Database["public"]['Enums']["work_mode"] | null
+                    "analyzed_at"?: string | null,"closed_at"?: string | null,"company_id": string,"created_at"?: string,"created_by"?: string | null,"description": string,"employment_type"?: Database["public"]['Enums']["employment_type"] | null,"id"?: string,"is_demo"?: boolean,"location"?: string | null,"published_at"?: string | null,"requirements"?: string | null,"responsibilities"?: string | null,"salary_currency"?: string | null,"salary_max"?: number | null,"salary_min"?: number | null,"salary_period"?: string | null,"search_vector"?: never,"seniority"?: Database["public"]['Enums']["seniority_level"] | null,"status"?: Database["public"]['Enums']["job_status"],"structured"?: NonNullable<Json>,"title": string,"updated_at"?: string,"work_mode"?: Database["public"]['Enums']["work_mode"] | null
                   }
                   Update: {
-                    "analyzed_at"?: string | null,"closed_at"?: string | null,"company_id"?: string,"created_at"?: string,"created_by"?: string | null,"description"?: string,"employment_type"?: Database["public"]['Enums']["employment_type"] | null,"id"?: string,"is_demo"?: boolean,"location"?: string | null,"published_at"?: string | null,"requirements"?: string | null,"responsibilities"?: string | null,"salary_currency"?: string | null,"salary_max"?: number | null,"salary_min"?: number | null,"salary_period"?: string | null,"search_vector"?: never,"seniority"?: Database["public"]['Enums']["seniority_level"] | null,"status"?: Database["public"]['Enums']["job_status"],"title"?: string,"updated_at"?: string,"work_mode"?: Database["public"]['Enums']["work_mode"] | null
+                    "analyzed_at"?: string | null,"closed_at"?: string | null,"company_id"?: string,"created_at"?: string,"created_by"?: string | null,"description"?: string,"employment_type"?: Database["public"]['Enums']["employment_type"] | null,"id"?: string,"is_demo"?: boolean,"location"?: string | null,"published_at"?: string | null,"requirements"?: string | null,"responsibilities"?: string | null,"salary_currency"?: string | null,"salary_max"?: number | null,"salary_min"?: number | null,"salary_period"?: string | null,"search_vector"?: never,"seniority"?: Database["public"]['Enums']["seniority_level"] | null,"status"?: Database["public"]['Enums']["job_status"],"structured"?: NonNullable<Json>,"title"?: string,"updated_at"?: string,"work_mode"?: Database["public"]['Enums']["work_mode"] | null
                   }
                   Relationships: [
                     {
@@ -327,14 +341,28 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_url": string | null,"bio": string | null,"created_at": string,"display_name": string | null,"github_url": string | null,"headline": string | null,"id": string,"linkedin_url": string | null,"location": string | null,"onboarded_at": string | null,"role": Database["public"]['Enums']["user_role"],"updated_at": string,"website_url": string | null
+                    "avatar_url": string | null,"bio": string | null,"city": string | null,"consent_at": string | null,"created_at": string,"display_name": string | null,"email": string | null,"first_name": string | null,"github_url": string | null,"headline": string | null,"id": string,"last_name": string | null,"last_seen_at": string,"linkedin_url": string | null,"location": string | null,"onboarded_at": string | null,"phone": string | null,"role": Database["public"]['Enums']["user_role"],"updated_at": string,"website_url": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_url"?: string | null,"bio"?: string | null,"created_at"?: string,"display_name"?: string | null,"github_url"?: string | null,"headline"?: string | null,"id": string,"linkedin_url"?: string | null,"location"?: string | null,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"updated_at"?: string,"website_url"?: string | null
+                    "avatar_url"?: string | null,"bio"?: string | null,"city"?: string | null,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"email"?: string | null,"first_name"?: string | null,"github_url"?: string | null,"headline"?: string | null,"id": string,"last_name"?: string | null,"last_seen_at"?: string,"linkedin_url"?: string | null,"location"?: string | null,"onboarded_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"updated_at"?: string,"website_url"?: string | null
                   }
                   Update: {
-                    "avatar_url"?: string | null,"bio"?: string | null,"created_at"?: string,"display_name"?: string | null,"github_url"?: string | null,"headline"?: string | null,"id"?: string,"linkedin_url"?: string | null,"location"?: string | null,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"updated_at"?: string,"website_url"?: string | null
+                    "avatar_url"?: string | null,"bio"?: string | null,"city"?: string | null,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"email"?: string | null,"first_name"?: string | null,"github_url"?: string | null,"headline"?: string | null,"id"?: string,"last_name"?: string | null,"last_seen_at"?: string,"linkedin_url"?: string | null,"location"?: string | null,"onboarded_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"updated_at"?: string,"website_url"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"prompt_versions": {
+                  Row: {
+                    "agent": string,"content": string,"created_at": string,"eval_metrics": NonNullable<Json>,"is_active": boolean,"version": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "agent": string,"content": string,"created_at"?: string,"eval_metrics"?: NonNullable<Json>,"is_active"?: boolean,"version": string
+                  }
+                  Update: {
+                    "agent"?: string,"content"?: string,"created_at"?: string,"eval_metrics"?: NonNullable<Json>,"is_active"?: boolean,"version"?: string
                   }
                   Relationships: [
                     
