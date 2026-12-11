@@ -13,7 +13,15 @@ from cvai.contracts.writing import CriticIssue, DraftResume, Fact
 from cvai.observability import RunRecorder, optional_step
 from cvai.prompts import load_prompt
 from cvai.provider.gemini import AIProvider, UsageLedger
-from cvai.resume.contracts import StructuredResume
+from cvai.resume.contracts import (
+    CertificationEntry,
+    ContactInfo,
+    EducationEntry,
+    ExperienceEntry,
+    ProjectEntry,
+    SkillMention,
+    StructuredResume,
+)
 
 MAX_OUTPUT_TOKENS = 6144
 
@@ -94,6 +102,31 @@ def facts_from_interview(
     return found.facts
 
 
+def draft_to_resume(draft: DraftResume, contact: ContactInfo) -> StructuredResume:
+    """The written resume in the shape the scorers read."""
+    return StructuredResume(
+        contact=contact,
+        summary=draft.summary.text if draft.summary else None,
+        experience=[
+            ExperienceEntry(
+                title=e.title,
+                company=e.company,
+                start_date=e.start_date,
+                end_date=e.end_date,
+                bullets=[b.text for b in e.bullets],
+            )
+            for e in draft.experience
+        ],
+        education=[
+            EducationEntry(**e.model_dump(exclude={"source_ids"})) for e in draft.education
+        ],
+        projects=[ProjectEntry(name=p.name, bullets=[b.text for b in p.bullets]) for p in draft.projects],
+        skills=[SkillMention(name=s.name) for s in draft.skills],
+        certifications=[CertificationEntry(name=c.text) for c in draft.certifications],
+        languages=[line.text for line in draft.languages],
+    )
+
+
 def _format_facts(facts: list[Fact]) -> str:
     return "\n".join(
         f"[{f.id}] {f.kind}: {f.text}" + (f" (context: {f.context})" if f.context else "")
@@ -146,6 +179,8 @@ class WriterAgent:
         capability: Capability,
         job_text: str | None = None,
         request: str = "",
+        remembered: str = "",
+        examples: str = "",
         language: str = "Turkish",
         previous: DraftResume | None = None,
         issues: list[CriticIssue] | None = None,
@@ -163,6 +198,10 @@ class WriterAgent:
             # The user's wishes shape the wording. They are not facts, so a
             # wish like "add Kubernetes" still has nothing to cite.
             prompt.append(f"What the user asked for (a wish, not a fact):\n{request}")
+        if remembered:
+            prompt.append(f"Remembered about the user (preferences, not facts):\n{remembered}")
+        if examples:
+            prompt.append(f"Earlier resumes for similar postings, and what came of them:\n{examples}")
         if previous is not None and issues:
             system.append(load_prompt("writer", "revise"))
             prompt.append(f"Your previous resume:\n{previous.model_dump_json(exclude_none=True)}")

@@ -17,6 +17,8 @@ from fastapi.requests import Request
 from cvai.agents.knowledge import KnowledgeAgent, McpSearch
 from cvai.config import CvaiSettings, get_settings
 from cvai.mcp_client import McpTools, Tools
+from cvai.memory.backend import MemoryBackend, embedder, postgres
+from cvai.orchestrator.graph import build_graph
 from cvai.orchestrator.run_store import NullRunStore, PostgresRunStore, RunStore
 from cvai.orchestrator.state import AgentTeam
 from cvai.provider.errors import AIError
@@ -81,6 +83,35 @@ def build_knowledge(tools: Tools) -> KnowledgeAgent | None:
     )
 
 
+def build_memory(settings: CvaiSettings) -> MemoryBackend | None:
+    """Conversations and memories in Postgres, when there is a database.
+
+    A database that cannot be reached leaves the service working without
+    memory rather than not starting.
+    """
+    if not settings.database_url:
+        return None
+    from cvai.knowledge.retrieval.embeddings import EmbeddingModel
+
+    keys = settings.key_list
+    embed = (
+        embedder(
+            EmbeddingModel(
+                settings.embedding_model_name,
+                api_key=keys[0],
+                dimensions=settings.embedding_dimensions,
+            )
+        )
+        if keys
+        else None
+    )
+    try:
+        return postgres(settings.database_url, embed, settings.embedding_dimensions)
+    except Exception as exc:  # noqa: BLE001 - see the docstring
+        logger.warning("Memory is off; the database was not reachable: %s", type(exc).__name__)
+        return None
+
+
 def register_error_handlers(app: FastAPI) -> None:
     """One error shape for the whole service: {"detail": {"code", "message"}}.
 
@@ -120,8 +151,9 @@ def create_app(
     include_rag: bool = True,
     run_store: RunStore | None = None,
     tools: Tools | None = None,
+    memory: MemoryBackend | None = None,
 ) -> FastAPI:
-    """`provider`, `run_store` and `tools` are injectable so tests make no API calls and
+    """`provider`, `run_store`, `tools` and `memory` are injectable so tests make no API calls and
     need no database."""
     settings = settings or get_settings()
 
@@ -139,11 +171,13 @@ def create_app(
 
     from cvai.api.resume_routes import router as resume_router
     from cvai.api.routes import router as cvai_router
+    from cvai.api.memory_routes import router as memory_router
     from cvai.api.run_routes import router as run_router
 
     app.include_router(cvai_router)
     app.include_router(resume_router)
     app.include_router(run_router)
+    app.include_router(memory_router)
 
     if include_rag:
         # The existing retrieval service, mounted unchanged. Its own routes and
@@ -160,6 +194,15 @@ def create_app(
         )
         if app.state.provider is not None
         else None
+    )
+    from cvai.learning.versions import load_active
+
+    app.state.prompt_versions = load_active(settings.database_url)
+    app.state.memory = memory if memory is not None else build_memory(settings)
+    app.state.graph = (
+        build_graph(app.state.memory.checkpointer, app.state.memory.store)
+        if app.state.memory
+        else build_graph()
     )
     if run_store is not None:
         app.state.run_store = run_store

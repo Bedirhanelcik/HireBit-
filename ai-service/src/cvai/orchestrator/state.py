@@ -9,8 +9,10 @@ Things that are not data, such as the agents and the usage ledger, travel in
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from operator import add
 from typing import Annotated, Any, TypedDict
+
+from langchain_core.messages import AnyMessage
+from langgraph.graph.message import add_messages
 
 from cvai.agents.advisor import AdvisorAgent
 from cvai.agents.critic import CriticAgent
@@ -19,13 +21,19 @@ from cvai.agents.job import JobAgent
 from cvai.agents.knowledge import KnowledgeAgent
 from cvai.agents.matching import MatchingAgent
 from cvai.agents.writer import WriterAgent
+from cvai.memory.semantic import MemoryAgent
 from cvai.mcp_client import Tools
 from cvai.provider.gemini import AIProvider, MediaPart, UsageLedger
 
 
-def merge(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
-    """Combine results from agents that ran at the same time."""
-    return {**left, **right}
+def merge(left: dict[str, Any], right: dict[str, Any] | None) -> dict[str, Any]:
+    """Combine results from agents that ran at the same time. None starts over:
+    a thread keeps its state between runs, and a run starts with no results."""
+    return {} if right is None else {**left, **right}
+
+
+def append(left: list[Any], right: list[Any] | None) -> list[Any]:
+    return [] if right is None else left + right
 
 
 class Results(TypedDict):
@@ -37,7 +45,7 @@ class Results(TypedDict):
     #: Capability name -> {"status": ok | empty | failed | skipped, "code", "message"}.
     outcomes: Annotated[dict[str, Any], merge]
     #: Anonymous step records. Counts and codes, never resume text.
-    steps: Annotated[list[dict[str, Any]], add]
+    steps: Annotated[list[dict[str, Any]], append]
 
 
 class RunState(Results):
@@ -56,9 +64,16 @@ class RunState(Results):
     stage: int
     status: str
 
-    #: Filled by the memory nodes in phase 3.
+    run_id: str
+    #: Switches for experiments: {"memory": bool, "episodes": bool}.
+    flags: dict[str, bool]
+
+    #: Short-term memory: this thread's conversation, and a summary of what
+    #: was folded out of it.
+    messages: Annotated[list[AnyMessage], add_messages]
+    summary: str
+    #: Long-term memories relevant to this request.
     memories: list[dict[str, Any]]
-    episodes: list[dict[str, Any]]
 
 
 class Task(TypedDict):
@@ -72,6 +87,9 @@ class Task(TypedDict):
     outcomes: dict[str, Any]
     plan: list[list[str]]
     selected: list[str]
+    memories: list[dict[str, Any]]
+    flags: dict[str, bool]
+    history: str
 
 
 class WriterState(Results):
@@ -83,6 +101,11 @@ class WriterState(Results):
     inputs: dict[str, Any]
     plan: list[list[str]]
     selected: list[str]
+    memories: list[dict[str, Any]]
+    flags: dict[str, bool]
+    history: str
+    #: Earlier resumes for similar postings, read before the first draft.
+    episodes: list[dict[str, Any]]
     facts: list[dict[str, Any]]
     draft: dict[str, Any] | None
     report: dict[str, Any] | None
@@ -101,6 +124,7 @@ class AgentTeam:
     critic: CriticAgent
     advisor: AdvisorAgent
     interview: InterviewAgent
+    memory: MemoryAgent
     knowledge: KnowledgeAgent | None = None
 
     @classmethod
@@ -120,6 +144,7 @@ class AgentTeam:
             critic=CriticAgent(provider),
             advisor=AdvisorAgent(provider),
             interview=InterviewAgent(provider),
+            memory=MemoryAgent(provider),
             knowledge=knowledge,
         )
 

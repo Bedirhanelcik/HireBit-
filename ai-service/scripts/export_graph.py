@@ -24,7 +24,8 @@ Bu dosya koddan üretilir, elle değiştirme:
 - `orchestrate` isteğe göre planı çıkarır. `dispatch` planın sıradaki aşamasındaki
   ajanları aynı anda başlatır, `collect` hepsini bekler.
 - `writer` ve `critic` kendi alt grafında çalışır, en fazla 2 tur.
-- `memory_load`, `memory_write` ve `reflection` şimdilik boş; Faz 3'te dolacak.
+- `memory_load` kullanıcı hafızasını getirir; `memory_write` yeni bilgiyi hafıza araçlarıyla yazar;
+  `reflection` Writer epizodunu kaydeder; `summarize` uzayan konuşmayı özetler.
 
 ```mermaid
 {diagram}

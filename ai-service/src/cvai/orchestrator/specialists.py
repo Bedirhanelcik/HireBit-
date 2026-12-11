@@ -16,12 +16,13 @@ from langgraph.runtime import Runtime
 
 from cvai.agents.critic import check, strip
 from cvai.agents.resume import analyze_resume
-from cvai.agents.writer import facts_from_interview, facts_from_resume
+from cvai.agents.writer import draft_to_resume, facts_from_interview, facts_from_resume
 from cvai.capabilities import REGISTRY, Agent, Capability
 from cvai.contracts.interview import ConfirmedCompetency, InterviewAnswer
 from cvai.contracts.job import StructuredJob
 from cvai.contracts.writing import CriticIssue, CriticReport, DraftResume, Fact, WrittenResume
 from cvai.mcp_client import ToolFailed
+from cvai.memory import episodes
 from cvai.observability import RunRecorder
 from cvai.orchestrator.state import Results, RunContext, Task, WriterState
 from cvai.provider.errors import AIError, ProviderMisconfigured, QuotaExhausted
@@ -393,8 +394,12 @@ def write(state: WriterState, runtime: Runtime[RunContext]) -> dict[str, Any]:
             else _collect_facts(state)
         )
         report = CriticReport.model_validate(state["report"]) if state.get("report") else None
+        if "episodes" not in state:
+            state = {**state, "episodes": _recall_episodes(state, runtime, recorder)}
         options = {
             "request": state["question"],
+            "remembered": "\n".join(f"- {m['content']}" for m in state.get("memories") or []),
+            "examples": "\n".join(e["example"] for e in state.get("episodes") or []),
             "language": language_name(state["language"]),
             "previous": DraftResume.model_validate(state["draft"]) if state.get("draft") else None,
             "issues": report.issues if report else None,
@@ -424,12 +429,26 @@ def write(state: WriterState, runtime: Runtime[RunContext]) -> dict[str, Any]:
         )
 
     return {
+        "episodes": state["episodes"],
         "facts": [f.model_dump() for f in facts],
         "draft": draft.model_dump(),
         "report": None,
         "rounds": state.get("rounds", 0) + 1,
         "steps": recorder.as_dicts(),
     }
+
+
+def _recall_episodes(state: WriterState, runtime: Runtime[RunContext], recorder: RunRecorder) -> list:
+    """Earlier resumes for similar postings: what was done, what came of it."""
+    if runtime.store is None or not state["flags"].get("episodes", True):
+        return []
+    job = _job_of(state)
+    with recorder.timed(agent=Agent.MEMORY, action="recall_episodes") as tracked:
+        found = episodes.recall(
+            runtime.store, Agent.WRITER.value, state["capability"], job.title if job else None
+        )
+        tracked.detail = f"{len(found)} earlier episode(s)."
+    return [{**e.model_dump(mode="json"), "example": e.as_example()} for e in found]
 
 
 def review(state: WriterState, runtime: Runtime[RunContext]) -> dict[str, Any]:
@@ -444,7 +463,7 @@ def review(state: WriterState, runtime: Runtime[RunContext]) -> dict[str, Any]:
     return {"report": report.model_dump(mode="json"), "steps": recorder.as_dicts()}
 
 
-def finish(state: WriterState) -> Results:
+def finish(state: WriterState, runtime: Runtime[RunContext]) -> Results:
     """Remove what never found a source, and add the contact details."""
     recorder = RunRecorder()
     draft = DraftResume.model_validate(state["draft"])
@@ -470,12 +489,28 @@ def finish(state: WriterState) -> Results:
     missing = _missing_skills(state, facts)
     draft.changes = [c for c in draft.changes if not any(states_skill(s, c) for s in missing)]
 
-    if state["capability"] == Capability.RESUME_CREATION.value:
-        contact = ContactInfo.model_validate(state["inputs"].get("contact") or {})
-    else:
-        contact = _resume_of(state).contact
+    creating = state["capability"] == Capability.RESUME_CREATION.value
+    contact = (
+        ContactInfo.model_validate(state["inputs"].get("contact") or {})
+        if creating
+        else _resume_of(state).contact
+    )
+
+    # Before and after, both computed by code.
+    after = draft_to_resume(draft, contact)
+    scores: dict[str, int | None] = {"quality_after": score_resume(after).score}
+    if not creating:
+        scores["quality_before"] = state["outputs"][Capability.RESUME_ANALYSIS.value]["ats"]["score"]
+    job, match = _job_of(state), _match_of(state)
+    if job is not None and match is not None:
+        scores["match_before"] = match.score
+        try:
+            scores["match_after"] = runtime.context.team.matching.match(after, job, recorder=recorder).score
+        except ToolFailed:
+            pass  # the resume is finished either way
 
     written = WrittenResume(
+        **scores,
         contact=contact,
         resume=draft,
         rounds=state["rounds"],

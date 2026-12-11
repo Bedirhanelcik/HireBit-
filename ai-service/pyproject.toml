@@ -31,7 +31,8 @@ legacy = ["anthropic>=0.34", "streamlit>=1.38"]
 # promptevals yalnizca degerlendirme (eval) yolunda gerekiyor; dev grubunda
 # tutuluyor, Dockerfile'lar `uv sync --no-dev` kullandigi icin production
 # image'ina girmiyor.
-dev = ["pytest>=8.3", "pytest-asyncio>=0.23", "promptevals"]
+# scipy and matplotlib: statistics and figures for the evaluation (Faz 4).
+dev = ["pytest>=8.3", "pytest-asyncio>=0.23", "promptevals", "scipy>=1.13", "matplotlib>=3.9"]
 
 [tool.uv.sources]
 promptevals = { path = "eval/promptevals", editable = false }

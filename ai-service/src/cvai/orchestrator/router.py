@@ -81,10 +81,13 @@ class RoutingDecision:
         }
 
 
-_SYSTEM = load_prompt("orchestrator", "route")
-
-
-def build_prompt(question: str, offered: list[Capability], context: frozenset[Requirement]) -> str:
+def build_prompt(
+    question: str,
+    offered: list[Capability],
+    context: frozenset[Requirement],
+    history: str = "",
+    examples: list[tuple[str, list[str]]] | None = None,
+) -> str:
     lines = ["Available capabilities:"]
     for capability in offered:
         lines.append(f"- {capability.value}: {spec(capability).description}")
@@ -96,6 +99,18 @@ def build_prompt(question: str, offered: list[Capability], context: frozenset[Re
             lines.append(f"- {requirement.value}")
     else:
         lines.append("- (none: no resume, job or account attached)")
+
+    if examples:
+        # Requests that were once routed wrongly, with the right answer.
+        lines.append("")
+        lines.append("Corrected examples of similar requests:")
+        for text, names in examples:
+            lines.append(f"- {text!r} -> {', '.join(names) or 'none'}")
+
+    if history:
+        lines.append("")
+        lines.append("Earlier in this conversation (to resolve references like 'it' or 'that'):")
+        lines.append(history)
 
     lines.append("")
     lines.append(f"User request: {question}")
@@ -109,6 +124,8 @@ def route(
     context: frozenset[Requirement] = frozenset(),
     ledger: UsageLedger | None = None,
     enabled: frozenset[Capability] | None = None,
+    history: str = "",
+    examples: list[tuple[str, list[str]]] | None = None,
 ) -> RoutingDecision:
     """Decide which capabilities this request needs.
 
@@ -119,8 +136,8 @@ def route(
 
     try:
         raw = provider.structured(
-            system=_SYSTEM,
-            prompt=build_prompt(question, offered, context),
+            system=load_prompt("orchestrator", "route"),
+            prompt=build_prompt(question, offered, context, history, examples),
             schema=RoutingDecisionOut,
             ledger=ledger,
             # Routing is a short classification; the fast model is the right

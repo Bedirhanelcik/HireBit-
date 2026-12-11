@@ -83,6 +83,8 @@ class RunRequest(BaseModel):
     confirmed_competencies: list[ConfirmedCompetency] = Field(default_factory=list, max_length=5)
     #: For a first resume, where there is no document to read these from.
     contact: ContactInfo | None = None
+    #: For experiments: {"memory": false} or {"episodes": false} switches one off.
+    flags: dict[Literal["memory", "episodes"], bool] = Field(default_factory=dict)
     #: Skips the router when the button pressed already says what is wanted.
     capabilities: list[Capability] | None = Field(default=None, min_length=1, max_length=12)
 
@@ -193,6 +195,8 @@ async def run_request(
         thread_id=payload.thread_id,
         language=payload.language,
         capabilities=[c.value for c in payload.capabilities] if payload.capabilities else None,
+        graph=request.app.state.graph,
+        flags=dict(payload.flags),
     )
     duration = int((time.perf_counter() - started) * 1000)
     await run_in_threadpool(

@@ -57,6 +57,8 @@ class Agent(str, Enum):
     #: Reviews the Writer. Owns no capability, so it can never be routed to or
     #: routed around: it runs whenever the Writer does.
     CRITIC = "critic"
+    #: Keeps long-term memory. Owns no capability either.
+    MEMORY = "memory"
 
 
 class Requirement(str, Enum):

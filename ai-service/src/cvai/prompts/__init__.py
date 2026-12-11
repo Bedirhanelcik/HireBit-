@@ -4,11 +4,18 @@ Layout: `prompts/<agent>/<version>.md`. One file holds every prompt an agent
 uses, separated by `<!-- section: name -->` markers, so an agent's prompts are
 versioned together: a new version is a new file, and the old one stays
 available to compare against.
+
+Which version an agent uses is procedural memory: `set_active` is fed from the
+`prompt_versions` table, where a version lands only after passing the gate in
+`cvai.learning.gate`. `using` swaps versions for one block, for that test.
 """
 
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import lru_cache
 from pathlib import Path
 
@@ -23,6 +30,31 @@ class PromptNotFound(LookupError):
     """The requested agent, version or section does not exist."""
 
 
+_active: dict[str, str] = {}
+_override: ContextVar[dict[str, str]] = ContextVar("prompt_versions", default={})
+
+
+def active_version(agent: str) -> str:
+    return _override.get().get(agent) or _active.get(agent, DEFAULT_VERSION)
+
+
+def set_active(versions: dict[str, str]) -> None:
+    """Make these the versions in use. A version without a file is ignored."""
+    _active.clear()
+    for agent, version in versions.items():
+        if (_ROOT / agent / f"{version}.md").is_file():
+            _active[agent] = version
+
+
+@contextmanager
+def using(versions: dict[str, str]) -> Iterator[None]:
+    token = _override.set({**_override.get(), **versions})
+    try:
+        yield
+    finally:
+        _override.reset(token)
+
+
 @lru_cache(maxsize=None)
 def _sections(agent: str, version: str) -> dict[str, str]:
     path = _ROOT / agent / f"{version}.md"
@@ -33,12 +65,13 @@ def _sections(agent: str, version: str) -> dict[str, str]:
     return {name: body.strip() for name, body in zip(parts[1::2], parts[2::2])}
 
 
-def load_prompt(agent: str, section: str, version: str = DEFAULT_VERSION, **values: str) -> str:
+def load_prompt(agent: str, section: str, version: str | None = None, **values: str) -> str:
     """Return one prompt with its `{{placeholders}}` filled in.
 
     A placeholder without a value raises: a prompt that reaches the model with
     a literal `{{name}}` in it fails quietly, which is the worst way to fail.
     """
+    version = version or active_version(agent)
     sections = _sections(agent, version)
     if section not in sections:
         raise PromptNotFound(f"No section {section!r} in {agent}/{version}.md")

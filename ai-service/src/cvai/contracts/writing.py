@@ -58,6 +58,22 @@ class DraftProject(BaseModel):
     bullets: list[SourcedLine] = Field(default_factory=list)
 
 
+class Strategy(str, Enum):
+    """Kinds of edit. Labels rather than prose, so that an episode built from
+    them can be shared between users without carrying anyone's details."""
+
+    MATCHING_SKILLS_FIRST = "matching_skills_first"
+    RELEVANT_ACHIEVEMENTS_FIRST = "relevant_achievements_first"
+    POSTING_TERMS = "posting_terms"
+    CONCRETE_RESULTS = "concrete_results"
+    SHORTER_LINES = "shorter_lines"
+    STRONGER_SUMMARY = "stronger_summary"
+    PROJECTS_FORWARD = "projects_forward"
+    EDUCATION_FORWARD = "education_forward"
+    GROUPED_SKILLS = "grouped_skills"
+    REMOVED_IRRELEVANT = "removed_irrelevant"
+
+
 class DraftResume(BaseModel):
     """The Writer's output. Contact details are deliberately absent: they are
     added by code afterwards, so the model neither sees nor alters them."""
@@ -72,6 +88,7 @@ class DraftResume(BaseModel):
     languages: list[SourcedLine] = Field(default_factory=list)
     #: One short line per edit, shown in the before/after list.
     changes: list[str] = Field(default_factory=list)
+    strategies: list[Strategy] = Field(default_factory=list, max_length=6)
 
 
 class IssueSource(str, Enum):
@@ -117,3 +134,8 @@ class WrittenResume(BaseModel):
     model_reviewed: bool = True
     #: Job skills the candidate did not mention. Shown, never written in.
     missing_skills: list[str] = Field(default_factory=list)
+    #: Computed by code before and after, for the before/after view.
+    quality_before: int | None = None
+    quality_after: int | None = None
+    match_before: int | None = None
+    match_after: int | None = None

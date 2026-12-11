@@ -51,13 +51,13 @@ Durum: ✅ çalışıyor · ⏳ sonraki faz
 
 ## Hafıza (Week 12)
 
-| Lab | Projede (Faz 3) |
-|---|---|
-| Persistent Memory | `thread_id` + checkpointer |
-| Short-term memory and context management | Son mesajları tut, eskiyi özetle |
-| Long-term memory, PostgreSQL EX1/EX2 | `PostgresSaver` + `PostgresStore`, hafıza ekleme / güncelleme / silme |
-| Long-term semantic memory | Kullanıcı tercihleri, anlamsal arama |
-| Episodic memory and learning from past runs | Durum, eylem, sonuç, çıkarılan ders. Lab'daki sıralama 0,30 yenilik + 0,30 önem + 0,40 benzerlik; başlangıç değerimiz bu |
-| All Memory Types | Kısa süreli + semantik + epizodik hafızanın tek grafta birleşmesi |
+| Lab | Projede | Durum |
+|---|---|---|
+| Persistent Memory | `thread_id` + `PostgresSaver` (`agent_memory` şeması); yeniden başlatmada konuşma sürer (canlı test) | ✅ |
+| Short-term memory and context management | `messages` + `trim_messages`; 1500 token aşılınca eskiler `summarize` düğümünde özetlenir | ✅ |
+| Long-term memory, PostgreSQL EX1/EX2 | `PostgresStore` + pgvector; `upsert_memory` / `delete_memory` araçları, çelişen bilgi güncellenir | ✅ |
+| Long-term semantic memory | `("memories", user_id)`; isteğe göre anlamsal arama, hassas veri kodla reddedilir | ✅ |
+| Episodic memory and learning from past runs | `("episodes", "writer")`: strateji etiketi + önce/sonra puan + kullanıcı oyu; 0,4 benzerlik + 0,3 önem + 0,3 yenilik | ✅ |
+| All Memory Types | Beşi tek grafta: `memory_load` → … → `memory_write` → `reflection` → `summarize` | ✅ |
 
-Prosedürel hafıza (prompt sürümleri) lab'larda yok, projenin kendi eklemesidir.
+Prosedürel hafıza lab'larda yok, projenin kendi eklemesidir: `prompts/<ajan>/vN.md` + `prompt_versions` tablosu; yeni sürüm tek yönlü Wilcoxon (p < 0,05) geçmeden etkinleşmez (`cvai/learning/gate.py`). Router, değerlendirmede yanlış yönlendirdiği örneklerden düzeltme alır (`learning/routing.py`).
