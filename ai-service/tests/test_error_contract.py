@@ -187,7 +187,10 @@ def test_every_error_code_is_documented_in_the_readme():
     """
     from pathlib import Path
 
-    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    # The knowledge service's contract lives in its own package's README.
+    readme = (
+        Path(__file__).resolve().parents[1] / "src" / "cvai" / "knowledge" / "README.md"
+    ).read_text(encoding="utf-8")
 
     missing = [code.value for code in ErrorCode if f"`{code.value}`" not in readme]
 

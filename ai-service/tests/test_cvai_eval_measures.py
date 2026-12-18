@@ -17,10 +17,12 @@ def test_datasets_have_the_planned_sizes():
     assert languages == {"tr", "en"}
 
 
-def test_pair_template_leaves_the_rater_columns_to_the_group():
+def test_every_pair_has_human_ratings_on_a_1_to_5_scale():
     with (data.DATASETS / "pairs.csv").open(encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    assert all(not row[f"rater_{i}"] for row in rows for i in (1, 2, 3))
+    # Two raters are in; a third column stays open for one more group member.
+    assert all(1 <= int(row[f"rater_{i}"]) <= 5 for row in rows for i in (1, 2))
+    assert all(not row["rater_3"] or 1 <= int(row["rater_3"]) <= 5 for row in rows)
     assert all(row["job_slug"] in data.jobs() for row in rows)
 
 
@@ -29,10 +31,11 @@ def test_rag_questions_point_at_real_guides():
     assert all(set(q["relevant"]) <= guides for q in data.load("rag.json"))
 
 
-def test_validity_waits_for_labels_and_tracks_design_fit():
+def test_validity_tracks_the_human_ratings_and_design_fit():
     result = offline.ats_validity()
-    assert result["status"] == "awaiting_labels"
-    assert result["vs_human_mean"]["status"] == "awaiting_labels"
+    assert result["status"] == "ok"
+    assert result["labelled_pairs"] == 60
+    assert result["vs_human_mean"]["rho"] > 0.5
     assert result["vs_design_fit"]["rho"] > 0.7
 
 

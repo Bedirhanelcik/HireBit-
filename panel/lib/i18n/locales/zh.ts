@@ -4,8 +4,8 @@ import type { Messages } from "../types.ts";
 
 export const zh = {
   meta: {
-    siteTitle: "CV.AI Agent Panel — 知道何时该检索的 agent",
-    titleTemplate: "%s — CV.AI Agent Panel",
+    siteTitle: "HireBit Agent Panel — 知道何时该检索的 agent",
+    titleTemplate: "%s — HireBit Agent Panel",
     siteDescription:
       "一个 agentic AI 工程实验，基于 Hybrid Retrieval、自适应推理与有据可依的回答。",
     ogDescription:
@@ -32,6 +32,7 @@ export const zh = {
     system: "工作原理",
     playground: "Playground",
     evaluation: "Evaluation",
+    operations: "系统健康",
     apiSetup: "API 配置",
     about: "关于",
     openMenu: "打开菜单",
@@ -612,7 +613,7 @@ export const zh = {
   },
 
   footer: {
-    tagline: "CV.AI Agent Panel — 一个 agentic AI 工程实验",
+    tagline: "HireBit Agent Panel — 一个 agentic AI 工程实验",
     about: "关于",
   },
 } satisfies Messages;

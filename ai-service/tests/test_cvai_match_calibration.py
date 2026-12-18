@@ -34,7 +34,7 @@ def experience(result) -> float:
 
 
 def test_version_is_bumped() -> None:
-    assert MATCH_VERSION == "match-v2"
+    assert MATCH_VERSION == "match-v3"
 
 
 def test_an_experienced_candidate_fits_an_intern_post_less() -> None:
@@ -63,3 +63,11 @@ def test_keywords_match_turkish_word_forms() -> None:
     keywords = next(f for f in score_match(resume(3), job(Seniority.MID)).factors if f.key == "keywords")
     # "geliştirdim" ~ "Geliştirici"/"geliştirme", "tasarımı" ~ "tasarımı".
     assert keywords.raw_score == 1.0
+
+
+def test_a_listed_language_meets_a_language_requirement() -> None:
+    from cvai.resume.contracts import StructuredResume
+    from cvai.scoring.match import ScorableResume
+
+    scorable = ScorableResume.from_structured(StructuredResume(languages=["İngilizce (B2)"]))
+    assert "İngilizce" in scorable.skills

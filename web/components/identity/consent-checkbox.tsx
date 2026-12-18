@@ -5,6 +5,7 @@
 import { useId } from "react";
 
 import { PixelIcon } from "@/components/pixel/pixel-icon";
+import { useT } from "@/lib/i18n/client";
 import { playSound } from "@/lib/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,7 @@ export function ConsentCheckbox({
   onChange: (checked: boolean) => void;
   tone?: "light" | "dark";
 }) {
+  const t = useT();
   const id = useId();
   return (
     <div className="flex items-start gap-3">
@@ -37,10 +39,8 @@ export function ConsentCheckbox({
         <PixelIcon name="check" size={16} className="pointer-events-none relative text-snow opacity-0 peer-checked:opacity-100" />
       </span>
       <label htmlFor={id} className="cursor-pointer text-sm">
-        Bilgilerim tekrar kullanmak için kaydedilsin.{" "}
-        <span className={tone === "light" ? "text-muted" : "text-muted-dark"}>
-          Ad, soyad, e-posta, telefon ve şehir CV&apos;nden alınır. İstediğin zaman silebilirsin.
-        </span>
+        {t("consent.save")}{" "}
+        <span className={tone === "light" ? "text-muted" : "text-muted-dark"}>{t("consent.note")}</span>
       </label>
     </div>
   );

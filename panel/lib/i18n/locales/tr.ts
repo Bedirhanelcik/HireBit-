@@ -11,8 +11,8 @@ import type { Messages } from "../types.ts";
 
 export const tr = {
   meta: {
-    siteTitle: "CV.AI Ajan Paneli — aramanın ne zaman gerektiğini bilen bir agent",
-    titleTemplate: "%s — CV.AI Ajan Paneli",
+    siteTitle: "HireBit Ajan Paneli — aramanın ne zaman gerektiğini bilen bir agent",
+    titleTemplate: "%s — HireBit Ajan Paneli",
     siteDescription:
       "Hybrid Retrieval, uyarlanabilir muhakeme ve kaynak gösteren cevaplar üzerine kurulu bir agentic AI mühendislik denemesi.",
     ogDescription:
@@ -41,6 +41,7 @@ export const tr = {
     system: "Nasıl Çalışır",
     playground: "Playground",
     evaluation: "Evaluation",
+    operations: "Sistem Sağlığı",
     apiSetup: "API Kurulumu",
     about: "Hakkında",
     openMenu: "Menüyü aç",
@@ -812,7 +813,7 @@ export const tr = {
   },
 
   footer: {
-    tagline: "CV.AI Ajan Paneli — bir agentic AI mühendislik denemesi",
+    tagline: "HireBit Ajan Paneli — bir agentic AI mühendislik denemesi",
     about: "Hakkında",
   },
 } satisfies Messages;

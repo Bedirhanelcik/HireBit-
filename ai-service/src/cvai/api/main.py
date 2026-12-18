@@ -1,4 +1,4 @@
-"""The CV.AI AI service application.
+"""The HireBit AI service application.
 
 One deployable, two routers: the career-platform orchestration under `/v1`,
 and the existing `cvai.knowledge` endpoints mounted unchanged so the retrieval service
@@ -7,6 +7,8 @@ keeps working exactly as it did.
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
 import logging
 from typing import Any
 
@@ -18,6 +20,9 @@ from cvai.agents.knowledge import KnowledgeAgent, McpSearch
 from cvai.config import CvaiSettings, get_settings
 from cvai.mcp_client import McpTools, Tools
 from cvai.memory.backend import MemoryBackend, embedder, postgres
+from cvai.monitoring import events as ops_events
+from cvai.monitoring.monitor import OpsMonitor
+from cvai.monitoring.samples import RecentRuns, SampledRunStore
 from cvai.orchestrator.graph import build_graph
 from cvai.orchestrator.run_store import NullRunStore, PostgresRunStore, RunStore
 from cvai.orchestrator.state import AgentTeam
@@ -61,6 +66,8 @@ def build_provider(settings: CvaiSettings) -> AIProvider | None:
         fast_model=settings.cvai_fast_model,
         temperature=settings.cvai_temperature,
         max_output_tokens=settings.cvai_max_output_tokens,
+        thinking_budget=settings.cvai_thinking_budget,
+        fallback_models=tuple(m.strip() for m in settings.cvai_fallback_models.split(",") if m.strip()),
         max_attempts=settings.cvai_max_attempts,
     )
 
@@ -156,15 +163,34 @@ def create_app(
     """`provider`, `run_store`, `tools` and `memory` are injectable so tests make no API calls and
     need no database."""
     settings = settings or get_settings()
+    recent_events = ops_events.configure(settings.cvai_log_dir or None)
+
+    @contextlib.asynccontextmanager
+    async def lifespan(app: FastAPI):
+        # The log analyser runs on its own, so remedies start without anyone
+        # opening the panel.
+        task = None
+        if settings.cvai_ops_interval_seconds > 0:
+            task = asyncio.create_task(app.state.ops.run_periodically(settings.cvai_ops_interval_seconds))
+        yield
+        if task:
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
 
     app = FastAPI(
-        title="CV.AI AI service",
-        description="Capability routing, specialised agents and retrieval for the CV.AI platform.",
+        title="HireBit AI service",
+        description="Capability routing, specialised agents and retrieval for the HireBit platform.",
         version="0.1.0",
+        lifespan=lifespan,
     )
+    ops_events.install_request_logging(app)
 
     app.state.settings = settings
     app.state.service_token = settings.cvai_service_token
+    from cvai.api.limits import DailyLimiter
+
+    app.state.limiter = DailyLimiter(settings.cvai_visitor_requests_per_day, settings.cvai_total_requests_per_day)
     app.state.provider = provider if provider is not None else build_provider(settings)
 
     register_error_handlers(app)
@@ -172,12 +198,14 @@ def create_app(
     from cvai.api.resume_routes import router as resume_router
     from cvai.api.routes import router as cvai_router
     from cvai.api.memory_routes import router as memory_router
+    from cvai.api.ops_routes import router as ops_router
     from cvai.api.run_routes import router as run_router
 
     app.include_router(cvai_router)
     app.include_router(resume_router)
     app.include_router(run_router)
     app.include_router(memory_router)
+    app.include_router(ops_router)
 
     if include_rag:
         # The existing retrieval service, mounted unchanged. Its own routes and
@@ -204,12 +232,19 @@ def create_app(
         if app.state.memory
         else build_graph()
     )
-    if run_store is not None:
-        app.state.run_store = run_store
-    else:
-        app.state.run_store = (
-            PostgresRunStore(settings.database_url) if settings.database_url else NullRunStore()
-        )
+    if run_store is None:
+        run_store = PostgresRunStore(settings.database_url) if settings.database_url else NullRunStore()
+    # Every run is also sampled in memory, so the log analyser works even when
+    # the database is the thing that is down.
+    recent_runs = RecentRuns()
+    app.state.run_store = SampledRunStore(run_store, recent_runs)
+    app.state.ops = OpsMonitor(
+        provider=app.state.provider,
+        dsn=settings.database_url,
+        recent=recent_runs,
+        events=recent_events,
+        network_checks=settings.cvai_ops_network_checks,
+    )
 
     return app
 

@@ -45,7 +45,9 @@ from cvai.scoring.skills import (
 
 #: v2: the experience factor reads the posting's level and also counts being
 #: far above it; the keyword factor compares word stems, not whole words.
-MATCH_VERSION = "match-v2"
+#: v3: languages and certificates count as skills (a candidate who lists
+#: "İngilizce" under languages no longer misses an English requirement).
+MATCH_VERSION = "match-v3"
 
 MATCH_WEIGHTS: dict[str, float] = {
     "required_skills": 0.45,
@@ -103,6 +105,13 @@ class ScorableResume(BaseModel):
         work = _without_contact("\n".join(line for line in lines if line), resume)
 
         skills = [s.name.strip() for s in resume.skills if s.name and s.name.strip()]
+        # Languages and certificates are skills a posting asks for too
+        # ("İngilizce", "SMMM"); the level in brackets is not part of the name.
+        skills += [
+            name
+            for value in [*resume.languages, *(c.name for c in resume.certifications)]
+            if value and (name := re.sub(r"\s*[(\[].*$", "", value).strip())
+        ]
         if raw_text:
             full = _without_contact(raw_text, resume)
         else:

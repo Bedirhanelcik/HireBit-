@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: t.meta.siteTitle, template: t.meta.titleTemplate },
     description: t.meta.siteDescription,
-    applicationName: "CV.AI Agent Panel",
+    applicationName: "HireBit Agent Panel",
     openGraph: {
       title: t.meta.siteTitle,
       description: t.meta.ogDescription,

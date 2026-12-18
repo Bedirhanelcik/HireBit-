@@ -47,6 +47,9 @@ async function asFile(value: FormDataEntryValue | null) {
   return { name: value.name, type: value.type, base64: Buffer.from(await value.arrayBuffer()).toString("base64"), size: value.size };
 }
 
+// Agent runs take 20–60 s; without this a host such as Vercel stops the function early.
+export const maxDuration = 60;
+
 export async function POST(request: NextRequest) {
   const form = await request.formData().catch(() => null);
   if (!form) return fail(400, "invalid_request", "Gönderilen veri okunamadı.");
@@ -66,6 +69,11 @@ export async function POST(request: NextRequest) {
     if (version) resume = { structured: version.structured, text: version.text };
   } else if (typeof structured === "string" && structured) {
     resume = { structured: JSON.parse(structured), text: resumeText || null };
+  } else if (resumeFile && IMAGE_TYPES.has(resumeFile.type)) {
+    // A photo or screenshot of a resume; the service reads it with the model.
+    if (resumeFile.size > 8 * 1024 * 1024) return fail(400, "file_too_large", "Görsel en fazla 8 MB olabilir.");
+    const extension = resumeFile.type.split("/")[1].replace("jpeg", "jpg");
+    resume = { filename: `cv.${extension}`, content_base64: resumeFile.base64 };
   } else if (resumeFile) {
     const checked = validateUpload(resumeFile);
     if (!checked.ok) return fail(400, checked.code, checked.message);

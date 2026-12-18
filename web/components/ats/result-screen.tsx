@@ -14,6 +14,7 @@ import { Mascot } from "@/components/pixel/mascot";
 import { PixelCard } from "@/components/pixel/pixel-card";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
 import { factorLabel } from "@/lib/ats/labels";
+import { useLocale, useT } from "@/lib/i18n/client";
 import type { Advice } from "@/lib/ats/machine";
 import type { ApplicationSummary, Factor } from "@/lib/ats/types";
 import { useReducedMotion } from "@/lib/motion";
@@ -37,7 +38,7 @@ function Badge({ skill, matched, index }: { skill: string; matched: boolean; ind
       transition={{ delay: reduced ? 0 : 0.9 + index * 0.06, type: "spring", stiffness: 500, damping: 25 }}
       className={cn(
         "px-clip flex items-center gap-1.5 px-3 py-1.5 font-pixel text-sm",
-        matched ? "bg-score-high text-night" : "bg-night-line text-muted-dark",
+        matched ? "bg-score-high text-coal" : "bg-night-line text-muted-dark",
       )}
     >
       <PixelIcon name={matched ? "check" : "lock"} size={14} />
@@ -61,11 +62,13 @@ export function ResultScreen({
   onOpenApplication: (application: ApplicationSummary) => void;
   actions: React.ReactNode;
 }) {
+  const t = useT();
+  const locale = useLocale();
   const [showFactors, setShowFactors] = useState(false);
   return (
-    <div className="mx-auto grid max-w-7xl gap-8 px-4 pb-24 sm:px-6 lg:grid-cols-[16rem_1fr]">
-      <aside aria-label="Başvurularım" className={cn(applications.length < 2 && "hidden lg:block lg:invisible")}>
-        <h2 className="font-pixel text-xl">Başvurularım</h2>
+    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 pb-24 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <aside aria-label={t("result.applications")} className={cn(applications.length < 2 && "hidden lg:block lg:invisible")}>
+        <h2 className="font-pixel text-xl">{t("result.applications")}</h2>
         <ul className="mt-4 space-y-2">
           {applications.map((application) => (
             <li key={application.id}>
@@ -93,21 +96,21 @@ export function ResultScreen({
 
       <section aria-labelledby="result-title">
         <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
-          <AtsRing score={view.score} size={168} stroke={16} sound label="Başvuru puanı" />
+          <AtsRing score={view.score} size={168} stroke={16} sound label={t("result.ring")} />
           <div>
             <p className="text-muted-dark">{view.company}</p>
             <h1 id="result-title" className="text-4xl font-bold sm:text-5xl">
               {view.title}
             </h1>
             <p className="mt-2 inline-block border-2 border-night-line px-1.5 font-pixel text-xs text-muted-dark">
-              Simülasyon başvurusu
+              {t("result.simulated")}
             </p>
           </div>
         </div>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-bold">Eşleşen beceriler</h2>
+            <h2 className="text-2xl font-bold">{t("result.matched")}</h2>
             {view.matched.length ? (
               <ul className="mt-3 flex flex-wrap gap-2">
                 {view.matched.map((skill, i) => (
@@ -115,11 +118,11 @@ export function ResultScreen({
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-muted-dark">Henüz eşleşen beceri yok.</p>
+              <p className="mt-3 text-muted-dark">{t("result.noMatched")}</p>
             )}
           </div>
           <div>
-            <h2 className="text-2xl font-bold">Eksik beceriler</h2>
+            <h2 className="text-2xl font-bold">{t("result.missing")}</h2>
             {view.missing.length ? (
               <ul className="mt-3 flex flex-wrap gap-2">
                 {view.missing.map((skill, i) => (
@@ -127,29 +130,29 @@ export function ResultScreen({
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-muted-dark">Eksik beceri yok, harika!</p>
+              <p className="mt-3 text-muted-dark">{t("result.noMissing")}</p>
             )}
             {view.missing.length ? (
               <p className="mt-2 text-sm text-muted-dark">
-                Eksikler CV&apos;ne eklenmez; öğrenince kendin ekleyebilirsin.
+                {t("result.missingNote")}
               </p>
             ) : null}
           </div>
         </div>
 
         <PixelCard frame="night" className="mt-10" innerClassName="flex items-start gap-4 bg-night-2 p-5">
-          <div className="shrink-0 rounded-sm bg-paper p-1">
+          <div className="shrink-0 cv-paper rounded-sm bg-snow p-1">
             <Mascot mood={advice.state === "loading" ? "thinking" : view.score >= 50 ? "happy" : "worried"} size={56} />
           </div>
           <div aria-live="polite" className="min-w-0">
-            <p className="font-pixel text-sm text-primary-glow">Advisor yorumu</p>
+            <p className="font-pixel text-sm text-primary-glow">{t("result.advisor")}</p>
             {advice.state === "loading" || advice.state === "idle" ? (
-              <p className="mt-1 text-muted-dark">Yorum yazılıyor…</p>
+              <p className="mt-1 text-muted-dark">{t("result.writing")}</p>
             ) : advice.state === "failed" ? (
               <p className="mt-1 text-muted-dark">{advice.message}</p>
             ) : (
               <>
-                <p className="mt-1">{advice.summary ?? "Bu başvuru için kayıtlı yorum yok."}</p>
+                <p className="mt-1">{advice.summary ?? t("result.noComment")}</p>
                 {"nextSteps" in advice && advice.nextSteps.length ? (
                   <ul className="mt-3 list-inside list-[square] space-y-1 text-muted-dark">
                     {advice.nextSteps.slice(0, 3).map((step) => (
@@ -169,7 +172,7 @@ export function ResultScreen({
             aria-expanded={showFactors}
             onClick={() => setShowFactors((v) => !v)}
           >
-            {showFactors ? "Puanın nereden geldiğini gizle" : "Puan nereden geldi?"}
+            {showFactors ? t("result.hideFactors") : t("result.showFactors")}
           </button>
           <AnimatePresence>
             {showFactors ? (
@@ -181,7 +184,7 @@ export function ResultScreen({
               >
                 {view.factors.map((factor) => (
                   <li key={factor.key} className="border-2 border-night-line p-3">
-                    <span className="text-sm text-muted-dark">{factorLabel(factor)}</span>
+                    <span className="text-sm text-muted-dark">{factorLabel(factor, locale)}</span>
                     <span className="block font-pixel text-xl">
                       {Math.round(factor.weighted_points)} / {Math.round(factor.weight * 100)}
                     </span>
@@ -194,7 +197,7 @@ export function ResultScreen({
 
         <div className="mt-10 flex flex-wrap gap-4">{actions}</div>
         <p className="mt-6 text-sm text-muted-dark">
-          Simülasyonun silinmez; eski CV&apos;nle ana sayfadan tekrar başvurabilirsin.
+          {t("result.footer")}
         </p>
       </section>
     </div>

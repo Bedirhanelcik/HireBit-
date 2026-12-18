@@ -78,8 +78,8 @@ describe("tables", () => {
     );
 
     const withoutPolicies = counts.filter((r) => Number(r.policies) === 0).map((r) => r.tablename);
-    // Both are read and written by the server only.
-    expect(withoutPolicies).toEqual(["guest_sessions", "prompt_versions"]);
+    // All four are read and written by the server only.
+    expect(withoutPolicies).toEqual(["guest_sessions", "ops_reports", "prompt_versions", "run_quality"]);
   });
 });
 
@@ -194,7 +194,8 @@ describe("table privileges", () => {
   }
 
   it("lets authenticated read every table it has a select policy for", async () => {
-    const needsRead = SCHEMA_TABLES.filter((t) => t !== "guest_sessions" && t !== "prompt_versions");
+    const serverOnly: string[] = ["guest_sessions", "prompt_versions", "run_quality", "ops_reports"];
+    const needsRead = SCHEMA_TABLES.filter((t) => !serverOnly.includes(t));
     const missing: string[] = [];
     for (const table of needsRead) {
       if (!(await privilege("authenticated", table, "SELECT"))) missing.push(table);
@@ -268,6 +269,15 @@ describe("table privileges", () => {
     for (const action of ["SELECT", "INSERT", "UPDATE", "DELETE"]) {
       expect(await privilege("authenticated", "prompt_versions", action), action).toBe(false);
       expect(await privilege("anon", "prompt_versions", action), action).toBe(false);
+    }
+  });
+
+  it("keeps the log analyser's tables away from users", async () => {
+    for (const table of ["run_quality", "ops_reports"]) {
+      for (const action of ["SELECT", "INSERT", "UPDATE", "DELETE"]) {
+        expect(await privilege("authenticated", table, action), `${table} ${action}`).toBe(false);
+        expect(await privilege("anon", table, action), `${table} ${action}`).toBe(false);
+      }
     }
   });
 

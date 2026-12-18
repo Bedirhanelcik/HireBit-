@@ -7,7 +7,8 @@ import { motion } from "motion/react";
 import { PixelDialog } from "@/components/ats/pixel-dialog";
 import { PixelButton } from "@/components/pixel/pixel-button";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
-import { EDUCATION, SENIORITY, WORK_MODE } from "@/lib/ats/labels";
+import { jobLabels } from "@/lib/ats/labels";
+import { useLocale, useT } from "@/lib/i18n/client";
 import type { RankedJob } from "@/lib/ats/types";
 import { useReducedMotion } from "@/lib/motion";
 
@@ -59,10 +60,12 @@ export function JobDetail({
   onClose: () => void;
   onApply: (job: RankedJob) => void;
 }) {
+  const t = useT();
+  const labels = jobLabels(useLocale());
   const reduced = useReducedMotion();
   const matched = new Set(job?.match.skills.filter((s) => s.status === "matched").map((s) => s.skill));
   return (
-    <PixelDialog open={job !== null} onClose={onClose} placement="right" label="İlan ayrıntıları">
+    <PixelDialog open={job !== null} onClose={onClose} placement="right" label={t("job.panel")}>
       {job ? (
         <motion.div
           initial={reduced ? { opacity: 0 } : { x: "100%" }}
@@ -75,13 +78,13 @@ export function JobDetail({
               <p className="text-sm text-muted-dark">{job.company.name}</p>
               <h2 className="mt-1 text-3xl font-bold">{job.structured.title}</h2>
               <p className="mt-2 inline-block border-2 border-night-line px-1.5 font-pixel text-xs text-muted-dark">
-                Simülasyon ilanı · kurgusal şirket
+                {t("job.fictional")}
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Paneli kapat"
+              aria-label={t("job.closePanel")}
               className="grid size-10 shrink-0 place-items-center border-[3px] border-night-line hover:border-primary-glow"
             >
               <PixelIcon name="close" size={20} />
@@ -91,30 +94,30 @@ export function JobDetail({
             <p>{job.company.description}</p>
             <Facts
               items={[
-                ["Çalışan sayısı", job.company.employee_count],
-                ["Kuruluş", job.company.founded_year],
-                ["Sektör", job.company.industry],
-                ["Konum", job.structured.location ?? job.company.location],
-                ["Seviye", job.seniority ? (SENIORITY[job.seniority] ?? job.seniority) : null],
-                ["Çalışma", job.work_mode ? (WORK_MODE[job.work_mode] ?? job.work_mode) : null],
+                [t("job.employees"), job.company.employee_count],
+                [t("job.founded"), job.company.founded_year],
+                [t("job.industry"), job.company.industry],
+                [t("job.location"), job.structured.location ?? job.company.location],
+                [t("job.level"), job.seniority ? (labels.seniority[job.seniority] ?? job.seniority) : null],
+                [t("job.mode"), job.work_mode ? (labels.workMode[job.work_mode] ?? job.work_mode) : null],
                 [
-                  "Deneyim",
-                  job.structured.min_years_experience ? `${job.structured.min_years_experience}+ yıl` : null,
+                  t("job.experience"),
+                  job.structured.min_years_experience ? t("job.years", { n: job.structured.min_years_experience }) : null,
                 ],
                 [
-                  "Eğitim",
+                  t("job.education"),
                   job.structured.education_level
-                    ? (EDUCATION[job.structured.education_level] ?? job.structured.education_level)
+                    ? (labels.education[job.structured.education_level] ?? job.structured.education_level)
                     : null,
                 ],
               ]}
             />
             <p>{job.structured.summary}</p>
-            <Skills title="Aranan beceriler" skills={job.structured.required_skills} matched={matched} />
-            <Skills title="Tercih sebebi" skills={job.structured.preferred_skills} matched={matched} />
+            <Skills title={t("job.required")} skills={job.structured.required_skills} matched={matched} />
+            <Skills title={t("job.preferred")} skills={job.structured.preferred_skills} matched={matched} />
             {job.structured.responsibilities.length ? (
               <section>
-                <h3 className="text-lg font-bold">Görevler</h3>
+                <h3 className="text-lg font-bold">{t("job.duties")}</h3>
                 <ul className="mt-2 list-inside list-[square] space-y-1">
                   {job.structured.responsibilities.map((item) => (
                     <li key={item}>{item}</li>
@@ -125,7 +128,7 @@ export function JobDetail({
           </div>
           <div className="border-t-[3px] border-night-line p-6">
             <PixelButton variant="darkPrimary" onClick={() => onApply(job)} className="w-full" faceClassName="w-full">
-              Başvur
+              {t("job.apply")}
             </PixelButton>
           </div>
         </motion.div>

@@ -12,6 +12,9 @@ import { getCurrentUser } from "@/lib/supabase/server";
  * run (resume_analysis, then job_search). A saved resume is sent as its
  * stored structure, so it is not read by the model again.
  */
+// Agent runs take 20–60 s; without this a host such as Vercel stops the function early.
+export const maxDuration = 60;
+
 export async function POST(request: NextRequest) {
   const user = await getCurrentUser();
   let form: FormData;

@@ -1,4 +1,4 @@
-# CV.AI
+# HireBit
 
 `docs/PROJE_PLANI.md` projenin tek doğru kaynağıdır. Her fazdan önce oku.
 
@@ -7,9 +7,8 @@
 - `ai-service/`: Python backend. Kod `src/cvai/` altında; RAG ve araştırma ajanı `src/cvai/knowledge/`.
 - `ai-service/eval/promptevals/`: değerlendirme aracı. Kendi `pyproject.toml`'u var, ayrı ortamı yok.
 - `web/`: ana site. `panel/`: ajan izleme ve ölçüm paneli.
-- `archive/`: emekli prototip. Git'te değildir, buradan import yapma.
 
-Tek ürün: eski adları (RAG, LLM, Crux, IntenCareer, Agent Lab) yeni koda veya arayüze geri getirme.
+Tek ürün: eski adları (CV.AI, RAG, LLM, Crux, IntenCareer, Agent Lab) yeni koda veya arayüze geri getirme.
 
 ## Kurallar
 

@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { scoreHue } from "@/lib/ats/labels";
+import { useLocale } from "@/lib/i18n/client";
 import { useReducedMotion } from "@/lib/motion";
 import { playSound } from "@/lib/sound/sound-manager";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,7 @@ export function AtsRing({
   delay = 0,
   sound = false,
   className,
-  label = "ATS puanı",
+  label = "ATS",
 }: {
   score: number;
   size?: number;
@@ -33,6 +34,7 @@ export function AtsRing({
   className?: string;
   label?: string;
 }) {
+  const locale = useLocale();
   const reduced = useReducedMotion();
   const [shown, setShown] = useState(reduced ? score : 0);
   const [flash, setFlash] = useState(false);
@@ -71,7 +73,7 @@ export function AtsRing({
   return (
     <div
       role="img"
-      aria-label={`${label}: 100 üzerinden ${score}`}
+      aria-label={locale === "tr" ? `${label}: 100 üzerinden ${score}` : `${label}: ${score} out of 100`}
       className={cn("relative grid shrink-0 place-items-center", className)}
       style={{ width: size, height: size }}
     >

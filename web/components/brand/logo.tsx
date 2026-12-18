@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The CV.AI mark: two triangles meeting at a single point.
+ * The HireBit mark: two triangles meeting at a single point.
  *
  * Placeholder until the pixel robot mascot from `design/refs/landing.png`
  * replaces it in Phase 5.
@@ -45,12 +45,12 @@ export function Logo({
       <LogoMark className={cn("h-[18px] w-[18px] text-accent", markClassName)} />
       {showWordmark ? (
         <span className="font-mono text-[0.9375rem] font-medium tracking-[0.18em] uppercase">
-          CV.AI
+          HireBit
         </span>
       ) : null}
       {/* The accessible name lives here once, so screen readers announce
-          "CV.AI" rather than nothing (the SVG) or a double reading. */}
-      <span className="sr-only">{showWordmark ? "" : "CV.AI"}</span>
+          "HireBit" rather than nothing (the SVG) or a double reading. */}
+      <span className="sr-only">{showWordmark ? "" : "HireBit"}</span>
     </span>
   );
 }

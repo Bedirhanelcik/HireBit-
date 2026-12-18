@@ -1,4 +1,4 @@
-"""The single place the CV.AI platform talks to Gemini.
+"""The single place the HireBit platform talks to Gemini.
 
 Every agent calls `AIProvider.structured()` or `.text()`. No agent constructs a
 client, picks a model, handles a 429, or parses JSON out of prose. That is the
@@ -16,6 +16,8 @@ What this guarantees to callers:
     to the next healthy one.
   * **Usage accounting.** Token counts and call counts accumulate on a
     `UsageLedger` the orchestrator attaches to the ai_run row.
+  * **Learning from failures.** A model that keeps failing is paused and the
+    fallback answers first; with no network, calls fail fast (`breaker.py`).
 """
 
 from __future__ import annotations
@@ -32,8 +34,10 @@ from google.genai import errors as genai_errors
 from google.genai import types
 from pydantic import BaseModel, ValidationError
 
+from cvai.provider.breaker import ProviderBreaker
 from cvai.provider.errors import (
     InvalidModelOutput,
+    ModelOverloaded,
     ProviderMisconfigured,
     ProviderUnavailable,
     QuotaExhausted,
@@ -108,14 +112,18 @@ class AIProvider:
         key_pool: KeyPool,
         *,
         client_factory: Callable[[str], object],
-        default_model: str = "gemini-2.5-flash",
+        default_model: str = "gemini-3.5-flash",
         fast_model: str | None = None,
         temperature: float = 0.0,
         max_output_tokens: int = 2048,
+        thinking_budget: int = 0,
+        fallback_models: tuple[str, ...] = (),
         max_attempts: int = DEFAULT_MAX_ATTEMPTS,
         sleep: Callable[[float], None] = time.sleep,
+        breaker: ProviderBreaker | None = None,
     ) -> None:
         self._pool = key_pool
+        self.breaker = breaker or ProviderBreaker()
         self._client_factory = client_factory
         self._clients: dict[str, object] = {}
         self._clients_lock = threading.Lock()
@@ -126,6 +134,10 @@ class AIProvider:
         self.fast_model = fast_model or default_model
         self._temperature = temperature
         self._max_output_tokens = max_output_tokens
+        self._thinking_budget = max(0, thinking_budget)
+        # Free-tier quotas are per model and per day: when one model's quota is
+        # spent, the next model on this list answers instead.
+        self._fallback_models = tuple(fallback_models)
         self._max_attempts = max(1, max_attempts)
         self._sleep = sleep
 
@@ -196,6 +208,7 @@ class AIProvider:
         ledger: UsageLedger | None = None,
         model: str | None = None,
         max_output_tokens: int | None = None,
+        media: MediaPart | None = None,
     ) -> str:
         response = self._generate(
             system=system,
@@ -204,6 +217,7 @@ class AIProvider:
             ledger=ledger,
             model=model,
             max_output_tokens=max_output_tokens,
+            media=media,
         )
         return (getattr(response, "text", "") or "").strip()
 
@@ -220,7 +234,42 @@ class AIProvider:
         max_output_tokens: int | None,
         media: MediaPart | None = None,
     ):
-        model_name = model or self.default_model
+        if self.breaker.offline():
+            raise ProviderUnavailable(
+                "The AI service could not be reached.",
+                detail="offline: recent calls found no network, failing fast",
+            )
+        primary = model or self.default_model
+        models = self.breaker.order([primary, *(m for m in self._fallback_models if m != primary)])
+        for i, model_name in enumerate(models):
+            last = i == len(models) - 1
+            try:
+                return self._generate_with(
+                    model_name, system=system, prompt=prompt, schema=schema, ledger=ledger,
+                    max_output_tokens=max_output_tokens, media=media, park_on_quota=last,
+                )
+            except QuotaExhausted:
+                if last:
+                    raise
+                logger.warning("Gemini quota spent for %s; trying %s", model_name, models[i + 1])
+            except ModelOverloaded:
+                if last:
+                    raise
+                logger.warning("Gemini model %s is overloaded; trying %s", model_name, models[i + 1])
+        raise AssertionError("unreachable")  # pragma: no cover
+
+    def _generate_with(
+        self,
+        model_name: str,
+        *,
+        system: str,
+        prompt: str,
+        schema: type[BaseModel] | None,
+        ledger: UsageLedger | None,
+        max_output_tokens: int | None,
+        media: MediaPart | None,
+        park_on_quota: bool,
+    ):
         contents: object = prompt
         if media is not None:
             contents = [
@@ -254,6 +303,14 @@ class AIProvider:
 
                 if status == 429:
                     retry_after = _parse_retry_after(str(exc))
+                    if not park_on_quota:
+                        # The quota is this model's; the key still works for the next one.
+                        self.breaker.record_failure(model_name, "quota_exhausted")
+                        raise QuotaExhausted(
+                            "The AI service is at its usage limit right now. Please try again shortly.",
+                            retry_after_seconds=retry_after,
+                            detail=_truncate(str(exc)),
+                        ) from exc
                     self._pool.report_rate_limited(key, retry_after_seconds=retry_after)
                     logger.warning(
                         "Gemini rate limited (model=%s, attempt=%s/%s)",
@@ -265,6 +322,7 @@ class AIProvider:
                     # trying one -- only back off if this was the last key.
                     if attempt < self._max_attempts:
                         continue
+                    self.breaker.record_failure(model_name, "quota_exhausted")
                     raise QuotaExhausted(
                         "The AI service is at its usage limit right now. Please try again shortly.",
                         retry_after_seconds=retry_after,
@@ -289,7 +347,8 @@ class AIProvider:
                         self._sleep(_jittered(backoff))
                         backoff = min(backoff * 2, DEFAULT_MAX_BACKOFF_SECONDS)
                         continue
-                    raise ProviderUnavailable(
+                    self.breaker.record_failure(model_name, "provider_unavailable")
+                    raise ModelOverloaded(
                         "The AI service is temporarily unavailable. Trying again usually works.",
                         detail=_truncate(str(exc)),
                     ) from exc
@@ -305,9 +364,10 @@ class AIProvider:
             except Exception as exc:  # transport errors, timeouts, DNS
                 last_error = exc
                 self._pool.report_failure(key)
+                self.breaker.record_transport_failure()
                 if ledger:
                     ledger.record_retry()
-                if attempt < self._max_attempts:
+                if attempt < self._max_attempts and not self.breaker.offline():
                     self._sleep(_jittered(backoff))
                     backoff = min(backoff * 2, DEFAULT_MAX_BACKOFF_SECONDS)
                     continue
@@ -317,6 +377,7 @@ class AIProvider:
                 ) from exc
 
             self._pool.report_success(key)
+            self.breaker.record_success(model_name)
             if ledger:
                 usage = getattr(response, "usage_metadata", None)
                 ledger.record(
@@ -337,12 +398,16 @@ class AIProvider:
         kwargs: dict[str, object] = {
             "system_instruction": system,
             "temperature": self._temperature,
-            "max_output_tokens": max_output_tokens or self._max_output_tokens,
+            # Thinking is capped and paid for separately, so it can never eat
+            # the room the answer needs (a cut-off JSON fails validation).
+            "max_output_tokens": (max_output_tokens or self._max_output_tokens) + self._thinking_budget,
             # No tools are declared here -- the orchestrator does its own
             # routing -- and leaving automatic function calling on makes the
             # SDK emit a warning on every schema-constrained request.
             "automatic_function_calling": types.AutomaticFunctionCallingConfig(disable=True),
         }
+        if self._thinking_budget:
+            kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=self._thinking_budget)
         if schema is not None:
             kwargs["response_mime_type"] = "application/json"
             kwargs["response_schema"] = schema

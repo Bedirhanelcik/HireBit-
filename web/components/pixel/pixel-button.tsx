@@ -20,7 +20,7 @@ const FACE: Record<Variant, string> = {
   primary: "bg-primary text-snow",
   secondary: "bg-primary-soft text-ink",
   danger: "bg-paper text-danger",
-  dark: "bg-night-2 text-snow",
+  dark: "bg-night-2 text-paper",
   darkPrimary: "bg-primary text-snow",
 };
 const FRAME: Record<Variant, string> = {

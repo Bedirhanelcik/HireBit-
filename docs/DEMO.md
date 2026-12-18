@@ -18,6 +18,7 @@ Yedek: canlı ajan yavaşlarsa `docs/screenshots/` sırasıyla gösterilir.
 | 2:45–3:30 | `/cv-olustur/ilk-cv` | 2–3 soru geçilir, bir senaryo sahnesi seçilir, yetkinlik onay ekranı | **Interview ajanı**, "Bu psikolojik bir test değildir", onaysız yetkinlik CV'ye girmez (**etik**) |
 | 3:30–4:00 | `/cvlerim` | Kaydedilen CV açılır, PDF; "Hakkımda hatırlananlar"dan bir madde silinir | **Hafıza** (semantik, kullanıcıya görünür ve silinebilir), KVKK silme hakkı |
 | 4:00–4:45 | Panel `/evaluation` | Ölçüm grafikleri | 5 tekrar, ort ± std, %95 GA, Spearman, κ, Wilcoxon, recall@k/MRR, **adalet testi** |
+| (+30 sn) | Panel `/operations` | Sistem sağlığı sayfası; istenirse ai-service durdurulup sayfa yenilenir | **Gözlemlenebilirlik**: bağımlılık kontrolleri, bulgular (kanıt, neden, önlem), alınan önlemler ve önce/sonra hata oranı, son log olayları |
 | 4:45–5:00 | Panel `/system` + `docs/graph.md` | Mimari ve ajan grafiği | Çoklu ajan planı, paralel aşamalar, **RAG** (Knowledge ajanı) |
 
 ## Söylenecek tek cümleler
@@ -33,4 +34,6 @@ Yedek: canlı ajan yavaşlarsa `docs/screenshots/` sırasıyla gösterilir.
 |---|---|
 | Hafıza nerede tutuluyor? | `ai-service/src/cvai/memory/`, Supabase `agent_memory` şeması |
 | Uydurma nasıl engelleniyor? | `ai-service/src/cvai/agents/critic.py`, `web/components/cv/written-report.tsx` |
+| Hata olunca nerede görüyoruz? | `ai-service/logs/service.jsonl`, `ai_runs`/`agent_steps`, panel `/operations`, `GET /v1/ops/events` |
+| İnternet yoksa? | Devre kesici hızlı hata moduna geçer: 40 çağrıda bekleme 101 sn → 4 sn (`eval/results/ops.json`) |
 | Testler? | CI: backend, ölçüm aracı, web birim, web e2e (Playwright, masaüstü + mobil), panel |

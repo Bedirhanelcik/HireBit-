@@ -17,6 +17,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@react-pdf/renderer": "^4.9.2",
     "@react-three/fiber": "^9.8.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.117.2",
@@ -36,6 +37,9 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@fontsource/noto-sans": "^5.3.1",
+    "@fontsource/noto-serif": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.2",

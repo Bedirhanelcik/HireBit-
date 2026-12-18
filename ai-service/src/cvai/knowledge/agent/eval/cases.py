@@ -30,7 +30,7 @@ class JudgeSpec(BaseModel):
     rubric: str
     threshold: int = 3
     # Gemini free tier; promptevals judge_model'in isim alanina gore backend secer.
-    judge_model: str = "gemini-2.5-flash"
+    judge_model: str = "gemini-3.5-flash"
 
 
 class AgentCase(BaseModel):

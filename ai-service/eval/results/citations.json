@@ -1,175 +1,721 @@
 {
+ "model": "gemini-3.5-flash-lite",
+ "fallback_models": "gemini-3.1-flash-lite",
  "measure": "citations",
  "status": "complete",
- "questions": 10,
- "answered": 10,
- "cited_rate": 0.6,
- "expected_source_cited_rate": 0.6,
+ "questions": 20,
+ "answered": 20,
+ "cited_rate": 0.95,
+ "expected_source_cited_rate": 0.95,
  "searches": {
-  "n": 10,
-  "mean": 0.6,
-  "std": 0.5164,
+  "n": 20,
+  "mean": 1.1,
+  "std": 0.3078,
   "ci95": [
-   0.3,
-   0.9
+   1.0,
+   1.25
   ]
  },
  "latency_ms": {
-  "n": 10,
-  "mean": 9294.8,
-  "std": 6490.7485,
+  "n": 20,
+  "mean": 14377.45,
+  "std": 18956.7369,
   "ci95": [
-   6270.4625,
-   13573.875
+   7029.2762,
+   23464.3525
   ]
  },
- "rows": [
-  {
-   "status": "answered",
-   "sources": [
-    "adil-ise-alim.md",
-    "ats-dosya-bicimi.md",
-    "ats-nedir.md",
-    "cv-temelleri.md",
-    "eslesme-puani.md"
-   ],
-   "searches": 1,
-   "answer_chars": 264,
-   "ms": 13551,
-   "id": "q01",
-   "relevant": [
-    "ats-nedir.md"
-   ]
+ "by_version": {
+  "v1": {
+   "answered": 20,
+   "cited_rate": 0.6,
+   "expected_source_cited_rate": 0.6,
+   "searches": {
+    "n": 20,
+    "mean": 0.7,
+    "std": 0.5712,
+    "ci95": [
+     0.45,
+     0.95
+    ]
+   },
+   "latency_ms": {
+    "n": 20,
+    "mean": 7770.2,
+    "std": 7843.5382,
+    "ci95": [
+     4559.4462,
+     11120.895
+    ]
+   }
   },
-  {
-   "status": "answered",
-   "sources": [
-    "adil-ise-alim.md",
-    "ats-anahtar-kelime.md",
-    "durust-cv.md",
-    "eslesme-puani.md",
-    "keyword-doldurma.md"
-   ],
-   "searches": 1,
-   "answer_chars": 197,
-   "ms": 7463,
-   "id": "q06",
-   "relevant": [
-    "keyword-doldurma.md"
-   ]
-  },
-  {
-   "status": "answered_without_retrieval",
-   "sources": [],
-   "searches": 0,
-   "answer_chars": 456,
-   "ms": 7500,
-   "id": "q11",
-   "relevant": [
-    "egitim-bolumu.md"
-   ]
-  },
-  {
-   "status": "answered_without_retrieval",
-   "sources": [],
-   "searches": 0,
-   "answer_chars": 674,
-   "ms": 2217,
-   "id": "q16",
-   "relevant": [
-    "iletisim-bilgileri.md",
-    "kisisel-veri.md"
-   ]
-  },
-  {
-   "status": "answered",
-   "sources": [
-    "mulakat-hazirligi.md",
-    "on-yazi.md",
-    "sektor-ik-egitim.md",
-    "sektor-saglik-idari.md",
-    "yetkinlik-takim.md"
-   ],
-   "searches": 1,
-   "answer_chars": 564,
-   "ms": 8602,
-   "id": "q21",
-   "relevant": [
-    "mulakat-hazirligi.md"
-   ]
-  },
-  {
-   "status": "answered",
-   "sources": [
-    "sektor-finans.md",
-    "sektor-lojistik.md",
-    "sektor-satis-musteri.md",
-    "sektor-veri.md",
-    "sektor-yazilim.md"
-   ],
-   "searches": 1,
-   "answer_chars": 313,
-   "ms": 7143,
-   "id": "q26",
-   "relevant": [
-    "sektor-finans.md"
-   ]
-  },
-  {
-   "status": "answered",
-   "sources": [
-    "beceriler-bolumu.md",
-    "ilk-cv-deneyimsiz.md",
-    "sektor-ik-egitim.md",
-    "sektor-lojistik.md",
-    "sektor-saglik-idari.md"
-   ],
-   "searches": 1,
-   "answer_chars": 188,
-   "ms": 25973,
-   "id": "q31",
-   "relevant": [
-    "sektor-saglik-idari.md"
-   ]
-  },
-  {
-   "status": "answered_without_retrieval",
-   "sources": [],
-   "searches": 0,
-   "answer_chars": 429,
-   "ms": 5458,
-   "id": "q36",
-   "relevant": [
-    "sertifika-ve-diller.md"
-   ]
-  },
-  {
-   "status": "answered",
-   "sources": [
-    "cv-temelleri.md",
-    "ilk-cv-deneyimsiz.md",
-    "kisisel-veri.md",
-    "staj-basvurusu.md",
-    "uzunluk-ve-duzen.md"
-   ],
-   "searches": 1,
-   "answer_chars": 151,
-   "ms": 7307,
-   "id": "q41",
-   "relevant": [
-    "uzunluk-ve-duzen.md"
-   ]
-  },
-  {
-   "status": "answered_without_retrieval",
-   "sources": [],
-   "searches": 0,
-   "answer_chars": 1097,
-   "ms": 7734,
-   "id": "q46",
-   "relevant": [
-    "yetkinlik-uyum.md"
-   ]
+  "v2": {
+   "answered": 20,
+   "cited_rate": 0.95,
+   "expected_source_cited_rate": 0.95,
+   "searches": {
+    "n": 20,
+    "mean": 1.1,
+    "std": 0.3078,
+    "ci95": [
+     1.0,
+     1.25
+    ]
+   },
+   "latency_ms": {
+    "n": 20,
+    "mean": 14377.45,
+    "std": 18956.7369,
+    "ci95": [
+     7029.2762,
+     23464.3525
+    ]
+   }
   }
- ]
+ },
+ "prompt_gate_v1_vs_v2": {
+  "pairs": 20,
+  "promote": true,
+  "p_value": 0.00407548579675135,
+  "mean_baseline": 0.6,
+  "mean_candidate": 0.95,
+  "informative_pairs": 7,
+  "cases": 20,
+  "reason": "Better at p=0.004.",
+  "status": "ok"
+ },
+ "rows": {
+  "v1": [
+   {
+    "status": "answered",
+    "sources": [
+     "adil-ise-alim.md",
+     "ats-dosya-bicimi.md",
+     "ats-nedir.md",
+     "cv-temelleri.md",
+     "eslesme-puani.md"
+    ],
+    "searches": 1,
+    "answer_chars": 187,
+    "ms": 5876,
+    "id": "q01",
+    "relevant": [
+     "ats-nedir.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "ats-anahtar-kelime.md",
+     "ats-dosya-bicimi.md",
+     "ats-nedir.md",
+     "cv-temelleri.md",
+     "sik-hatalar.md"
+    ],
+    "searches": 1,
+    "answer_chars": 90,
+    "ms": 4374,
+    "id": "q03",
+    "relevant": [
+     "ats-dosya-bicimi.md"
+    ]
+   },
+   {
+    "status": "answered_without_retrieval",
+    "sources": [],
+    "searches": 0,
+    "answer_chars": 1104,
+    "ms": 3740,
+    "id": "q05",
+    "relevant": [
+     "ats-anahtar-kelime.md",
+     "ilana-gore-uyarlama.md"
+    ]
+   },
+   {
+    "status": "answered_without_retrieval",
+    "sources": [],
+    "searches": 0,
+    "answer_chars": 737,
+    "ms": 2870,
+    "id": "q07",
+    "relevant": [
+     "beceriler-bolumu.md"
+    ]
+   },
+   {
+    "status": "insufficient_context",
+    "sources": [],
+    "searches": 2,
+    "answer_chars": 26,
+    "ms": 5097,
+    "id": "q09",
+    "relevant": [
+     "deneyim-maddeleri.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "cv-temelleri.md",
+     "egitim-bolumu.md",
+     "eslesme-puani.md",
+     "ozet-bolumu.md",
+     "sik-hatalar.md"
+    ],
+    "searches": 1,
+    "answer_chars": 113,
+    "ms": 4456,
+    "id": "q11",
+    "relevant": [
+     "egitim-bolumu.md"
+    ]
+   },
+   {
+    "status": "answered_without_retrieval",
+    "sources": [],
+    "searches": 0,
+    "answer_chars": 493,
+    "ms": 3228,
+    "id": "q13",
+    "relevant": [
+     "gonulluluk.md"
+    ]
+   },
+   {
+    "status": "answered_without_retrieval",
+    "sources": [],
+    "searches": 0,
+    "answer_chars": 851,
+    "ms": 3775,
+    "id": "q15",
+    "relevant": [
+     "ilan-okuma.md"
+    ]
+   },
+   {
+    "status": "answered_without_retrieval",
+    "sources": [],
+    "searches": 0,
+    "answer_chars": 1391,
+    "ms": 6152,
+    "id": "q17",
+    "relevant": [
+     "ilk-cv-deneyimsiz.md"
+    ]
+   },
+   {
+    "status": "answered_without_retrieval",
+    "sources": [],
+    "searches": 0,
+    "answer_chars": 1279,
+    "ms": 26062,
+    "id": "q19",
+    "relevant": [
+     "kariyer-degisikligi.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "mulakat-hazirligi.md",
+     "on-yazi.md",
+     "sektor-ik-egitim.md",
+     "yetkinlik-problem-cozme.md",
+     "yetkinlik-takim.md"
+    ],
+    "searches": 1,
+    "answer_chars": 527,
+    "ms": 4851,
+    "id": "q21",
+    "relevant": [
+     "mulakat-hazirligi.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "kariyer-degisikligi.md",
+     "on-yazi.md",
+     "ozet-bolumu.md",
+     "sektor-satis-musteri.md",
+     "uzunluk-ve-duzen.md"
+    ],
+    "searches": 1,
+    "answer_chars": 52,
+    "ms": 25568,
+    "id": "q23",
+    "relevant": [
+     "on-yazi.md"
+    ]
+   },
+   {
+    "status": "answered_without_retrieval",
+    "sources": [],
+    "searches": 0,
+    "answer_chars": 738,
+    "ms": 3978,
+    "id": "q25",
+    "relevant": [
+     "projeler-bolumu.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "beceriler-bolumu.md",
+     "kariyer-degisikligi.md",
+     "keyword-doldurma.md",
+     "sektor-ik-egitim.md",
+     "sektor-lojistik.md"
+    ],
+    "searches": 1,
+    "answer_chars": 323,
+    "ms": 5369,
+    "id": "q27",
+    "relevant": [
+     "sektor-ik-egitim.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "cv-temelleri.md",
+     "deneyim-maddeleri.md",
+     "ozet-bolumu.md",
+     "sektor-muhendislik-saha.md",
+     "sik-hatalar.md"
+    ],
+    "searches": 1,
+    "answer_chars": 372,
+    "ms": 6283,
+    "id": "q29",
+    "relevant": [
+     "sektor-muhendislik-saha.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "beceriler-bolumu.md",
+     "sektor-ik-egitim.md",
+     "sektor-muhendislik-saha.md",
+     "sektor-saglik-idari.md",
+     "yetkinlik-liderlik.md"
+    ],
+    "searches": 1,
+    "answer_chars": 319,
+    "ms": 5248,
+    "id": "q31",
+    "relevant": [
+     "sektor-saglik-idari.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "ats-dosya-bicimi.md",
+     "cv-temelleri.md",
+     "iletisim-bilgileri.md",
+     "kisisel-veri.md",
+     "sektor-tasarim.md"
+    ],
+    "searches": 1,
+    "answer_chars": 475,
+    "ms": 4602,
+    "id": "q33",
+    "relevant": [
+     "sektor-tasarim.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "beceriler-bolumu.md",
+     "ilana-gore-uyarlama.md",
+     "sektor-pazarlama.md",
+     "sektor-veri.md",
+     "sektor-yazilim.md"
+    ],
+    "searches": 1,
+    "answer_chars": 459,
+    "ms": 4396,
+    "id": "q35",
+    "relevant": [
+     "sektor-yazilim.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "beceriler-bolumu.md",
+     "cv-temelleri.md",
+     "eslesme-puani.md",
+     "sertifika-ve-diller.md",
+     "yetkinlik-iletisim.md"
+    ],
+    "searches": 1,
+    "answer_chars": 371,
+    "ms": 3581,
+    "id": "q37",
+    "relevant": [
+     "sertifika-ve-diller.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "cv-temelleri.md",
+     "on-yazi.md",
+     "sik-hatalar.md",
+     "staj-basvurusu.md",
+     "uzunluk-ve-duzen.md"
+    ],
+    "searches": 1,
+    "answer_chars": 332,
+    "ms": 25898,
+    "id": "q39",
+    "relevant": [
+     "staj-basvurusu.md"
+    ]
+   }
+  ],
+  "v2": [
+   {
+    "status": "answered",
+    "sources": [
+     "adil-ise-alim.md",
+     "ats-dosya-bicimi.md",
+     "ats-nedir.md",
+     "cv-temelleri.md",
+     "eslesme-puani.md"
+    ],
+    "searches": 1,
+    "answer_chars": 190,
+    "ms": 24745,
+    "id": "q01",
+    "relevant": [
+     "ats-nedir.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "ats-anahtar-kelime.md",
+     "ats-dosya-bicimi.md",
+     "ats-nedir.md",
+     "cv-temelleri.md",
+     "sik-hatalar.md"
+    ],
+    "searches": 1,
+    "answer_chars": 84,
+    "ms": 5316,
+    "id": "q03",
+    "relevant": [
+     "ats-dosya-bicimi.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "ats-anahtar-kelime.md",
+     "cv-temelleri.md",
+     "durust-cv.md",
+     "keyword-doldurma.md",
+     "ozet-bolumu.md"
+    ],
+    "searches": 1,
+    "answer_chars": 428,
+    "ms": 5604,
+    "id": "q05",
+    "relevant": [
+     "ats-anahtar-kelime.md",
+     "ilana-gore-uyarlama.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "beceriler-bolumu.md",
+     "sektor-ik-egitim.md",
+     "sektor-lojistik.md",
+     "sektor-tasarim.md",
+     "sektor-yazilim.md"
+    ],
+    "searches": 1,
+    "answer_chars": 120,
+    "ms": 4047,
+    "id": "q07",
+    "relevant": [
+     "beceriler-bolumu.md"
+    ]
+   },
+   {
+    "status": "insufficient_context",
+    "sources": [],
+    "searches": 2,
+    "answer_chars": 26,
+    "ms": 5858,
+    "id": "q09",
+    "relevant": [
+     "deneyim-maddeleri.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "ats-anahtar-kelime.md",
+     "cv-temelleri.md",
+     "egitim-bolumu.md",
+     "eslesme-puani.md",
+     "ilk-cv-deneyimsiz.md"
+    ],
+    "searches": 1,
+    "answer_chars": 91,
+    "ms": 24469,
+    "id": "q11",
+    "relevant": [
+     "egitim-bolumu.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "cv-temelleri.md",
+     "gonulluluk.md",
+     "kariyer-degisikligi.md",
+     "sik-hatalar.md",
+     "staj-basvurusu.md"
+    ],
+    "searches": 1,
+    "answer_chars": 89,
+    "ms": 4440,
+    "id": "q13",
+    "relevant": [
+     "gonulluluk.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "eslesme-puani.md",
+     "ilan-okuma.md",
+     "on-yazi.md",
+     "sektor-yazilim.md",
+     "staj-basvurusu.md"
+    ],
+    "searches": 1,
+    "answer_chars": 195,
+    "ms": 5201,
+    "id": "q15",
+    "relevant": [
+     "ilan-okuma.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "cv-temelleri.md",
+     "ilana-gore-uyarlama.md",
+     "ilk-cv-deneyimsiz.md",
+     "on-yazi.md",
+     "sik-hatalar.md"
+    ],
+    "searches": 1,
+    "answer_chars": 472,
+    "ms": 5977,
+    "id": "q17",
+    "relevant": [
+     "ilk-cv-deneyimsiz.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "cv-temelleri.md",
+     "kariyer-degisikligi.md",
+     "ozet-bolumu.md",
+     "sektor-tasarim.md",
+     "sik-hatalar.md"
+    ],
+    "searches": 1,
+    "answer_chars": 616,
+    "ms": 6825,
+    "id": "q19",
+    "relevant": [
+     "kariyer-degisikligi.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "mulakat-hazirligi.md",
+     "on-yazi.md",
+     "sektor-ik-egitim.md",
+     "star-yontemi.md",
+     "yetkinlik-takim.md"
+    ],
+    "searches": 1,
+    "answer_chars": 510,
+    "ms": 26310,
+    "id": "q21",
+    "relevant": [
+     "mulakat-hazirligi.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "kariyer-degisikligi.md",
+     "on-yazi.md",
+     "ozet-bolumu.md",
+     "sektor-ik-egitim.md",
+     "uzunluk-ve-duzen.md"
+    ],
+    "searches": 1,
+    "answer_chars": 46,
+    "ms": 4347,
+    "id": "q23",
+    "relevant": [
+     "on-yazi.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "egitim-bolumu.md",
+     "ilan-okuma.md",
+     "ilk-cv-deneyimsiz.md",
+     "projeler-bolumu.md",
+     "staj-basvurusu.md"
+    ],
+    "searches": 1,
+    "answer_chars": 279,
+    "ms": 4849,
+    "id": "q25",
+    "relevant": [
+     "projeler-bolumu.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "beceriler-bolumu.md",
+     "kariyer-degisikligi.md",
+     "keyword-doldurma.md",
+     "sektor-ik-egitim.md",
+     "yetkinlik-uyum.md"
+    ],
+    "searches": 1,
+    "answer_chars": 390,
+    "ms": 5370,
+    "id": "q27",
+    "relevant": [
+     "sektor-ik-egitim.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "cv-temelleri.md",
+     "deneyim-maddeleri.md",
+     "durust-cv.md",
+     "ozet-bolumu.md",
+     "sektor-muhendislik-saha.md"
+    ],
+    "searches": 2,
+    "answer_chars": 441,
+    "ms": 6382,
+    "id": "q29",
+    "relevant": [
+     "sektor-muhendislik-saha.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "beceriler-bolumu.md",
+     "sektor-ik-egitim.md",
+     "sektor-lojistik.md",
+     "sektor-pazarlama.md",
+     "sektor-saglik-idari.md"
+    ],
+    "searches": 1,
+    "answer_chars": 314,
+    "ms": 64305,
+    "id": "q31",
+    "relevant": [
+     "sektor-saglik-idari.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "ats-dosya-bicimi.md",
+     "cv-temelleri.md",
+     "iletisim-bilgileri.md",
+     "kisisel-veri.md",
+     "sektor-tasarim.md"
+    ],
+    "searches": 1,
+    "answer_chars": 472,
+    "ms": 3567,
+    "id": "q33",
+    "relevant": [
+     "sektor-tasarim.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "beceriler-bolumu.md",
+     "sektor-ik-egitim.md",
+     "sektor-lojistik.md",
+     "sektor-veri.md",
+     "sektor-yazilim.md"
+    ],
+    "searches": 1,
+    "answer_chars": 356,
+    "ms": 4394,
+    "id": "q35",
+    "relevant": [
+     "sektor-yazilim.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "beceriler-bolumu.md",
+     "cv-temelleri.md",
+     "eslesme-puani.md",
+     "sertifika-ve-diller.md",
+     "yetkinlik-iletisim.md"
+    ],
+    "searches": 1,
+    "answer_chars": 408,
+    "ms": 66813,
+    "id": "q37",
+    "relevant": [
+     "sertifika-ve-diller.md"
+    ]
+   },
+   {
+    "status": "answered",
+    "sources": [
+     "cv-temelleri.md",
+     "on-yazi.md",
+     "sektor-ik-egitim.md",
+     "sik-hatalar.md",
+     "staj-basvurusu.md"
+    ],
+    "searches": 1,
+    "answer_chars": 740,
+    "ms": 8730,
+    "id": "q39",
+    "relevant": [
+     "staj-basvurusu.md"
+    ]
+   }
+  ]
+ }
 }

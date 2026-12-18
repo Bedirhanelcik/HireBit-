@@ -1,49 +1,50 @@
 {
  "measure": "traces",
  "status": "ok",
- "runs": 24,
+ "runs": 75,
  "agents_per_run": {
-  "n": 24,
-  "mean": 6.3333,
-  "std": 0.4815,
+  "n": 75,
+  "mean": 6.24,
+  "std": 0.43,
   "ci95": [
-   6.1667,
-   6.5417
+   6.1467,
+   6.3467
   ]
  },
  "steps_per_run": {
-  "n": 24,
-  "mean": 8.6667,
-  "std": 0.9631,
+  "n": 75,
+  "mean": 8.64,
+  "std": 1.0984,
   "ci95": [
-   8.3333,
-   9.0833
+   8.4,
+   8.8933
   ]
  },
  "critic_rounds": {
-  "1": 24
+  "1": 71,
+  "2": 4
  },
  "seconds_per_run": {
-  "n": 24,
-  "mean": 5.45,
-  "std": 3.1899,
+  "n": 75,
+  "mean": 9.132,
+  "std": 9.2675,
   "ci95": [
-   4.2582,
-   6.7667
+   7.5853,
+   11.584
   ]
  },
  "agent_ms": {
   "critic": {
-   "n": 48,
-   "mean": 687.125,
-   "std": 1053.721,
+   "n": 158,
+   "mean": 290.7785,
+   "std": 340.8471,
    "ci95": [
-    414.6203,
-    1005.2849
+    241.4557,
+    342.3456
    ]
   },
   "job": {
-   "n": 24,
+   "n": 75,
    "mean": 0.0,
    "std": 0.0,
    "ci95": [
@@ -52,16 +53,16 @@
    ]
   },
   "matching": {
-   "n": 48,
-   "mean": 63.2917,
-   "std": 243.1742,
+   "n": 150,
+   "mean": 41.1867,
+   "std": 212.7096,
    "ci95": [
-    2.2083,
-    135.2302
+    11.2188,
+    78.742
    ]
   },
   "memory": {
-   "n": 16,
+   "n": 36,
    "mean": 0.0,
    "std": 0.0,
    "ci95": [
@@ -70,7 +71,7 @@
    ]
   },
   "orchestrator": {
-   "n": 24,
+   "n": 75,
    "mean": 0.0,
    "std": 0.0,
    "ci95": [
@@ -79,7 +80,7 @@
    ]
   },
   "resume": {
-   "n": 24,
+   "n": 75,
    "mean": 0.0,
    "std": 0.0,
    "ci95": [
@@ -88,51 +89,52 @@
    ]
   },
   "writer": {
-   "n": 24,
-   "mean": 3925.5417,
-   "std": 2697.027,
+   "n": 79,
+   "mean": 7991.3671,
+   "std": 8981.6327,
    "ci95": [
-    2928.9313,
-    5055.3354
+    6563.2547,
+    10490.4241
    ]
   }
  },
  "actions": {
-  "matching.score_match": 48,
-  "orchestrator.plan": 24,
-  "job.reuse_job": 24,
-  "resume.reuse_resume": 24,
-  "writer.tailor_resume": 24,
-  "critic.check_sources": 24,
-  "critic.review_meaning": 24,
-  "memory.recall_episodes": 8,
-  "memory.record_episode": 8
+  "matching.score_match": 150,
+  "critic.check_sources": 79,
+  "critic.review_meaning": 79,
+  "orchestrator.plan": 75,
+  "job.reuse_job": 75,
+  "resume.reuse_resume": 75,
+  "writer.tailor_resume": 75,
+  "memory.recall_episodes": 18,
+  "memory.record_episode": 18,
+  "writer.revise_resume": 4
  },
  "model_calls_per_run": {
-  "n": 24,
-  "mean": 2.0,
-  "std": 0.0,
+  "n": 75,
+  "mean": 2.1067,
+  "std": 0.4524,
   "ci95": [
-   2.0,
-   2.0
+   2.0267,
+   2.2133
   ]
  },
  "input_tokens_per_run": {
-  "n": 24,
-  "mean": 1227.125,
-  "std": 94.6446,
+  "n": 75,
+  "mean": 1904.08,
+  "std": 678.7607,
   "ci95": [
-   1190.6667,
-   1264.9615
+   1762.2633,
+   2068.5563
   ]
  },
  "output_tokens_per_run": {
-  "n": 24,
-  "mean": 622.4583,
-  "std": 74.1291,
+  "n": 75,
+  "mean": 753.96,
+  "std": 222.3439,
   "ci95": [
-   593.6635,
-   652.4615
+   707.5223,
+   807.8203
   ]
  },
  "cost_try": 0,

@@ -37,6 +37,8 @@ class Episode(BaseModel):
     score_after: int | None = None
     critic_rounds: int = 1
     removed_claims: int = 0
+    #: Writing checks the finished resume failed (`cvai.scoring.writing`).
+    missed: list[str] = Field(default_factory=list)
     #: -1, 0 or +1 from the user.
     feedback: int = 0
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
@@ -63,7 +65,8 @@ class Episode(BaseModel):
         )
         names = ", ".join(s.value for s in self.strategies) or "none"
         verdict = {1: ", user liked it", -1: ", user disliked it"}.get(self.feedback, "")
-        return f"- {self.content()}. Strategies: {names}. {change}{verdict}."
+        missed = f" Missed: {', '.join(self.missed)}." if self.missed else ""
+        return f"- {self.content()}. Strategies: {names}. {change}{verdict}.{missed}"
 
 
 def record(store: BaseStore, agent: str, run_id: str, episode: Episode) -> None:
@@ -96,3 +99,11 @@ def recall(
 
     ranked = sorted(found, key=value, reverse=True)[:k]
     return [Episode.model_validate(item.value) for item in ranked]
+
+
+def lessons_from(found: list[Episode]) -> list[str]:
+    """What the recalled runs got wrong, as instructions: each writing check
+    missed in any of them, once, most important first."""
+    from cvai.scoring.writing import lessons
+
+    return lessons([name for episode in found for name in episode.missed])

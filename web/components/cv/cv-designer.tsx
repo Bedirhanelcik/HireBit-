@@ -8,9 +8,12 @@
 import { useState } from "react";
 
 import { CvPreview } from "@/components/cv/cv-preview";
-import { useT } from "@/lib/i18n/client";
+import { MiniCv } from "@/components/cv/mini-cv";
+import { PixelButton } from "@/components/pixel/pixel-button";
+import { WorkingLine } from "@/components/pixel/working-line";
+import { useLocale, useT } from "@/lib/i18n/client";
 import type { Contact, DraftResume } from "@/lib/cv/types";
-import { DEFAULT_TEMPLATE, RESUME_LANGUAGES, TEMPLATES, type CvTemplate } from "@/lib/cv/templates";
+import { DEFAULT_TEMPLATE, RESUME_LANGUAGES, TEMPLATES, templateName, type CvTemplate } from "@/lib/cv/templates";
 import { playSound } from "@/lib/sound/sound-manager";
 
 export interface CvLook {
@@ -19,40 +22,26 @@ export interface CvLook {
 }
 
 export function useCvLook(): [CvLook, (look: CvLook) => void] {
-  const [look, setLook] = useState<CvLook>({ template: DEFAULT_TEMPLATE, language: "tr" });
+  const locale = useLocale();
+  const [look, setLook] = useState<CvLook>({ template: DEFAULT_TEMPLATE, language: locale });
   return [look, setLook];
 }
 
+/** A template choice: the real page in miniature, with its name. */
 export function TemplateSwatch({ template, selected, onClick }: { template: CvTemplate; selected?: boolean; onClick?: () => void }) {
+  const locale = useLocale();
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={onClick}
       onPointerEnter={() => playSound("hover")}
-      className="w-24 shrink-0 border-[3px] border-ink bg-paper p-1.5 text-left transition-transform hover:-translate-y-1 aria-pressed:border-primary aria-pressed:bg-primary-soft"
+      className="w-[6.75rem] shrink-0 border-[3px] border-ink bg-paper p-1.5 text-left transition-transform hover:-translate-y-1 aria-pressed:-translate-y-1 aria-pressed:border-primary aria-pressed:bg-primary-soft"
     >
-      <span aria-hidden className="cv-paper block h-20 overflow-hidden border border-ink/20 bg-white p-1.5">
-        <span className="block h-1.5 w-12" style={{ backgroundColor: template.accent, marginInline: template.align === "center" ? "auto" : undefined }} />
-        <span className="mt-1 block h-0.5 w-16 bg-black/30" style={{ marginInline: template.align === "center" ? "auto" : undefined }} />
-        {[0, 1, 2].map((i) => (
-          <span key={i} className="mt-1.5 block">
-            <span
-              className="block h-1 w-10"
-              style={
-                template.heading === "band"
-                  ? { backgroundColor: template.accent, width: "100%" }
-                  : template.heading === "side"
-                    ? { borderLeft: `3px solid ${template.accent}`, backgroundColor: "#0002" }
-                    : { backgroundColor: template.accent }
-              }
-            />
-            <span className="mt-0.5 block h-0.5 w-full bg-black/15" />
-            <span className="mt-0.5 block h-0.5 w-4/5 bg-black/15" />
-          </span>
-        ))}
+      <span className="block border border-ink/20">
+        <MiniCv templateId={template.id} language={locale} scale={0.155} />
       </span>
-      <span className="mt-1 block truncate font-pixel text-xs">{template.name}</span>
+      <span className="mt-1 block truncate font-pixel text-xs">{templateName(template, locale)}</span>
     </button>
   );
 }
@@ -63,14 +52,36 @@ export function CvDesigner({
   highlight,
   look,
   onLook,
+  onTranslate,
 }: {
   draft: DraftResume | null;
   contact: Contact;
   highlight?: boolean;
   look: CvLook;
   onLook: (look: CvLook) => void;
+  /** Rewrites the sentences in another language; resolves to an error message or null. */
+  onTranslate?: (language: string) => Promise<string | null>;
 }) {
   const t = useT();
+  const locale = useLocale();
+  // The language the sentences are written in: the site's, until translated.
+  const [textLanguage, setTextLanguage] = useState<string>(locale);
+  const [translating, setTranslating] = useState(false);
+  const [translateError, setTranslateError] = useState<string | null>(null);
+  const languageName = RESUME_LANGUAGES.find((l) => l.code === look.language)?.name ?? look.language;
+  const canTranslate = Boolean(onTranslate && draft && look.language !== textLanguage);
+
+  async function translate() {
+    if (!onTranslate) return;
+    setTranslating(true);
+    setTranslateError(null);
+    const error = await onTranslate(look.language);
+    setTranslating(false);
+    if (error === null) {
+      setTextLanguage(look.language);
+      playSound("ding");
+    } else setTranslateError(error || t("tpl.translateFailed"));
+  }
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -93,7 +104,7 @@ export function CvDesigner({
           </select>
         </label>
       </div>
-      <div role="group" aria-label={t("tpl.title")} className="flex gap-2 overflow-x-auto pb-2">
+      <div role="group" aria-label={t("tpl.title")} className="flex gap-3 overflow-x-auto px-1 pb-3 pt-2">
         {TEMPLATES.map((template) => (
           <TemplateSwatch
             key={template.id}
@@ -106,7 +117,27 @@ export function CvDesigner({
           />
         ))}
       </div>
-      <p className="text-xs text-muted">{t("tpl.translateNote")}</p>
+      {canTranslate ? (
+        <div className="flex flex-wrap items-center gap-3 border-[3px] border-dashed border-primary bg-primary-soft p-3">
+          <p className="min-w-0 flex-1 text-sm">
+            {translating ? (
+              <WorkingLine lines={[t("tpl.translating", { lang: languageName }), t("wait.write.4"), t("wait.write.6")]} />
+            ) : (
+              t("tpl.translateAsk", { lang: languageName })
+            )}
+          </p>
+          <PixelButton size="sm" icon="sparkle" onClick={() => void translate()} disabled={translating}>
+            {t("tpl.translate")}
+          </PixelButton>
+          {translateError ? (
+            <p role="alert" className="basis-full text-sm text-danger">
+              {translateError}
+            </p>
+          ) : null}
+        </div>
+      ) : (
+        <p className="text-xs text-muted">{t("tpl.translateNote")}</p>
+      )}
       <CvPreview draft={draft} contact={contact} highlight={highlight} template={look.template} language={look.language} />
     </div>
   );

@@ -449,7 +449,9 @@ class TestRunRecord:
             result, user_id="not-a-uuid", duration_ms=5
         )
         stored = str(connection.rows)
-        assert len(connection.rows) == 1 + len(result.steps)
+        # The run, its steps, and its quality numbers for the log analyser.
+        assert len(connection.rows) == 1 + len(result.steps) + 1
+        assert connection.rows[-1][2].obj == {}
         for private in (NAME, "Deniz", EMAIL, "Northwind", "Soru", "Because", "not-a-uuid"):
             assert private not in stored
 

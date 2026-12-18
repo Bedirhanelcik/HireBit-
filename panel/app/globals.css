@@ -277,7 +277,7 @@ html[lang="ar"] .display {
    gibi gösterir ve okunurluğu düşürür, bu yüzden Arapçada kapatılıyor.
    `text-transform: uppercase` KALIYOR: Arap yazısında bir karşılığı yok
    (sessizce yok sayılır) ama aynı etiketlerin içindeki Latin terimleri
-   (PLAYGROUND, EVALUATION, CV.AI) tasarımın geri kalanıyla tutarlı
+   (PLAYGROUND, EVALUATION, HireBit) tasarımın geri kalanıyla tutarlı
    kalsın diye büyük harf olarak kalmalı. */
 html[lang="ar"] .mono-label,
 html[lang="ar"] .eyebrow {

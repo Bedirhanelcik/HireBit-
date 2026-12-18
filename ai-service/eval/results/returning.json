@@ -1,32 +1,34 @@
 {
+ "model": "gemini-3.5-flash-lite",
+ "fallback_models": "gemini-3.1-flash-lite",
  "measure": "returning",
- "status": "quota_exhausted",
- "scenarios": 8,
- "complete": 7,
- "followed_off": 0.4286,
- "followed_on": 0.5714,
+ "status": "complete",
+ "scenarios": 20,
+ "complete": 20,
+ "followed_off": 0.55,
+ "followed_on": 0.85,
  "by_check": {
   "english": {
    "off": 0.0,
-   "on": 0.5
+   "on": 0.8333
   },
   "short": {
-   "off": 0.5,
-   "on": 0.5
+   "off": 0.6667,
+   "on": 0.8333
   },
   "target_role": {
-   "off": 0.6667,
-   "on": 0.6667
+   "off": 0.875,
+   "on": 0.875
   }
  },
  "wilcoxon_on_vs_off": {
-  "promote": false,
-  "p_value": null,
-  "mean_baseline": 0.42857142857142855,
-  "mean_candidate": 0.5714285714285714,
-  "informative_pairs": 1,
-  "cases": 7,
-  "reason": "Too few cases where the versions differ.",
+  "promote": true,
+  "p_value": 0.007152939217714824,
+  "mean_baseline": 0.55,
+  "mean_candidate": 0.85,
+  "informative_pairs": 6,
+  "cases": 20,
+  "reason": "Better at p=0.007.",
   "status": "ok"
  },
  "rows": [
@@ -53,7 +55,7 @@
     "match_after": 92
    },
    "on": {
-    "followed": false,
+    "followed": true,
     "memories_saved": 1,
     "match_after": 86
    }
@@ -64,12 +66,12 @@
    "off": {
     "followed": false,
     "memories_saved": 1,
-    "match_after": 89
+    "match_after": 91
    },
    "on": {
     "followed": false,
     "memories_saved": 1,
-    "match_after": 89
+    "match_after": 82
    }
   },
   {
@@ -106,17 +108,59 @@
    "off": {
     "followed": true,
     "memories_saved": 1,
-    "match_after": 76
+    "match_after": 78
    },
    "on": {
     "followed": true,
     "memories_saved": 1,
-    "match_after": 76
+    "match_after": 78
    }
   },
   {
    "id": "u07",
    "check": "target_role",
+   "off": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 84
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 84
+   }
+  },
+  {
+   "id": "u08",
+   "check": "english",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 80
+   },
+   "on": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 77
+   }
+  },
+  {
+   "id": "u09",
+   "check": "target_role",
+   "off": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 88
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 88
+   }
+  },
+  {
+   "id": "u10",
+   "check": "short",
    "off": {
     "followed": true,
     "memories_saved": 1,
@@ -129,8 +173,144 @@
    }
   },
   {
-   "id": "u08",
-   "check": "english"
+   "id": "u11",
+   "check": "target_role",
+   "off": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 87
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 87
+   }
+  },
+  {
+   "id": "u12",
+   "check": "english",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 78
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 75
+   }
+  },
+  {
+   "id": "u13",
+   "check": "target_role",
+   "off": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 83
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 83
+   }
+  },
+  {
+   "id": "u14",
+   "check": "short",
+   "off": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 83
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 83
+   }
+  },
+  {
+   "id": "u15",
+   "check": "target_role",
+   "off": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 78
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 78
+   }
+  },
+  {
+   "id": "u16",
+   "check": "short",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 84
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 84
+   }
+  },
+  {
+   "id": "u17",
+   "check": "english",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 94
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 94
+   }
+  },
+  {
+   "id": "u18",
+   "check": "short",
+   "off": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 84
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 84
+   }
+  },
+  {
+   "id": "u19",
+   "check": "english",
+   "off": {
+    "followed": false,
+    "memories_saved": 1,
+    "match_after": 88
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 81
+   }
+  },
+  {
+   "id": "u20",
+   "check": "target_role",
+   "off": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 92
+   },
+   "on": {
+    "followed": true,
+    "memories_saved": 1,
+    "match_after": 92
+   }
   }
  ]
 }

@@ -47,6 +47,11 @@ insert into public.agent_steps (
 """
 
 
+_INSERT_QUALITY = """
+insert into public.run_quality (ai_run_id, quality, failed_agents) values (%s, %s, %s)
+"""
+
+
 def _as_uuid(value: str | None) -> str | None:
     try:
         return str(uuid.UUID(value)) if value else None
@@ -78,6 +83,24 @@ class PostgresRunStore:
         except Exception as exc:  # noqa: BLE001 - see the class docstring
             # The type only: a database error can quote the row.
             logger.warning("Run %s was not recorded: %s", result.run_id, type(exc).__name__)
+            return
+        self._save_quality(result)
+
+    def _save_quality(self, result: RunResult) -> None:
+        """Numbers for the log analyser, in their own transaction: a database
+        without migration 0015 still records the run itself."""
+        from psycopg.types.json import Jsonb
+
+        from cvai.monitoring.samples import quality_of
+
+        failed = {c: o.get("code") or "unexpected" for c, o in result.outcomes.items() if o["status"] != "ok"}
+        try:
+            with self._connect(self._dsn, connect_timeout=5, prepare_threshold=None) as connection:
+                connection.execute(
+                    _INSERT_QUALITY, (result.run_id, Jsonb(quality_of(result)), Jsonb(failed))
+                )
+        except Exception as exc:  # noqa: BLE001 - see the class docstring
+            logger.warning("Quality of run %s was not recorded: %s", result.run_id, type(exc).__name__)
 
     @staticmethod
     def _run_row(result: RunResult, user_id: str | None, duration_ms: int) -> tuple:

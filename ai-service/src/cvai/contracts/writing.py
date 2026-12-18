@@ -137,5 +137,9 @@ class WrittenResume(BaseModel):
     #: Computed by code before and after, for the before/after view.
     quality_before: int | None = None
     quality_after: int | None = None
+    #: The part the Writer controls (`cvai.scoring.writing`), before and after.
+    writing_before: int | None = None
+    writing_after: int | None = None
+    writing_missed: list[str] = Field(default_factory=list)
     match_before: int | None = None
     match_after: int | None = None

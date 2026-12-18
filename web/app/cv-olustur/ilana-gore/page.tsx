@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 
+import { getT } from "@/lib/i18n/server";
+
 import { TailorStudio } from "@/components/cv/tailor-studio";
 import { listSavedResumes } from "@/lib/ats/server";
 import { getProfile } from "@/lib/identity/profile";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "İlana göre CV" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT())("meta.tailor") };
+}
 
 async function jobTitle(id: string | undefined) {
   if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return null;

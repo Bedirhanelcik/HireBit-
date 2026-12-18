@@ -1,5 +1,10 @@
 .venv/
-data/
+data/chroma/
+data/uploads/
+data/cache/
+logs/
+eval/
+tests/
 .git/
 __pycache__/
 *.pyc

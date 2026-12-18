@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================================
-   CV.AI design tokens (see .claude/skills/cvai-game-ui/SKILL.md)
+   HireBit design tokens (see .claude/skills/cvai-game-ui/SKILL.md)
 
    Light scenes: paper with a faint 24px grid. Dark scenes (the simulation):
    night with purple neon. Components name tokens only, never hex values.
@@ -30,6 +30,19 @@
   --color-field: #ffffff;
   /* Text on purple or night: white in both themes. */
   --color-snow: #fafaf7;
+  /* Dark text that stays dark in every theme (on green or white badges). */
+  --color-coal: #0b0b12;
+  /* Illustration colours for the pixel scenes only. */
+  --color-scene-skin: #f1c7a1;
+  --color-scene-skin-2: #c98f63;
+  --color-scene-hair: #3b2a20;
+  --color-scene-hair-2: #c2672f;
+  --color-scene-wood: #b9845a;
+  --color-scene-wood-dark: #7d5236;
+  --color-scene-sky: #bfe3ff;
+  --color-scene-wall: #efe8ff;
+  --color-scene-floor: #d8ccf4;
+  --color-scene-plant: #3f9d5a;
 
   --font-pixel: var(--font-pixelify), "Courier New", monospace;
   --font-mono: var(--font-space-mono), ui-monospace, "Courier New", monospace;
@@ -58,9 +71,13 @@
   .scene-dark :focus-visible {
     outline-color: var(--color-primary-glow);
   }
+  h1, h2, h3, .font-pixel {
+    /* One weight only; a synthesized bold smears the pixel edges. */
+    font-synthesis-weight: none;
+  }
   h1, h2, h3 {
     font-family: var(--font-pixel);
-    letter-spacing: 0.01em;
+    letter-spacing: 0.02em;
     line-height: 1.15;
   }
 }
@@ -89,7 +106,8 @@
   --color-field: #181822;
 }
 .dark .scene-dark,
-.dark .cv-paper {
+.dark .cv-paper,
+html:not(.dark) .scene-ats .cv-paper {
   --color-ink: #0e0e12;
   --color-paper: #fafaf7;
   --color-grid: #0e0e120a;
@@ -104,8 +122,38 @@
   background-color: var(--color-night);
   color: var(--color-paper);
 }
+
+/* The ATS simulation follows the light/dark switch. In light mode its night
+   tokens turn into a pale lavender scene with ink text; "paper" is the text
+   colour inside a dark scene, so it flips to ink here. Text on purple stays
+   snow. In dark mode it keeps the night look above. */
+html:not(.dark) .scene-ats {
+  --color-night: #f4f1fb;
+  --color-night-2: #ffffff;
+  --color-night-line: #d6cdee;
+  --color-muted-dark: #4a4a55;
+  --color-primary-glow: #5b21b6;
+  --color-primary-deep: #2e1065;
+  --color-paper: #0e0e12;
+  --color-ink: #fafaf7;
+}
+html:not(.dark) .scene-ats.scanlines::after {
+  display: none;
+}
+html:not(.dark) .scene-ats {
+  background-image:
+    linear-gradient(#5b21b60d 1px, transparent 1px),
+    linear-gradient(90deg, #5b21b60d 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+/* The scan lines sit under the content (z-index -1 inside an isolated
+   scene), so text is never striped or softened. */
+.scanlines {
+  isolation: isolate;
+}
 .scanlines::after {
   content: "";
+  z-index: -1;
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -156,7 +204,7 @@
   transition-timing-function: linear;
 }
 .px-btn:disabled {
-  cursor: not-allowed;
+  cursor: url("/cursors/no.png") 13 13, not-allowed;
   opacity: 0.55;
 }
 .px-btn:focus-visible {
@@ -178,6 +226,12 @@
   40%, 80% { transform: translateX(8px); }
 }
 .animate-breathe { animation: breathe 2.6s ease-in-out infinite; }
+/* Only a frame around the drop zone breathes; the zone and its text stay still and sharp. */
+@keyframes frame-breathe {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.8; }
+}
+.animate-frame-breathe { animation: frame-breathe 2.4s ease-in-out infinite; }
 .animate-shake { animation: shake 360ms linear; }
 
 .skip-link {
@@ -206,8 +260,27 @@
   body { background: #fff !important; }
   body * { visibility: hidden; }
   .print-area, .print-area * { visibility: visible; }
+  .print-area { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; box-shadow: none !important; border: 0 !important; }
 }
+
+/* Pixel scenes: tiny loops in SVG user units (1px = one art pixel). */
+@keyframes px-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+@keyframes px-blink {
+  0%, 60%, 100% { opacity: 1; }
+  70%, 90% { opacity: 0; }
+}
+@keyframes px-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+.px-bob { animation: px-bob 1.6s steps(2, jump-none) infinite; }
+.px-bob-late { animation: px-bob 1.6s steps(2, jump-none) 0.8s infinite; }
+.px-blink { animation: px-blink 2.2s steps(1) infinite; }
+.px-float { animation: px-float 2.4s ease-in-out infinite; }
 
 /* Template showcase: an endless, slow strip that pauses on hover. */
 .marquee {
@@ -222,4 +295,43 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee { animation: none; }
+}
+
+/* Pixel cursors (scripts/make-cursors.mjs). Native image cursors, so they
+   cost nothing per frame. Tailwind v4 leaves buttons on the default arrow;
+   everything clickable gets the hand here, and it sinks while pressed.
+   Unlayered on purpose, so it wins over the cursor utilities. */
+html {
+  cursor: url("/cursors/arrow.png") 1 1, auto;
+}
+a[href],
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"],
+select,
+summary,
+label[for],
+label:has(> input[type="file"]),
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+.cursor-pointer {
+  cursor: url("/cursors/hand.png") 13 1, pointer;
+}
+a[href]:active,
+button:not(:disabled):active,
+[role="button"]:active,
+summary:active,
+.cursor-pointer:active {
+  cursor: url("/cursors/hand-press.png") 13 3, pointer;
+}
+input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="button"], [type="submit"]),
+textarea,
+[contenteditable="true"] {
+  cursor: url("/cursors/text.png") 7 15, text;
+}
+button:disabled,
+.px-btn:disabled,
+[aria-disabled="true"] {
+  cursor: url("/cursors/no.png") 13 13, not-allowed;
 }

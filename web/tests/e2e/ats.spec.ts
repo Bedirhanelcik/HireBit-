@@ -75,7 +75,7 @@ test("upload, rule-based review, ranked list, detail, apply and result", async (
   await uploadAndMatch(page);
 
   // The chatbot is modal: the page behind it cannot be used.
-  const bot = page.getByRole("dialog", { name: "CV.AI asistanı" });
+  const bot = page.getByRole("dialog", { name: "HireBit asistanı" });
   await expect(bot).toBeVisible();
   await expect(bot.getByText(/telefon numaranı/i)).toBeVisible({ timeout: 15_000 });
   await bot.getByRole("button", { name: "İlanları gör" }).click();
@@ -86,7 +86,7 @@ test("upload, rule-based review, ranked list, detail, apply and result", async (
   await expect(cards.first()).toContainText(jobs[0].structured.title);
   await expect(page.getByRole("img", { name: new RegExp(`100 üzerinden ${jobs[0].match.score}$`) }).first()).toBeVisible();
 
-  await page.getByRole("dialog", { name: "CV.AI asistanı" }).getByRole("button", { name: /Tamam/ }).click();
+  await page.getByRole("dialog", { name: "HireBit asistanı" }).getByRole("button", { name: /Tamam/ }).click();
   await cards.first().getByRole("button", { name: /ayrıntıları/ }).click();
   const panel = page.getByRole("dialog", { name: "İlan ayrıntıları" });
   await expect(panel.getByText(jobs[0].company.description)).toBeVisible();
@@ -105,7 +105,7 @@ test("upload, rule-based review, ranked list, detail, apply and result", async (
   // A second application goes straight through: consent was already asked.
   // Back to the list: the chatbot does not interrupt a second time.
   await page.getByRole("button", { name: "Diğer ilanlar" }).click();
-  await expect(page.getByRole("dialog", { name: "CV.AI asistanı" })).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "HireBit asistanı" })).toHaveCount(0);
   await cards.nth(1).hover();
   await cards.nth(1).getByRole("button", { name: /başvur$/ }).click();
   await expect(page.getByRole("heading", { name: jobs[1].structured.title, level: 1 })).toBeVisible();
@@ -114,8 +114,8 @@ test("upload, rule-based review, ranked list, detail, apply and result", async (
 test("a low score makes the Advisor ask first", async ({ page }) => {
   await mockAgents(page, { lowScore: true });
   await uploadAndMatch(page);
-  await page.getByRole("dialog", { name: "CV.AI asistanı" }).getByRole("button", { name: "İlanları gör" }).click();
-  await page.getByRole("dialog", { name: "CV.AI asistanı" }).getByRole("button", { name: /Tamam/ }).click();
+  await page.getByRole("dialog", { name: "HireBit asistanı" }).getByRole("button", { name: "İlanları gör" }).click();
+  await page.getByRole("dialog", { name: "HireBit asistanı" }).getByRole("button", { name: /Tamam/ }).click();
   const card = page.getByTestId("job-card").first();
   await card.hover();
   await card.getByRole("button", { name: /başvur$/ }).click();

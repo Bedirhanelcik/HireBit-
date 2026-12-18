@@ -10,13 +10,19 @@
  * UI always has a specific sentence to show instead of "something went wrong".
  */
 
+import { createHash } from "node:crypto";
+import { headers } from "next/headers";
+
 import { aiServiceConfigured, serverEnv } from "@/lib/env";
+import { getLocale } from "@/lib/i18n/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 
 /** Mirrors the error codes the service is documented to return. */
 export const AI_ERROR_CODES = [
   "not_configured",
   "unauthorized",
   "quota_exhausted",
+  "daily_limit",
   "provider_unavailable",
   "provider_misconfigured",
   "invalid_model_output",
@@ -91,6 +97,7 @@ const USER_MESSAGES: Record<AiErrorCode, string> = {
   unauthorized: "Analiz servisi bu isteği reddetti.",
   quota_exhausted:
     "AI servisi şimdilik kullanım sınırına ulaştı. Ücretsiz katmanda bu olabilir; birazdan tekrar dene.",
+  daily_limit: "Bugünkü yapay zekâ kullanım hakkın doldu. Yarın tekrar deneyebilirsin.",
   provider_unavailable: "AI servisine şu an ulaşılamıyor. Tekrar denemek genelde işe yarar.",
   provider_misconfigured: "AI servisi doğru ayarlanmamış.",
   invalid_model_output: "Analiz beklenmedik bir biçimde döndü. Tekrar denemek genelde işe yarar.",
@@ -127,6 +134,8 @@ function mapCode(status: number, body: unknown): { code: AiErrorCode; serviceMes
     if ((AI_ERROR_CODES as readonly string[]).includes(raw)) {
       return { code: raw as AiErrorCode, serviceMessage };
     }
+    // Only a public deployment sets these limits; see ai-service `api/limits.py`.
+    if (raw === "visitor_limit" || raw === "daily_limit") return { code: "daily_limit", serviceMessage };
     if (raw === "service_unconfigured") return { code: "not_configured", serviceMessage };
     if (raw === "invalid_encoding") return { code: "invalid_request", serviceMessage };
   }
@@ -158,6 +167,18 @@ function failure(status: number, body: unknown, headers?: Headers): AiFailure {
   };
 }
 
+/**
+ * Who is asking, for the service's daily limits on a public deployment: the
+ * anonymous session id, or the address when there is none. Hashed here, so the
+ * service never receives either one in the clear.
+ */
+async function visitorKey(): Promise<string> {
+  const user = await getCurrentUser().catch(() => null);
+  const address = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim();
+  const raw = user?.id ?? address ?? "anonymous";
+  return createHash("sha256").update(raw).digest("hex").slice(0, 32);
+}
+
 async function post<T>(path: string, payload: unknown): Promise<AiResult<T>> {
   if (!aiServiceConfigured()) {
     return { ok: false, code: "not_configured", message: USER_MESSAGES.not_configured };
@@ -173,6 +194,7 @@ async function post<T>(path: string, payload: unknown): Promise<AiResult<T>> {
         "content-type": "application/json",
         accept: "application/json",
         authorization: `Bearer ${env.AI_SERVICE_TOKEN}`,
+        "x-hirebit-visitor": await visitorKey(),
       },
       body: JSON.stringify(payload),
       // An agent run makes several model calls, so the ceiling is generous but
@@ -245,5 +267,6 @@ export async function runAgents(payload: {
   capabilities?: string[];
   language?: "tr" | "en";
 }): Promise<AiResult<RunPayload>> {
-  return post<RunPayload>("/v1/run", { language: "tr", ...payload });
+  // The agents answer in the visitor's site language unless a caller says otherwise.
+  return post<RunPayload>("/v1/run", { ...payload, language: payload.language ?? (await getLocale()) });
 }

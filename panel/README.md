@@ -1,4 +1,4 @@
-# panel: CV.AI Ajan Paneli
+# panel: HireBit Ajan Paneli
 
 Hibrit retrieval ve karar döngüsüne sahip bir araştırma agent'ının anlatıldığı
 arayüz. Agent ve RAG servisi `ai-service/` klasöründedir; panel yalnızca web

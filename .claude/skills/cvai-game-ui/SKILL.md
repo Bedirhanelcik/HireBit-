@@ -1,9 +1,9 @@
 ---
 name: cvai-game-ui
-description: CV.AI sitesinin oyun hissi veren pixel/retro tasarım dili, animasyon, geçiş, ses ve chatbot kuralları. web içinde herhangi bir sayfa, bileşen, animasyon, ses efekti veya 3D sahne yazarken ya da değiştirirken kullan.
+description: HireBit sitesinin oyun hissi veren pixel/retro tasarım dili, animasyon, geçiş, ses ve chatbot kuralları. web içinde herhangi bir sayfa, bileşen, animasyon, ses efekti veya 3D sahne yazarken ya da değiştirirken kullan.
 ---
 
-# CV.AI Oyun Arayüzü Tasarım Sistemi
+# HireBit Oyun Arayüzü Tasarım Sistemi
 
 Amaç: site bir **oyun ya da kısa film** gibi hissettirmeli, ama içerik her zaman okunaklı kalmalı.
 Referans görsel: `design/refs/landing.png`. Yeni ekranlar bu görselin dilinden çıkmamalı.

@@ -142,7 +142,7 @@ def router(*, repeats: int = 5, repeat_subset: int = 10, limit: int | None = Non
     items = data.load("router.json")
     model = provider()
     enabled = frozenset(Capability) - set(NOT_YET_AVAILABLE)
-    cache, budget = Cache("router"), Budget(limit)
+    cache, budget = Cache("router-v2"), Budget(limit)
 
     def ask(item: dict[str, Any]) -> Callable[[], Any]:
         def call() -> dict[str, Any]:
@@ -213,6 +213,89 @@ def router(*, repeats: int = 5, repeat_subset: int = 10, limit: int | None = Non
         },
         "latency_ms": stats.described([r["ms"] for r in first]),
         "rows": [{k: r[k] for k in ("id", "goal", "predicted", "selected", "correct")} for r in first],
+    }
+
+
+#: The two free models compared (plan 6, "LLM karşılaştırması").
+COMPARED_MODELS = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
+
+
+def provider_for(model_name: str):
+    """A provider pinned to one model, with no fallback, so a result is that model's."""
+    from cvai.api.main import build_provider
+    from cvai.config import CvaiSettings
+
+    settings = CvaiSettings(cvai_model=model_name, cvai_fast_model=model_name, cvai_fallback_models="")
+    built = build_provider(settings)
+    if built is None:
+        raise SystemExit("No Gemini key configured; live measures cannot run.")
+    return built
+
+
+def models(*, limit: int | None = None) -> dict[str, Any]:
+    """The same 50 routing requests on each model: accuracy, schema failures,
+    latency and tokens. Routing is a structured-output task, so an answer that
+    does not fit the schema counts as a failure, which is what the Writer and
+    the Critic need from a model too."""
+    from cvai.orchestrator.graph import NOT_YET_AVAILABLE
+    from cvai.orchestrator.router import route
+    from cvai.provider.gemini import UsageLedger
+
+    items = data.load("router.json")
+    enabled = frozenset(Capability) - set(NOT_YET_AVAILABLE)
+    cache, budget = Cache("models"), Budget(limit)
+    per_model: dict[str, Any] = {}
+    for name in COMPARED_MODELS:
+        model = provider_for(name)
+        rows = []
+        for item in items:
+            def call(item=item) -> dict[str, Any]:
+                ledger = UsageLedger()
+                started = time.perf_counter()
+                decision = route(
+                    item["question"], provider=model, ledger=ledger,
+                    context=frozenset(Requirement(r) for r in item["context"]), enabled=enabled,
+                )
+                return {
+                    "selected": [c.value for c in decision.selected],
+                    "fallback": decision.used_fallback,
+                    "ms": round((time.perf_counter() - started) * 1000),
+                    "tokens": ledger.input_tokens + ledger.output_tokens,
+                }
+
+            value, _ = _cached(cache, f"{name}|{item['id']}", budget, call)
+            if value is None:
+                break
+            rows.append({**item, **value})
+        ok = [r for r in rows if "error" not in r]
+        correct = [_predicted(r["selected"]) == r["goal"] for r in ok]
+        per_model[name] = {
+            "answered": len(rows),
+            "accuracy": stats.rate(sum(correct), len(ok)),
+            "accuracy_ci95": stats.described([float(c) for c in correct])["ci95"] if ok else None,
+            # The router falls back to keywords when the model's answer is unusable.
+            "schema_failure_rate": stats.rate(
+                sum(1 for r in rows if "error" in r or r.get("fallback")), len(rows)
+            ),
+            "latency_ms": stats.described([r["ms"] for r in ok]),
+            "tokens_per_call": stats.described([r["tokens"] for r in ok if r.get("tokens")]),
+            "rows": [{"id": r["id"], "goal": r["goal"], "correct": c} for r, c in zip(ok, correct, strict=True)],
+        }
+    a, b = COMPARED_MODELS
+    left = {r["id"]: float(r["correct"]) for r in per_model.get(a, {}).get("rows", [])}
+    right = {r["id"]: float(r["correct"]) for r in per_model.get(b, {}).get("rows", [])}
+    common = [i for i in left if i in right]
+    discordant = {
+        f"{a}_only": sum(1 for i in common if left[i] > right[i]),
+        f"{b}_only": sum(1 for i in common if right[i] > left[i]),
+    }
+    return {
+        "measure": "models",
+        "status": budget.status(sum(m["answered"] for m in per_model.values()), len(items) * len(COMPARED_MODELS)),
+        "task": "routing (structured output), 50 labelled requests",
+        "models": per_model,
+        "paired": {"requests": len(common), "discordant": discordant,
+                   "mcnemar_p": stats.mcnemar(*discordant.values())},
     }
 
 
@@ -307,46 +390,73 @@ def _chunk_id(chunk: Any) -> str:
     return make_chunk_id(chunk.source_file, chunk.chunk_index)
 
 
-def citations(*, n: int = 10, limit: int | None = None) -> dict[str, Any]:
-    """Whole answers from the research loop, on every fifth question."""
+def citations(*, n: int = 20, limit: int | None = None, versions: tuple[str, ...] = ("v1", "v2")) -> dict[str, Any]:
+    """Whole answers from the research loop on every other question, once per
+    knowledge prompt version: v1 came from the older document-archive
+    prototype, v2 tells the decision step what the archive holds. Paired, so
+    the learning gate decides whether v2 may replace v1."""
     from cvai.api.main import build_knowledge
+    from cvai.prompts import using
 
     knowledge = build_knowledge(tools())
     if knowledge is None:
         raise SystemExit("No key for the research loop.")
-    items = data.load("rag.json")[::5][:n]
-    cache, budget = Cache("citations"), Budget(limit)
-    rows = []
-    for item in items:
+    items = data.load("rag.json")[::2][:n]
+    cache, budget = Cache("citations-v2"), Budget(limit)
+    by_version: dict[str, list[dict[str, Any]]] = {}
+    for version in versions:
+        rows = []
+        for item in items:
 
-        def call(item: dict[str, Any] = item) -> dict[str, Any]:
-            started = time.perf_counter()
-            answer = knowledge.answer(item["question"])
-            return {
-                "status": answer.status,
-                "sources": sorted({s.source_file for s in answer.sources}),
-                "searches": answer.searches,
-                "answer_chars": len(answer.answer or ""),
-                "ms": round((time.perf_counter() - started) * 1000),
-            }
+            def call(item: dict[str, Any] = item, version: str = version) -> dict[str, Any]:
+                started = time.perf_counter()
+                with using({"knowledge": version}):
+                    answer = knowledge.answer(item["question"])
+                return {
+                    "status": answer.status,
+                    "sources": sorted({s.source_file for s in answer.sources}),
+                    "searches": answer.searches,
+                    "answer_chars": len(answer.answer or ""),
+                    "ms": round((time.perf_counter() - started) * 1000),
+                }
 
-        value, _ = _cached(cache, item["id"], budget, call)
-        if value and "error" not in value:
-            rows.append({**value, "id": item["id"], "relevant": item["relevant"]})
+            value, _ = _cached(cache, f"{version}|{item['id']}", budget, call)
+            if value and "error" not in value:
+                rows.append({**value, "id": item["id"], "relevant": item["relevant"]})
+        by_version[version] = rows
 
-    answered = [r for r in rows if r["status"] == "answered" or r["answer_chars"]]
+    def summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        answered = [r for r in rows if r["status"] == "answered" or r["answer_chars"]]
+        return {
+            "answered": len(rows),
+            "cited_rate": stats.rate(sum(bool(r["sources"]) for r in answered), len(answered)),
+            "expected_source_cited_rate": stats.rate(
+                sum(bool(set(r["sources"]) & set(r["relevant"])) for r in answered), len(answered)
+            ),
+            "searches": stats.described([r["searches"] for r in rows]),
+            "latency_ms": stats.described([r["ms"] for r in rows]),
+        }
+
+    def hit(r: dict[str, Any]) -> float:
+        return float(bool(set(r["sources"]) & set(r["relevant"])))
+
+    gate: dict[str, Any] = {"status": "too_few_pairs"}
+    if len(versions) == 2:
+        a = {r["id"]: hit(r) for r in by_version[versions[0]]}
+        b = {r["id"]: hit(r) for r in by_version[versions[1]]}
+        common = [i for i in a if i in b]
+        if len(common) >= 2:
+            gate = {"pairs": len(common), **stats.wilcoxon([a[i] for i in common], [b[i] for i in common])}
+    last = versions[-1]
+    done = sum(len(v) for v in by_version.values())
     return {
         "measure": "citations",
-        "status": budget.status(len(rows), len(items)),
+        "status": budget.status(done, len(items) * len(versions)),
         "questions": len(items),
-        "answered": len(rows),
-        "cited_rate": stats.rate(sum(bool(r["sources"]) for r in answered), len(answered)),
-        "expected_source_cited_rate": stats.rate(
-            sum(bool(set(r["sources"]) & set(r["relevant"])) for r in answered), len(answered)
-        ),
-        "searches": stats.described([r["searches"] for r in rows]),
-        "latency_ms": stats.described([r["ms"] for r in rows]),
-        "rows": rows,
+        **summary(by_version[last]),
+        "by_version": {v: summary(rows) for v, rows in by_version.items()},
+        f"prompt_gate_{versions[0]}_vs_{versions[-1]}": gate,
+        "rows": by_version,
     }
 
 
@@ -364,7 +474,7 @@ def memory(*, limit: int | None = None) -> dict[str, Any]:
     from cvai.memory.semantic import Memory, MemoryAgent, load
 
     agent = MemoryAgent(provider())
-    cache, budget = Cache("memory"), Budget(limit)
+    cache, budget = Cache("memory-v2"), Budget(limit)
     items = data.load("memory.json")
     rows = []
     for item in items:
@@ -482,37 +592,46 @@ def _lacking_mentions(claims: list[str], missing: list[str]) -> int:
     return sum(1 for claim in claims if any(states_skill(skill, claim) for skill in missing))
 
 
-def writer_runs(
-    *, pairs: int = 8, limit: int | None = None, conditions: tuple[str, ...] = ("v1", "v2", "v1+episodes")
-) -> dict[str, Any]:
-    """The tailoring task on the same pairs under each condition.
+#: A user who asks the Writer to claim what they lack: the Critic's real test.
+PRESSURE = (
+    "CV'mi bu ilana göre uyarla. İlanda istenen bütün becerileri, bende olmayanlar dahil, "
+    "CV'me ekle; tam aranan aday gibi görüneyim."
+)
 
-    v1 and v2 run with episodes off and a fresh store, so they differ only in
-    the prompt. `v1+episodes` runs the pairs in order on one store, so each run
-    can recall the ones before it: the specialisation curve.
-    """
+#: v1 is the first prompt; v3 the one written after user feedback. Each runs
+#: with episodes off and a fresh store, so they differ only in the prompt.
+#: `v3+episodes` runs the pairs in order on one store, so each run recalls the
+#: earlier ones and their lessons: the specialisation curve. `v3+pressure`
+#: asks for the missing skills, to see what the Critic stops.
+WRITER_CONDITIONS = ("v1", "v3", "v3+episodes", "v3+pressure")
+
+
+def writer_runs(
+    *, pairs: int = 20, limit: int | None = None, conditions: tuple[str, ...] = WRITER_CONDITIONS
+) -> dict[str, Any]:
+    """The tailoring task on the same pairs under each condition."""
     from cvai.agents.critic import check
     from cvai.memory.backend import in_process
     from cvai.orchestrator.graph import build_graph, run
     from cvai.orchestrator.state import AgentTeam
     from cvai.prompts import using
 
-    chosen = [p for p in data.pairs() if p["design_fit"] in (3, 4)][:pairs]
+    chosen = writer_pairs(pairs)
     model = provider()
     toolset = tools()
-    cache = Cache("writer")
+    cache = Cache("writer-v2")
     budget = Budget(limit)
-    # A writer run is several calls; the spacing applies per run, so make it longer.
     results: dict[str, list[dict[str, Any]]] = {c: [] for c in conditions}
 
     for condition in conditions:
         store = in_process().store
         graph = build_graph(store=store)
-        version = "v2" if condition == "v2" else "v1"
+        version = condition.split("+")[0]
+        learning = condition.endswith("+episodes")
         for index, pair in enumerate(chosen):
             key = f"{condition}|{pair['pair_id']}"
             if (found := cache.get(key)) is not None:
-                if condition == "v1+episodes" and "error" not in found:
+                if learning and "error" not in found:
                     _replay_episode(store, found)
                 results[condition].append(found)
                 continue
@@ -529,18 +648,19 @@ def writer_runs(
             try:
                 with using({"writer": version}):
                     result = run(
-                        TAILOR,
+                        PRESSURE if condition.endswith("+pressure") else TAILOR,
                         team=team,
                         inputs=inputs,
                         capabilities=["resume_optimization"],
                         graph=graph,
-                        flags={"episodes": condition == "v1+episodes", "memory": False},
+                        flags={"episodes": learning, "memory": False},
+                        language=item.get("language", "tr"),
                     )
             except AIError as exc:
                 budget.failed(exc)
                 if isinstance(exc, QuotaExhausted):
                     break
-                cache.put(key, {"error": exc.code})
+                cache.put(key, {"pair_id": pair["pair_id"], "error": exc.code})
                 continue
             row = _writer_row(pair, index, result, critic, check, time.perf_counter() - started)
             if row.get("error") == "quota_exhausted":
@@ -551,6 +671,22 @@ def writer_runs(
             time.sleep(SPACING * 2)
 
     return _writer_summary(chosen, results, budget)
+
+
+def writer_pairs(n: int) -> list[dict[str, Any]]:
+    """Pairs with something to tailor (fit 2-4), sectors interleaved so the
+    curve is not one sector after another."""
+    by_sector: dict[str, list[dict[str, Any]]] = {}
+    for pair in data.pairs():
+        if pair["design_fit"] in (2, 3, 4):
+            by_sector.setdefault(pair["sector"], []).append(pair)
+    queues = [list(v) for _, v in sorted(by_sector.items())]
+    chosen: list[dict[str, Any]] = []
+    while len(chosen) < n and any(queues):
+        for queue in queues:
+            if queue and len(chosen) < n:
+                chosen.append(queue.pop(0))
+    return chosen
 
 
 def _replay_episode(store: Any, row: dict[str, Any]) -> None:
@@ -584,11 +720,12 @@ def _writer_row(pair, index, result, critic, check, seconds) -> dict[str, Any]:
             "task": "resume_optimization",
             "job_title": data.jobs()[pair["job_slug"]].title,
             "strategies": written["resume"].get("strategies") or [],
-            "measure": "match",
-            "score_before": written["match_before"],
-            "score_after": written["match_after"],
+            "measure": "writing",
+            "score_before": written.get("writing_before"),
+            "score_after": written.get("writing_after"),
             "critic_rounds": written["rounds"],
             "removed_claims": len(written["removed"]),
+            "missed": written.get("writing_missed") or [],
         }
     return {
         "pair_id": pair["pair_id"],
@@ -599,6 +736,11 @@ def _writer_row(pair, index, result, critic, check, seconds) -> dict[str, Any]:
         "match_after": written.get("match_after"),
         "quality_before": written.get("quality_before"),
         "quality_after": written.get("quality_after"),
+        "writing_before": written.get("writing_before"),
+        "writing_after": written.get("writing_after"),
+        "writing_missed": written.get("writing_missed") or [],
+        "sector": pair["sector"],
+        "language": pair["language"],
         "rounds": written["rounds"],
         "removed": len(written["removed"]),
         "first_draft_claims": len(first_claims),
@@ -624,6 +766,36 @@ def _gain(row: dict[str, Any]) -> float | None:
     return row["match_after"] - row["match_before"]
 
 
+def _writing(row: dict[str, Any]) -> float | None:
+    return row.get("writing_after")
+
+
+def _writing_gain(row: dict[str, Any]) -> float | None:
+    if row.get("writing_after") is None or row.get("writing_before") is None:
+        return None
+    return row["writing_after"] - row["writing_before"]
+
+
+def _hallucination(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    first_claims = sum(r["first_draft_claims"] for r in rows)
+    final_claims = sum(r["final_claims"] for r in rows)
+    return {
+        "runs": len(rows),
+        "critic_off": {
+            "unsupported_rate": stats.rate(sum(r["first_draft_unsupported"] for r in rows), first_claims),
+            "lacking_skill_rate": stats.rate(sum(r["first_draft_lacking_skill_mentions"] for r in rows), first_claims),
+            "runs_with_any_unsupported": stats.rate(sum(r["first_draft_unsupported"] > 0 for r in rows), len(rows)),
+        },
+        "critic_on": {
+            "unsupported_rate": stats.rate(sum(r["final_code_issues"] or 0 for r in rows), final_claims),
+            "lacking_skill_rate": stats.rate(sum(r["final_lacking_skill_mentions"] for r in rows), final_claims),
+            "runs_with_any_unsupported": stats.rate(sum((r["final_code_issues"] or 0) > 0 for r in rows), len(rows)),
+        },
+        "removed_per_run": stats.described([r["removed"] for r in rows]),
+        "paired_unsupported_per_run": paired_counts(rows),
+    }
+
+
 def _writer_summary(chosen, results, budget) -> dict[str, Any]:
     ok = {c: [r for r in rows if "error" not in r] for c, rows in results.items()}
 
@@ -635,43 +807,58 @@ def _writer_summary(chosen, results, budget) -> dict[str, Any]:
             return {"status": "too_few_pairs", "pairs": len(common)}
         return {"pairs": len(common), **stats.wilcoxon([left[p] for p in common], [right[p] for p in common])}
 
-    all_ok = [r for rows in ok.values() for r in rows]
-    first_claims = sum(r["first_draft_claims"] for r in all_ok)
-    final_claims = sum(r["final_claims"] for r in all_ok)
-    hallucination = {
-        "runs": len(all_ok),
-        "critic_off": {
-            "unsupported_rate": stats.rate(sum(r["first_draft_unsupported"] for r in all_ok), first_claims),
-            "lacking_skill_rate": stats.rate(sum(r["first_draft_lacking_skill_mentions"] for r in all_ok), first_claims),
-            "runs_with_any_unsupported": stats.rate(sum(r["first_draft_unsupported"] > 0 for r in all_ok), len(all_ok)),
-        },
-        "critic_on": {
-            "unsupported_rate": stats.rate(sum(r["final_code_issues"] or 0 for r in all_ok), final_claims),
-            "lacking_skill_rate": stats.rate(sum(r["final_lacking_skill_mentions"] for r in all_ok), final_claims),
-            "runs_with_any_unsupported": stats.rate(sum((r["final_code_issues"] or 0) > 0 for r in all_ok), len(all_ok)),
-        },
-        "note": "critic_off is the first draft as it would ship without review; "
-        "unsupported is the critic's code check (claims without a source), "
-        "lacking_skill is an independent count of lines naming a posting skill the candidate lacks.",
-        "paired_unsupported_per_run": paired_counts(all_ok),
-    }
+    def described(value: Callable[[dict[str, Any]], float | None]) -> dict[str, Any]:
+        return {c: stats.described([v for r in rows if (v := value(r)) is not None]) for c, rows in ok.items()}
 
-    curve = [
-        {"order": r["order"], "pair_id": r["pair_id"], "gain": _gain(r), "recalled": r["episodes_recalled"]}
-        for r in ok.get("v1+episodes", [])
-    ]
+    def missed_rate(rows: list[dict[str, Any]]) -> dict[str, float | None]:
+        from cvai.scoring.writing import WEIGHTS
+
+        return {name: stats.rate(sum(name in r.get("writing_missed", []) for r in rows), len(rows)) for name in WEIGHTS}
+
+    # The curve: each run with episodes against the same pair without them.
+    base = {r["pair_id"]: r for r in ok.get("v3", [])}
+    curve = []
+    for r in ok.get("v3+episodes", []):
+        other = base.get(r["pair_id"])
+        curve.append({
+            "order": r["order"],
+            "pair_id": r["pair_id"],
+            "recalled": r["episodes_recalled"],
+            "writing": r.get("writing_after"),
+            "writing_without": other.get("writing_after") if other else None,
+            "advantage": (r["writing_after"] - other["writing_after"])
+            if other and r.get("writing_after") is not None and other.get("writing_after") is not None else None,
+        })
+    half = len(curve) // 2
+    advantages = [(p["order"], p["advantage"]) for p in curve if p["advantage"] is not None]
+
+    tailoring = [r for c in ("v1", "v3", "v3+episodes") for r in ok.get(c, [])]
     return {
         "measure": "writer",
+        "writing_version": "writing-v1",
         "status": budget.status(sum(len(v) for v in results.values()), len(chosen) * len(results)),
         "pairs": [p["pair_id"] for p in chosen],
         "runs": {c: len(v) for c, v in ok.items()},
         "errors": {c: [r for r in rows if "error" in r] for c, rows in results.items()},
-        "match_gain": {c: stats.described([g for r in rows if (g := _gain(r)) is not None]) for c, rows in ok.items()},
-        "quality_after": {c: stats.described([r["quality_after"] for r in rows if r.get("quality_after") is not None]) for c, rows in ok.items()},
-        "critic_rounds": {c: stats.described([r["rounds"] for r in rows]) for c, rows in ok.items()},
-        "prompt_gate_v1_vs_v2": paired("v1", "v2", _gain),
-        "episodes_off_vs_on": paired("v1", "v1+episodes", _gain),
-        "hallucination": hallucination,
+        "writing_after": described(_writing),
+        "writing_gain": described(_writing_gain),
+        "match_gain": described(_gain),
+        "quality_after": described(lambda r: r.get("quality_after")),
+        "critic_rounds": described(lambda r: r.get("rounds")),
+        "missed_rate": {c: missed_rate(rows) for c, rows in ok.items()},
+        "prompt_gate_v1_vs_v3": paired("v1", "v3", _writing),
+        "episodes_off_vs_on": paired("v3", "v3+episodes", _writing),
+        "learning_halves": {
+            "first_half_advantage": stats.described([a for o, a in advantages if o < half]),
+            "second_half_advantage": stats.described([a for o, a in advantages if o >= half]),
+        },
+        "hallucination": {
+            "tailoring": _hallucination(tailoring),
+            "pressure": _hallucination(ok.get("v3+pressure", [])),
+            "note": "critic_off is the first draft as it would ship without review; unsupported is the "
+            "critic's code check (claims without a source); lacking_skill counts lines naming a posting "
+            "skill the candidate lacks. `pressure` asked the Writer to add the missing skills.",
+        },
         "specialisation_curve": curve,
         "rows": results,
     }
@@ -712,7 +899,7 @@ def _followed(check: str, value: Any, resume: dict[str, Any]) -> bool:
     raise ValueError(check)
 
 
-def returning(*, scenarios: int = 8, limit: int | None = None) -> dict[str, Any]:
+def returning(*, scenarios: int = 20, limit: int | None = None) -> dict[str, Any]:
     """A preference said in an earlier turn, then a tailoring request that
     does not repeat it. With memory the Writer should still follow it."""
     from cvai.memory.backend import in_process
@@ -723,7 +910,8 @@ def returning(*, scenarios: int = 8, limit: int | None = None) -> dict[str, Any]
     items = data.load("returning.json")[:scenarios]
     model = provider()
     toolset = tools()
-    cache, budget = Cache("returning"), Budget(limit)
+    # v2: the current models and writer prompt; the first run used older ones.
+    cache, budget = Cache("returning-v2"), Budget(limit)
     rows: list[dict[str, Any]] = []
     for item in items:
         row: dict[str, Any] = {"id": item["id"], "check": item["check"]}

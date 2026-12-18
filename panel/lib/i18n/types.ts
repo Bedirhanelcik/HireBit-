@@ -100,6 +100,7 @@ export interface Messages {
     system: string;
     playground: string;
     evaluation: string;
+    operations: string;
     apiSetup: string;
     about: string;
     openMenu: string;

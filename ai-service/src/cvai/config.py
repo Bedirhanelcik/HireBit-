@@ -1,4 +1,4 @@
-"""Configuration for the CV.AI AI service.
+"""Configuration for the HireBit AI service.
 
 Separate from `cvai.knowledge.config.Settings` on purpose: the retrieval service has its
 own settings and its own deployment story, and merging them would make either
@@ -33,13 +33,19 @@ class CvaiSettings(BaseSettings):
     gemini_api_key: str | None = None
 
     #: Reasoning, synthesis and structured extraction.
-    cvai_model: str = "gemini-2.5-flash"
+    cvai_model: str = "gemini-3.5-flash-lite"
     #: Routing and short classification. Points at the same model by default;
     #: a deployment can split them without a code change.
-    cvai_fast_model: str = "gemini-2.5-flash"
+    cvai_fast_model: str = "gemini-3.5-flash-lite"
+    #: Tried in order when a model's free daily quota is spent (comma-separated).
+    cvai_fallback_models: str = "gemini-3.1-flash-lite"
 
     cvai_temperature: float = 0.0
     cvai_max_output_tokens: int = 2048
+    #: Thinking tokens per call, granted ON TOP of the answer's token limit.
+    #: Gemini 3.x thinks by default and counts it against max_output_tokens,
+    #: which cut structured answers off mid-JSON. 0 leaves thinking unset.
+    cvai_thinking_budget: int = 1024
     cvai_max_attempts: int = 3
     cvai_rate_limit_cooldown_seconds: float = DEFAULT_RATE_LIMIT_COOLDOWN_SECONDS
     cvai_auth_failure_cooldown_seconds: float = DEFAULT_AUTH_FAILURE_COOLDOWN_SECONDS
@@ -51,6 +57,9 @@ class CvaiSettings(BaseSettings):
     #: service refuses every request rather than defaulting to open: an
     #: unconfigured deployment must not be a public Gemini proxy.
     cvai_service_token: str | None = None
+    #: Daily AI request limits for a public deployment; 0 turns a limit off (local runs, demos).
+    cvai_visitor_requests_per_day: int = 0
+    cvai_total_requests_per_day: int = 0
 
     #: Postgres connection string for retrieval (pgvector + full-text search).
     #: Supabase exposes this as the pooled connection URI. Optional so the
@@ -59,6 +68,15 @@ class CvaiSettings(BaseSettings):
     database_url: str | None = Field(
         default=None, validation_alias=AliasChoices("SUPABASE_DB_URL", "DATABASE_URL")
     )
+
+    # --- Operations -----------------------------------------------------------
+
+    #: Seconds between background passes of the log analyser; 0 turns it off.
+    cvai_ops_interval_seconds: float = 600
+    #: Directory for `service.jsonl`; empty keeps logs on the console only.
+    cvai_log_dir: str = "logs"
+    #: Whether checks may open a connection to Gemini's host (off in tests).
+    cvai_ops_network_checks: bool = True
 
     #: Embeddings. Must match the dimension the migration declared (768).
     embedding_model_name: str = "gemini-embedding-001"

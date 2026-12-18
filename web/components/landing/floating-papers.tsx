@@ -10,7 +10,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import { CanvasTexture, DoubleSide, type Mesh, NearestFilter, SRGBColorSpace } from "three";
 
-const COUNT = 16;
+const COUNT = 7;
 
 /** A 32x40 pixel page: frame, folded corner, "CV" block, text lines. */
 function pageTexture(accent: string, dark: boolean): CanvasTexture {
@@ -64,14 +64,14 @@ function makeLayout(): Sheet[] {
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   return Array.from({ length: COUNT }, () => ({
-    x: (rnd() - 0.5) * 26,
+    x: (rnd() - 0.5) * 28,
     y: (rnd() - 0.5) * 16,
-    z: -2 - rnd() * 8,
+    z: -5 - rnd() * 7,
     speed: 0.12 + rnd() * 0.2,
     spin: (rnd() - 0.5) * 0.4,
     sway: 0.3 + rnd() * 0.6,
     phase: rnd() * Math.PI * 2,
-    scale: 0.8 + rnd() * 0.7,
+    scale: 0.42 + rnd() * 0.3,
     accent: Math.floor(rnd() * 3),
   }));
 }
@@ -111,7 +111,7 @@ function Papers({ dark }: { dark: boolean }) {
           scale={sheet.scale}
         >
           <planeGeometry args={[1.6, 2]} />
-          <meshBasicMaterial map={textures[sheet.accent]} side={DoubleSide} transparent opacity={0.9} />
+          <meshBasicMaterial map={textures[sheet.accent]} side={DoubleSide} transparent opacity={0.75} />
         </mesh>
       ))}
     </>

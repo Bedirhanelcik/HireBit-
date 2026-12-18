@@ -48,6 +48,10 @@ class ProviderUnavailable(AIError):
     retryable = True
 
 
+class ModelOverloaded(ProviderUnavailable):
+    """One model kept answering 5xx (e.g. 503 "high demand"). Another model may still work."""
+
+
 class InvalidModelOutput(AIError):
     """The model answered, but not in the shape the caller requires.
 

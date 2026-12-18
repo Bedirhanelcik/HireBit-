@@ -209,6 +209,10 @@ def memory_write(state: RunState, runtime: Runtime[RunContext]) -> dict[str, Any
     """
     if not (state["user_id"] and state["requested"] is None and _remembers(state, runtime, "memory")):
         return {}
+    if state["flags"].get("economy"):
+        # The quota is nearly spent (see monitoring/remediation.py): the answer
+        # gets it, the memory update waits.
+        return {}
     recorder = RunRecorder()
     known = [semantic.Memory.model_validate(m) for m in state["memories"]]
     try:
@@ -236,16 +240,18 @@ def reflection(state: RunState, runtime: Runtime[RunContext]) -> dict[str, Any]:
     if not written or not _remembers(state, runtime, "episodes"):
         return {}
     job = state["outputs"].get(Capability.JOB_ANALYSIS.value) or {}
-    has_match = written.get("match_after") is not None
+    # The writing score is the reward: it is what the Writer's choices move.
+    # Match and ATS quality count facts, which an honest rewrite cannot add.
     episode = episodes.Episode(
         task=task,
         job_title=job.get("title"),
         strategies=written["resume"].get("strategies") or [],
-        measure="match" if has_match else "quality",
-        score_before=written["match_before"] if has_match else written.get("quality_before"),
-        score_after=written["match_after"] if has_match else written.get("quality_after"),
+        measure="writing",
+        score_before=written.get("writing_before"),
+        score_after=written.get("writing_after"),
         critic_rounds=written["rounds"],
         removed_claims=len(written["removed"]),
+        missed=written.get("writing_missed") or [],
     )
     recorder = RunRecorder()
     with recorder.timed(agent=Agent.MEMORY, action="record_episode", capability=Capability(task)) as tracked:
@@ -256,7 +262,7 @@ def reflection(state: RunState, runtime: Runtime[RunContext]) -> dict[str, Any]:
 
 def summarize(state: RunState, runtime: Runtime[RunContext]) -> dict[str, Any]:
     """Fold old turns into the summary once the thread grows long."""
-    if not conversation.needs_summary(state["messages"]):
+    if not conversation.needs_summary(state["messages"]) or state["flags"].get("economy"):
         return {}
     try:
         return conversation.summarize(

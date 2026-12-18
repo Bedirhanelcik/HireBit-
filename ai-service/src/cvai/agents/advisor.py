@@ -69,7 +69,8 @@ class AdvisorAgent:
         ) as tracked:
             text = self._provider.structured(
                 system=load_prompt("advisor", "advise", language=language),
-                prompt=f"{results}\n\nQuestion: {question}",
+                # Restated last: with Turkish posting data, a small model otherwise drifts into Turkish.
+                prompt=f"{results}\n\nQuestion: {question}\n\nWrite every field in {language}.",
                 schema=AdviceText,
                 ledger=ledger,
                 max_output_tokens=1536,

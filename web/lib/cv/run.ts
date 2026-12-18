@@ -3,6 +3,7 @@
 /** Calls /api/cv/run from the browser. */
 
 import type { InterviewResult, WrittenResume } from "@/lib/cv/types";
+import { errorText } from "@/lib/i18n/errors";
 
 export interface CvRunResult {
   ok: true;
@@ -20,8 +21,9 @@ export async function runCv(
   for (const [key, value] of Object.entries(fields)) if (value !== null && value !== undefined && value !== "") form.append(key, value);
   try {
     const response = await fetch("/api/cv/run", { method: "POST", body: form });
-    return await response.json();
+    const body = await response.json();
+    return body.ok ? body : { ...body, message: errorText(body) };
   } catch {
-    return { ok: false, message: "Sunucuya ulaşılamadı." };
+    return { ok: false, message: errorText({ code: "network" }) };
   }
 }

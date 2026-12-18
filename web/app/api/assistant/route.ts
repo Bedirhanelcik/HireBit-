@@ -25,6 +25,9 @@ interface Advice {
  * capability fixed in advance: the Orchestrator decides whether it is a
  * knowledge question (RAG), career advice, or something else.
  */
+// Agent runs take 20–60 s; without this a host such as Vercel stops the function early.
+export const maxDuration = 60;
+
 export async function POST(request: NextRequest) {
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return fail(400, "invalid_request", "Geçersiz istek.");

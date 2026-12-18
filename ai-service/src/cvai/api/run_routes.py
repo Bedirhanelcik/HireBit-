@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from cvai.agents.job import IMAGE_TYPES
 from cvai.api.auth import require_service_token
+from cvai.api.limits import require_ai_allowance
 from cvai.capabilities import Capability
 from cvai.contracts.interview import ConfirmedCompetency, InterviewAnswer
 from cvai.contracts.job import StructuredJob
@@ -165,11 +166,21 @@ def _prepare(
     return inputs, files, image
 
 
+def _flags(payload: RunRequest, request: Request) -> dict[str, bool]:
+    """The caller's flags, plus economy mode when the log analyser turned it on."""
+    flags: dict[str, bool] = dict(payload.flags)
+    ops = getattr(request.app.state, "ops", None)
+    if ops is not None and ops.economy_active():
+        flags["economy"] = True
+    return flags
+
+
 @router.post("/run", response_model=RunResponse)
 async def run_request(
     payload: RunRequest,
     request: Request,
     _: None = Depends(require_service_token),
+    __: None = Depends(require_ai_allowance),
 ) -> RunResponse:
     """Plan the request, run the agents it needs, return what each produced.
 
@@ -196,7 +207,7 @@ async def run_request(
         language=payload.language,
         capabilities=[c.value for c in payload.capabilities] if payload.capabilities else None,
         graph=request.app.state.graph,
-        flags=dict(payload.flags),
+        flags=_flags(payload, request),
     )
     duration = int((time.perf_counter() - started) * 1000)
     await run_in_threadpool(

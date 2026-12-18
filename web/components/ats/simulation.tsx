@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 
 import { ApplyConfirm } from "@/components/ats/apply-confirm";
+import { AtsIntro, IntroChoice } from "@/components/ats/ats-intro";
 import { Chatbot, type ChatLine } from "@/components/ats/chatbot";
 import { DropZone } from "@/components/ats/drop-zone";
 import { JobCard } from "@/components/ats/job-card";
@@ -13,7 +14,6 @@ import { JobDetail } from "@/components/ats/job-detail";
 import { ResultScreen, type ResultView } from "@/components/ats/result-screen";
 import { useScene } from "@/components/motion/scene-transition";
 import { SceneEnter } from "@/components/motion/scene-enter";
-import { Mascot } from "@/components/pixel/mascot";
 import { PixelButton } from "@/components/pixel/pixel-button";
 import { SceneHeader } from "@/components/scene/scene-header";
 import { factsFrom, reviewMessages, say } from "@/lib/ats/chatbot-rules";
@@ -22,20 +22,23 @@ import type { AnalyzedResume, ApplicationSummary, RankedJob, SavedResume } from 
 import { putHandoff } from "@/lib/cv/handoff";
 import { contactFromResume } from "@/lib/identity/profile-shared";
 import { useReducedMotion } from "@/lib/motion";
+import { useLocale, useT } from "@/lib/i18n/client";
+import { errorText } from "@/lib/i18n/errors";
 import { playSound } from "@/lib/sound/sound-manager";
 
 type Chat = { key: string; lines: ChatLine[]; waiting: boolean; actions: "list" | "close" | "retry" | null } | null;
 
-async function postJson<T>(url: string, body: unknown): Promise<{ ok: true } & T | { ok: false; message: string }> {
+async function postJson<T>(url: string, body: unknown, offline: string): Promise<{ ok: true } & T | { ok: false; message: string }> {
   try {
     const response = await fetch(url, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
     });
-    return await response.json();
+    const result = await response.json();
+    return result.ok ? result : { ...result, message: errorText(result, offline) };
   } catch {
-    return { ok: false, message: "Sunucuya ulaşılamadı." };
+    return { ok: false, message: offline };
   }
 }
 
@@ -86,6 +89,8 @@ export function Simulation({
   const [vanishing, setVanishing] = useState(false);
   const [busy, setBusy] = useState(false);
   const { go } = useScene();
+  const t = useT();
+  const locale = useLocale();
   const reduced = useReducedMotion();
   const listTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const returning = savedResumes.length > 0 || applications.length > 0;
@@ -95,7 +100,15 @@ export function Simulation({
   const match = useCallback(async () => {
     send({ type: "MATCH" });
     const key = crypto.randomUUID();
-    setChat({ key, lines: [{ text: say("start"), mood: "thinking" }], waiting: true, actions: null });
+    setChat({ key, lines: [{ text: say("start", Math.random, "", locale), mood: "thinking" }], waiting: true, actions: null });
+    // Rule-based progress while the agents work, so the wait is never one frozen line.
+    const progress = (["progress1", "progress2", "progress3"] as const).map((line, i) =>
+      setTimeout(
+        () => setChat((c) => (c && c.key === key && c.waiting ? { ...c, lines: [...c.lines, { text: say(line, Math.random, "", locale), mood: "thinking" }] } : c)),
+        3500 + i * 5000,
+      ),
+    );
+    const stopProgress = () => progress.forEach(clearTimeout);
 
     const form = new FormData();
     if (state.file) form.append("file", state.file);
@@ -105,11 +118,12 @@ export function Simulation({
     try {
       body = await (await fetch("/api/ats/match", { method: "POST", body: form })).json();
     } catch {
-      body = { ok: false, message: "Sunucuya ulaşılamadı." };
+      body = { ok: false, message: t("common.serverDown") };
     }
 
+    stopProgress();
     if (!body.ok) {
-      const message = String(body.message ?? "Bir şeyler ters gitti.");
+      const message = errorText(body, t("ats.failed"));
       send({ type: "FAILED", message });
       setChat((c) => c && { ...c, waiting: false, actions: "retry", lines: [...c.lines, { text: message, mood: "worried" }] });
       return;
@@ -122,16 +136,16 @@ export function Simulation({
       versionId: state.savedPick?.versionId ?? null,
     };
     send({ type: "MATCHED", resume, jobs: body.jobs as RankedJob[], threadId: String(body.threadId ?? "") });
-    const review = reviewMessages(factsFrom(resume.structured, resume.text, resume.pageCount));
+    const review = reviewMessages(factsFrom(resume.structured, resume.text, resume.pageCount), Math.random, locale);
     setChat((c) =>
       c && {
         ...c,
         waiting: false,
         actions: "list",
-        lines: [...c.lines, ...review, { text: say("done"), mood: "happy" }],
+        lines: [...c.lines, ...review, { text: say("done", Math.random, "", locale), mood: "happy" }],
       },
     );
-  }, [state.file, state.savedPick, state.threadId]);
+  }, [state.file, state.savedPick, state.threadId, locale, t]);
 
   const showList = useCallback(() => {
     setChat(null);
@@ -139,10 +153,10 @@ export function Simulation({
     const count = state.jobs.length;
     clearTimeout(listTimer.current);
     listTimer.current = setTimeout(
-      () => setChat({ key: crypto.randomUUID(), lines: [{ text: say("listed"), mood: "happy" }], waiting: false, actions: "close" }),
+      () => setChat({ key: crypto.randomUUID(), lines: [{ text: say("listed", Math.random, "", locale), mood: "happy" }], waiting: false, actions: "close" }),
       reduced ? 300 : count * 120 + 1500,
     );
-  }, [state.jobs.length, reduced]);
+  }, [state.jobs.length, reduced, locale]);
 
   const loadAdvice = useCallback(
     async (job: RankedJob, applicationId: string | null) => {
@@ -154,11 +168,11 @@ export function Simulation({
         text: state.resume.text,
         threadId: state.threadId || null,
         applicationId,
-      });
+      }, t("common.serverDown"));
       if (result.ok) send({ type: "ADVICE", summary: result.advice.summary, nextSteps: result.advice.next_steps ?? [] });
       else send({ type: "ADVICE_FAILED", message: result.message });
     },
-    [state.resume, state.threadId],
+    [state.resume, state.threadId, t],
   );
 
   const apply = useCallback(
@@ -173,7 +187,7 @@ export function Simulation({
         factors: job.match.factors.map((f) => ({ key: f.key, points: f.weighted_points, weight: f.weight })),
         consent,
         contact: consent && state.resume ? contactFromResume(state.resume.structured.contact) : undefined,
-      });
+      }, t("common.serverDown"));
       playSound("drop");
       send({
         type: "APPLIED",
@@ -183,7 +197,7 @@ export function Simulation({
       });
       void loadAdvice(job, result.ok ? result.id : null);
     },
-    [state.saved, state.resume, loadAdvice],
+    [state.saved, state.resume, loadAdvice, t],
   );
 
   const requestApply = (job: RankedJob) => {
@@ -199,7 +213,7 @@ export function Simulation({
     form.append("structured", JSON.stringify(state.resume.structured));
     form.append("text", state.resume.text ?? "");
     form.append("pageCount", String(state.resume.pageCount ?? ""));
-    form.append("title", state.resume.structured.contact?.full_name ? `${state.resume.structured.contact.full_name} CV` : "CV'm");
+    form.append("title", state.resume.structured.contact?.full_name ? `${state.resume.structured.contact.full_name} CV` : t("ats.myCv"));
     try {
       const body = await (await fetch("/api/ats/resumes", { method: "POST", body: form })).json();
       if (body.ok) send({ type: "SAVED", resumeId: body.resumeId, versionId: body.versionId });
@@ -221,21 +235,21 @@ export function Simulation({
     if (chat.actions === "list")
       return (
         <PixelButton variant="darkPrimary" icon="arrowRight" onClick={showList} autoFocus>
-          İlanları gör
+          {t("ats.chat.showList")}
         </PixelButton>
       );
     if (chat.actions === "retry")
       return (
         <PixelButton variant="darkPrimary" onClick={() => setChat(null)} autoFocus>
-          Tamam
+          {t("ats.chat.ok")}
         </PixelButton>
       );
     return (
       <PixelButton variant="darkPrimary" onClick={() => setChat(null)} autoFocus>
-        Tamam, bakalım
+        {t("ats.chat.letsSee")}
       </PixelButton>
     );
-  }, [chat?.actions, showList]);
+  }, [chat?.actions, showList, t]);
 
   const resultView = state.viewing ? viewOfApplication(state.viewing) : state.current ? viewOfJob(state.current.job) : null;
   const resultAdvice = state.viewing
@@ -243,56 +257,54 @@ export function Simulation({
     : (state.current?.advice ?? { state: "idle" as const });
 
   return (
-    <main id="main" className="scene-dark scanlines min-h-dvh">
+    <main id="main" className="scene-dark scene-ats scanlines min-h-dvh">
       <SceneHeader tone="dark" />
 
       {state.phase === "welcome" ? (
-        <SceneEnter className="mx-auto flex max-w-3xl flex-col items-center gap-8 px-4 pb-24 pt-10 text-center">
-          <div className="rounded-sm bg-paper p-2">
-            <Mascot mood="happy" size={112} />
-          </div>
-          <h1 className="text-4xl font-bold sm:text-6xl">ATS SİMÜLASYONU</h1>
+        <AtsIntro question={returning ? t("ats.welcomeBack") : t("ats.before")}>
           {returning ? (
             <>
-              <p className="text-lg text-muted-dark">Tekrar hoş geldin! Ne yapmak istersin?</p>
-              <div className="flex flex-col gap-4 sm:flex-row">
-                {savedResumes.length ? (
+              {savedResumes.length ? (
+                <IntroChoice>
                   <PixelButton variant="darkPrimary" onClick={() => send({ type: "CHOOSE_UPLOAD" })}>
-                    Eski CV&apos;mle yeni işe başvur
+                    {t("ats.reuse")}
                   </PixelButton>
-                ) : null}
-                {applications.length ? (
+                </IntroChoice>
+              ) : null}
+              {applications.length ? (
+                <IntroChoice>
                   <PixelButton variant="dark" onClick={() => send({ type: "SHOW_HISTORY" })}>
-                    Başvurularımı gör
+                    {t("ats.myApplications")}
                   </PixelButton>
-                ) : null}
+                </IntroChoice>
+              ) : null}
+              <IntroChoice>
                 <PixelButton variant="dark" iconLeft="upload" onClick={() => send({ type: "CHOOSE_UPLOAD" })}>
-                  Yeni CV yükle
+                  {t("ats.uploadNew")}
                 </PixelButton>
-              </div>
+              </IntroChoice>
             </>
           ) : (
             <>
-              <p className="text-lg text-muted-dark">Başlamadan önce: hazır bir CV&apos;n var mı?</p>
-              <div className="flex flex-col gap-4 sm:flex-row">
-                <PixelButton variant="darkPrimary" iconLeft="upload" onClick={() => send({ type: "CHOOSE_UPLOAD" })}>
-                  Var, yükleyeceğim
+              <IntroChoice>
+                <PixelButton variant="darkPrimary" size="lg" iconLeft="upload" onClick={() => send({ type: "CHOOSE_UPLOAD" })}>
+                  {t("ats.haveCv")}
                 </PixelButton>
-                <PixelButton variant="dark" href="/cv-olustur">
-                  Yok, önce oluşturalım
+              </IntroChoice>
+              <IntroChoice>
+                <PixelButton variant="dark" size="lg" href="/cv-olustur">
+                  {t("ats.noCv")}
                 </PixelButton>
-              </div>
+              </IntroChoice>
             </>
           )}
-        </SceneEnter>
+        </AtsIntro>
       ) : null}
 
       {state.phase === "upload" || state.phase === "matching" ? (
         <SceneEnter className="mx-auto max-w-3xl px-4 pb-24 pt-6">
-          <h1 className="text-4xl font-bold sm:text-5xl">CV&apos;ni getir</h1>
-          <p className="mt-2 text-muted-dark">
-            CV&apos;n simülasyon ilanlarıyla eşleştirilecek. Puanı kod hesaplar; ad, yaş ya da fotoğraf puana girmez.
-          </p>
+          <h1 className="text-4xl font-bold sm:text-5xl">{t("ats.upload.title")}</h1>
+          <p className="mt-3 text-muted-dark">{t("ats.upload.text")}</p>
           <div className="mt-8">
             <DropZone
               file={state.file}
@@ -302,7 +314,7 @@ export function Simulation({
           </div>
           {state.savedResumes.length ? (
             <div className="mt-2">
-              <h2 className="font-pixel text-xl">Kayıtlı CV&apos;mi kullan</h2>
+              <h2 className="font-pixel text-xl">{t("ats.useSaved")}</h2>
               <ul className="mt-3 flex flex-wrap gap-3">
                 {state.savedResumes.map((resume) => (
                   <li key={resume.id}>
@@ -317,7 +329,7 @@ export function Simulation({
                     >
                       <span className="block font-bold">{resume.title}</span>
                       <span className="text-sm text-muted-dark">
-                        {new Date(resume.createdAt).toLocaleDateString("tr-TR")}
+                        {new Date(resume.createdAt).toLocaleDateString(locale === "tr" ? "tr-TR" : "en-GB")}
                       </span>
                     </button>
                   </li>
@@ -337,14 +349,14 @@ export function Simulation({
               disabled={!(state.file || state.savedPick) || state.phase === "matching"}
               onClick={() => void match()}
             >
-              CV&apos;yi gönder, mevcut ilanlarla eşleştir
+              {t("ats.match")}
             </PixelButton>
             <PixelButton
               variant="dark"
               disabled={state.phase === "matching"}
               onClick={() => send({ type: "CLEAR_RESUME" })}
             >
-              Yeni CV yükle
+              {t("ats.uploadNew")}
             </PixelButton>
           </div>
         </SceneEnter>
@@ -353,11 +365,9 @@ export function Simulation({
       {state.phase === "list" ? (
         <section aria-labelledby="list-title" className="mx-auto max-w-4xl px-4 pb-24 pt-6">
           <h1 id="list-title" className="text-4xl font-bold sm:text-5xl">
-            Sana uygun ilanlar
+            {t("ats.list.title")}
           </h1>
-          <p className="mt-2 text-muted-dark">
-            {state.jobs.length} simülasyon ilanı, en yüksek puandan en düşüğe. Tüm şirketler kurgusaldır.
-          </p>
+          <p className="mt-2 text-muted-dark">{t("ats.list.text", { n: state.jobs.length })}</p>
           <ol className="mt-8 space-y-4">
             {state.jobs.map((job, index) => (
               <JobCard
@@ -396,26 +406,26 @@ export function Simulation({
                       putHandoff({
                         structured: state.resume.structured,
                         text: state.resume.text,
-                        label: state.resume.fileName ?? "Simülasyondaki CV",
+                        label: state.resume.fileName ?? t("ats.handoffLabel"),
                       })
                     }
                   >
-                    Bu ilana göre CV&apos;mi iyileştir
+                    {t("ats.improve")}
                   </PixelButton>
                 ) : null}
                 {state.resume ? (
                   <PixelButton variant="dark" onClick={() => send({ type: "SHOW_LIST" })}>
-                    Diğer ilanlar
+                    {t("ats.otherPosts")}
                   </PixelButton>
                 ) : null}
                 <PixelButton variant="dark" onClick={() => send({ type: "RESTART" })}>
-                  Yeni simülasyon (CV değiştir)
+                  {t("ats.restart")}
                 </PixelButton>
                 <PixelButton variant="dark" href="/cvlerim">
-                  CV&apos;lerimi gör
+                  {t("ats.seeCvs")}
                 </PixelButton>
                 <PixelButton variant="dark" iconLeft="home" href="/">
-                  Ana sayfa
+                  {t("nav.back")}
                 </PixelButton>
                 {state.resume ? (
                   <>
@@ -429,10 +439,10 @@ export function Simulation({
                         void go("/");
                       }}
                     >
-                      CV&apos;mi kaydet ve ana sayfaya dön
+                      {t("ats.saveHome")}
                     </PixelButton>
                     <PixelButton variant="danger" iconLeft="trash" disabled={busy} onClick={() => void deleteResume()}>
-                      CV&apos;mi sil ve ana sayfaya dön
+                      {t("ats.deleteHome")}
                     </PixelButton>
                   </>
                 ) : null}
@@ -444,7 +454,7 @@ export function Simulation({
 
       {state.phase === "history" && !state.viewing ? (
         <SceneEnter className="mx-auto max-w-3xl px-4 pb-24 pt-6">
-          <h1 className="text-4xl font-bold">Başvurularım</h1>
+          <h1 className="text-4xl font-bold">{t("ats.myApplications")}</h1>
           <ul className="mt-6 space-y-3">
             {state.applications.map((application) => (
               <li key={application.id}>
@@ -456,7 +466,7 @@ export function Simulation({
                   <span>
                     <span className="block font-pixel text-xl">{application.title}</span>
                     <span className="text-sm text-muted-dark">
-                      {application.company} · {new Date(application.createdAt).toLocaleDateString("tr-TR")}
+                      {application.company} · {new Date(application.createdAt).toLocaleDateString(locale === "tr" ? "tr-TR" : "en-GB")}
                     </span>
                   </span>
                   <span className="font-pixel text-2xl">{application.score ?? "–"}</span>
@@ -466,7 +476,7 @@ export function Simulation({
           </ul>
           <div className="mt-8">
             <PixelButton variant="darkPrimary" iconLeft="upload" onClick={() => send({ type: "RESTART" })}>
-              Yeni CV yükle
+              {t("ats.uploadNew")}
             </PixelButton>
           </div>
         </SceneEnter>
@@ -480,6 +490,7 @@ export function Simulation({
           waiting={chat.waiting}
           onClose={() => (chat.actions === "list" ? showList() : chat.waiting ? undefined : setChat(null))}
           actions={chatActions}
+          label={t("bot.title")}
         />
       ) : null}
 

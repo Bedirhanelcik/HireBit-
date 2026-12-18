@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { Mascot } from "@/components/pixel/mascot";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
 import { useT } from "@/lib/i18n/client";
+import { errorText } from "@/lib/i18n/errors";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { useReducedMotion } from "@/lib/motion";
 import { playSound } from "@/lib/sound/sound-manager";
@@ -69,7 +70,7 @@ export function Assistant() {
     setBusy(false);
     if (!body?.ok || !body.answer) {
       playSound("bonk");
-      setLines((l) => [...l, { from: "bot", text: body?.message ?? t("bot.error") }]);
+      setLines((l) => [...l, { from: "bot", text: errorText(body, t("bot.error")) }]);
       return;
     }
     playSound("ding");
@@ -161,7 +162,7 @@ export function Assistant() {
         aria-label={open ? t("bot.close") : t("bot.open")}
         title={t("bot.open")}
         onClick={() => {
-          playSound(open ? "click" : "whoosh");
+          playSound(open ? "unpop" : "pop");
           setOpen((v) => !v);
         }}
         className="px-clip grid size-14 place-items-center border-[3px] border-ink bg-primary text-snow transition-transform hover:-translate-y-0.5 active:translate-y-0.5"

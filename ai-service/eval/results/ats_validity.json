@@ -1,6 +1,6 @@
 {
  "measure": "ats_validity",
- "scoring_version": "match-v2",
+ "scoring_version": "match-v3",
  "as_of": "2026-12-01",
  "pairs": 60,
  "labelled_pairs": 60,
@@ -8,54 +8,114 @@
  "note": "design_fit is the fit each pair was built to have, not a human rating.",
  "vs_design_fit": {
   "n": 60,
-  "rho": 0.9208,
-  "p_value": 2.1693978649764426e-25,
+  "rho": 0.9232,
+  "p_value": 9.239929798130723e-26,
   "ci95": [
-   0.8681,
-   0.9437
+   0.8734,
+   0.9465
   ],
   "status": "ok"
  },
  "vs_human_mean": {
   "n": 60,
-  "rho": 0.7843,
-  "p_value": 1.2425144449550811e-13,
+  "rho": 0.7757,
+  "p_value": 3.376965389095157e-13,
   "ci95": [
-   0.6688,
-   0.8568
+   0.6568,
+   0.8526
   ],
   "status": "ok"
  },
  "subsets_vs_design_fit": {
   "language=en": {
    "n": 12,
-   "rho": 0.8318,
-   "p_value": 0.0007931163074070445,
+   "rho": 0.8606,
+   "p_value": 0.00032685603525565407,
    "ci95": [
-    0.4336,
-    0.9518
+    0.5462,
+    0.9693
    ],
    "status": "ok"
   },
   "language=tr": {
    "n": 48,
-   "rho": 0.9405,
-   "p_value": 3.342626647301525e-23,
+   "rho": 0.941,
+   "p_value": 2.826476816912776e-23,
    "ci95": [
-    0.9016,
-    0.9559
+    0.9033,
+    0.9563
    ],
    "status": "ok"
+  }
+ },
+ "generalisation": {
+  "seen=software": {
+   "pairs": 21,
+   "sectors": [
+    "software"
+   ],
+   "vs_design_fit": {
+    "n": 21,
+    "rho": 0.9211,
+    "p_value": 3.2016176691732228e-09,
+    "ci95": [
+     0.7915,
+     0.956
+    ],
+    "status": "ok"
+   },
+   "vs_human_mean": {
+    "n": 21,
+    "rho": 0.7755,
+    "p_value": 3.632997632308688e-05,
+    "ci95": [
+     0.4826,
+     0.9016
+    ],
+    "status": "ok"
+   }
+  },
+  "unseen=other_sectors": {
+   "pairs": 39,
+   "sectors": [
+    "data",
+    "engineering",
+    "finance",
+    "health_admin",
+    "hr",
+    "logistics",
+    "marketing"
+   ],
+   "vs_design_fit": {
+    "n": 39,
+    "rho": 0.9185,
+    "p_value": 1.7411795446272555e-16,
+    "ci95": [
+     0.8488,
+     0.9484
+    ],
+    "status": "ok"
+   },
+   "vs_human_mean": {
+    "n": 39,
+    "rho": 0.7431,
+    "p_value": 6.022155726817733e-08,
+    "ci95": [
+     0.5362,
+     0.8537
+    ],
+    "status": "ok"
+   }
   }
  },
  "score_by_design_fit": {
   "1": {
    "n": 20,
-   "mean": 20.95,
-   "std": 7.6052,
+   "mean": 22.1,
+   "std": 7.4403,
    "ci95": [
-    17.9988,
-    24.2
+    19.1487,
+    25.3
    ]
   },
   "2": {
@@ -69,34 +129,35 @@
   },
   "3": {
    "n": 11,
-   "mean": 40.0909,
-   "std": 11.3882,
+   "mean": 42.9091,
+   "std": 13.2624,
    "ci95": [
-    33.9068,
-    46.8182
+    35.8182,
+    50.9136
    ]
   },
   "4": {
    "n": 6,
-   "mean": 52.3333,
-   "std": 12.8944,
+   "mean": 55.8333,
+   "std": 11.0529,
    "ci95": [
-    42.5,
-    61.0042
+    47.4958,
+    63.3333
    ]
   },
   "5": {
    "n": 20,
-   "mean": 80.3,
-   "std": 9.4652,
+   "mean": 81.35,
+   "std": 8.9046,
    "ci95": [
-    76.0487,
-    84.0
+    77.3,
+    84.8012
    ]
   }
  },
  "rater_agreement": {
-  "icc_2_1": null,
+  "raters": 2,
+  "icc_2_1": 0.9549,
   "kappa_quadratic_1_2": 0.9542,
   "kappa_quadratic_1_3": null,
   "kappa_quadratic_2_3": null
@@ -289,7 +350,7 @@
    "sector": "data",
    "language": "tr",
    "design_fit": 1,
-   "score": 19
+   "score": 27
   },
   {
    "pair_id": "pair22",
@@ -307,7 +368,7 @@
    "sector": "data",
    "language": "tr",
    "design_fit": 3,
-   "score": 63
+   "score": 71
   },
   {
    "pair_id": "pair24",
@@ -334,7 +395,7 @@
    "sector": "marketing",
    "language": "tr",
    "design_fit": 4,
-   "score": 49
+   "score": 56
   },
   {
    "pair_id": "pair27",
@@ -388,7 +449,7 @@
    "sector": "finance",
    "language": "tr",
    "design_fit": 3,
-   "score": 35
+   "score": 42
   },
   {
    "pair_id": "pair33",
@@ -406,7 +467,7 @@
    "sector": "finance",
    "language": "tr",
    "design_fit": 5,
-   "score": 71
+   "score": 78
   },
   {
    "pair_id": "pair35",
@@ -433,7 +494,7 @@
    "sector": "health_admin",
    "language": "tr",
    "design_fit": 5,
-   "score": 76
+   "score": 83
   },
   {
    "pair_id": "pair38",
@@ -442,7 +503,7 @@
    "sector": "health_admin",
    "language": "tr",
    "design_fit": 4,
-   "score": 55
+   "score": 62
   },
   {
    "pair_id": "pair39",
@@ -487,7 +548,7 @@
    "sector": "logistics",
    "language": "tr",
    "design_fit": 5,
-   "score": 71
+   "score": 78
   },
   {
    "pair_id": "pair44",
@@ -523,7 +584,7 @@
    "sector": "engineering",
    "language": "tr",
    "design_fit": 3,
-   "score": 52
+   "score": 60
   },
   {
    "pair_id": "pair48",
@@ -532,7 +593,7 @@
    "sector": "engineering",
    "language": "tr",
    "design_fit": 1,
-   "score": 14
+   "score": 22
   },
   {
    "pair_id": "pair49",
@@ -559,7 +620,7 @@
    "sector": "software",
    "language": "en",
    "design_fit": 1,
-   "score": 17
+   "score": 24
   },
   {
    "pair_id": "pair52",
@@ -577,7 +638,7 @@
    "sector": "marketing",
    "language": "en",
    "design_fit": 3,
-   "score": 29
+   "score": 37
   },
   {
    "pair_id": "pair54",
@@ -631,7 +692,7 @@
    "sector": "finance",
    "language": "en",
    "design_fit": 4,
-   "score": 32
+   "score": 39
   },
   {
    "pair_id": "pair60",

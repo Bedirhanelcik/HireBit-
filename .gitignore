@@ -29,7 +29,11 @@ coverage/
 # Instructor's course material, not ours to redistribute
 docs/course-labs/
 
+# The report and its working template stay private (the student's own work)
+docs/report/
+
 .DS_Store
 
-# Retired prototype, kept on disk only (also in git tag before-phase-0)
-archive/
+
+# Service logs (JSON lines, rotated)
+logs/

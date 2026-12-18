@@ -56,6 +56,9 @@ const SAY = {
     "Bir bakayım… CV'ni okuyorum.",
     "Tamam, CV'n elimde. İnceliyorum…",
   ],
+  progress1: ["Bölümlerini ayırıyorum: eğitim, deneyim, beceriler…", "CV'ni bölümlere ayırıyorum…"],
+  progress2: ["Becerilerini açık ilanlarla karşılaştırıyorum…", "Şimdi ilanlarla eşleştiriyorum…"],
+  progress3: ["Her ilan için puanı hesaplıyorum. Az kaldı!", "Puanlar hesaplanıyor, neredeyse bitti…"],
   pagesOne: [
     "Tek sayfa, tam kıvamında!",
     "Bir sayfa: işe alımcılar buna bayılır.",
@@ -120,48 +123,109 @@ const SAY = {
 
 export type Phrase = keyof typeof SAY;
 
-export function say(key: Phrase, random: () => number = Math.random, missing = ""): string {
-  const options = SAY[key];
+const SAY_EN: Record<Phrase, readonly string[]> = {
+  start: ["Reading your CV…", "Let me take a look… reading your CV.", "OK, I have your CV. Looking at it now…"],
+  progress1: ["Splitting it into sections: education, experience, skills…", "Breaking your CV into sections…"],
+  progress2: ["Comparing your skills with the open posts…", "Now matching you with the posts…"],
+  progress3: ["Calculating the score for each post. Almost there!", "Scoring the posts, nearly done…"],
+  pagesOne: ["One page, just right!", "One page: recruiters love that.", "You fit it on one page, great."],
+  pagesTwo: [
+    "Two pages is a bit long. Could it fit on one?",
+    "A little long; one page instead of two could work better.",
+    "Two pages… maybe some older details can go.",
+  ],
+  pagesMany: [
+    "That's quite long! Shall we shorten it?",
+    "This CV runs over several pages. Bring the strongest parts forward and cut the rest.",
+    "It's a long CV. Readers decide in the first half minute, so let's shorten it.",
+  ],
+  wordsShort: [
+    "A bit short; there's room to say more about yourself.",
+    "You kept it very short. Adding projects or results could raise your score.",
+    "Short and sweet, but a little too short. You can tell more.",
+  ],
+  wordsIdeal: ["The length is ideal.", "The word count is just right.", "Not too long, not too short. Nice."],
+  wordsLong: [
+    "A bit crowded; you could shorten some sentences.",
+    "There's a lot of text; the important parts may get lost.",
+    "It's long; bullet points would make it easier to read.",
+  ],
+  missing: [
+    "Something seems missing: I couldn't see a {missing} section.",
+    "There seems to be no {missing} section. Add one and the ATS will know you better.",
+    "Hmm, I couldn't find your {missing}. How about adding it?",
+  ],
+  numbersYes: [
+    "You described your results with numbers, very good!",
+    "Measurable results: both the ATS and the recruiter like that.",
+    "The numbers speak for you, great.",
+  ],
+  numbersNo: [
+    "Tip: describe your achievements with numbers (e.g. “made it 20% faster”).",
+    "I saw no numbers. Figures like “50 users” or “3 projects” make a CV stronger.",
+    "Showing results in numbers makes a difference: how many people, what percentage, how fast?",
+  ],
+  contact: [
+    "I couldn't see {missing}. How will a recruiter reach you?",
+    "Careful: {missing} is missing. Without contact details the application is incomplete.",
+    "Don't forget to add {missing}, or they can't reach you.",
+  ],
+  done: [
+    "I found the posts that fit you best, click to see them!",
+    "The posts are ready! I ranked the best fits, click to see.",
+    "Matching is done. Come on, let's look at the posts!",
+  ],
+  listed: [
+    "I ranked the posts for you; applying to the highest scores first makes sense.",
+    "The best fits are at the top. Starting with the high scores is a good idea.",
+    "The ranking is ready. Posts with a green ring are the closest to you.",
+  ],
+};
+
+export function say(key: Phrase, random: () => number = Math.random, missing = "", locale = "tr"): string {
+  const options = locale === "tr" ? SAY[key] : SAY_EN[key];
   return options[Math.floor(random() * options.length) % options.length].replace("{missing}", missing);
 }
 
-function joinTr(items: string[]): string {
+function joinList(items: string[], locale: string): string {
   if (items.length <= 1) return items.join("");
-  return `${items.slice(0, -1).join(", ")} ve ${items[items.length - 1]}`;
+  return `${items.slice(0, -1).join(", ")} ${locale === "tr" ? "ve" : "and"} ${items[items.length - 1]}`;
 }
 
 /** The comments, in the order the bot says them. */
-export function reviewMessages(facts: ResumeFacts, random: () => number = Math.random): BotMessage[] {
+export function reviewMessages(facts: ResumeFacts, random: () => number = Math.random, locale = "tr"): BotMessage[] {
+  const tr = locale === "tr";
   const messages: BotMessage[] = [];
 
   if (facts.pageCount !== null) {
-    if (facts.pageCount <= 1) messages.push({ text: say("pagesOne", random), mood: "happy" });
-    else if (facts.pageCount === 2) messages.push({ text: say("pagesTwo", random), mood: "normal" });
-    else messages.push({ text: say("pagesMany", random), mood: "worried" });
+    if (facts.pageCount <= 1) messages.push({ text: say("pagesOne", random, "", locale), mood: "happy" });
+    else if (facts.pageCount === 2) messages.push({ text: say("pagesTwo", random, "", locale), mood: "normal" });
+    else messages.push({ text: say("pagesMany", random, "", locale), mood: "worried" });
   }
 
-  if (facts.wordCount < 200) messages.push({ text: say("wordsShort", random), mood: "worried" });
-  else if (facts.wordCount <= 800) messages.push({ text: say("wordsIdeal", random), mood: "happy" });
-  else messages.push({ text: say("wordsLong", random), mood: "normal" });
+  if (facts.wordCount < 200) messages.push({ text: say("wordsShort", random, "", locale), mood: "worried" });
+  else if (facts.wordCount <= 800) messages.push({ text: say("wordsIdeal", random, "", locale), mood: "happy" });
+  else messages.push({ text: say("wordsLong", random, "", locale), mood: "normal" });
 
   const sections = [
-    !facts.hasEducation && "eğitim",
-    !facts.hasExperienceOrProjects && "deneyim ya da proje",
-    !facts.hasSkills && "beceriler",
+    !facts.hasEducation && (tr ? "eğitim" : "education"),
+    !facts.hasExperienceOrProjects && (tr ? "deneyim ya da proje" : "experience or projects"),
+    !facts.hasSkills && (tr ? "beceriler" : "skills"),
   ].filter(Boolean) as string[];
-  if (sections.length) messages.push({ text: say("missing", random, joinTr(sections)), mood: "worried" });
+  if (sections.length) messages.push({ text: say("missing", random, joinList(sections, locale), locale), mood: "worried" });
 
   messages.push(
     facts.hasNumbers
-      ? { text: say("numbersYes", random), mood: "happy" }
-      : { text: say("numbersNo", random), mood: "normal" },
+      ? { text: say("numbersYes", random, "", locale), mood: "happy" }
+      : { text: say("numbersNo", random, "", locale), mood: "normal" },
   );
 
-  const contact = [!facts.hasEmail && "e-posta adresini", !facts.hasPhone && "telefon numaranı"].filter(
-    Boolean,
-  ) as string[];
+  const contact = [
+    !facts.hasEmail && (tr ? "e-posta adresini" : "your email address"),
+    !facts.hasPhone && (tr ? "telefon numaranı" : "your phone number"),
+  ].filter(Boolean) as string[];
   if (contact.length) {
-    const text = say("contact", random, joinTr(contact));
+    const text = say("contact", random, joinList(contact, locale), locale);
     messages.push({ text: text.charAt(0).toUpperCase() + text.slice(1), mood: "worried" });
   }
   return messages;

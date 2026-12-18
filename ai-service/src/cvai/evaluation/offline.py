@@ -33,6 +33,23 @@ def ats_validity() -> dict[str, Any]:
     for key, value in (("language", "en"), ("language", "tr")):
         chosen = [r for r in rows if r[key] == value]
         subsets[f"{key}={value}"] = stats.spearman([r["score"] for r in chosen], [r["design_fit"] for r in chosen])
+    # Generalisation (plan 6): the weights were set on software postings only;
+    # every other sector is unseen.
+    generalisation = {}
+    for name, keep in (("seen=software", lambda r: r["sector"] == "software"),
+                       ("unseen=other_sectors", lambda r: r["sector"] != "software")):
+        chosen = [(r, h) for r, h in zip(rows, human, strict=True) if keep(r)]
+        generalisation[name] = {
+            "pairs": len(chosen),
+            "sectors": sorted({r["sector"] for r, _ in chosen}),
+            "vs_design_fit": stats.spearman([r["score"] for r, _ in chosen], [r["design_fit"] for r, _ in chosen]),
+            "vs_human_mean": stats.spearman(
+                [r["score"] for r, h in chosen if h is not None], [h for _, h in chosen if h is not None]
+            ),
+        }
+    # A rater column nobody filled in is not a rater.
+    used = [i for i in range(3) if any(row[i] is not None for row in raters)]
+    raters_used = [[row[i] for i in used] for row in raters]
     labelled = sum(1 for h in human if h is not None)
     return {
         "measure": "ats_validity",
@@ -45,9 +62,11 @@ def ats_validity() -> dict[str, Any]:
         "vs_design_fit": stats.spearman([r["score"] for r in rows], [r["design_fit"] for r in rows]),
         "vs_human_mean": stats.spearman([r["score"] for r in rows], human),
         "subsets_vs_design_fit": subsets,
+        "generalisation": generalisation,
         "score_by_design_fit": by_fit,
         "rater_agreement": {
-            "icc_2_1": stats.icc(raters),
+            "raters": len(used),
+            "icc_2_1": stats.icc(raters_used),
             "kappa_quadratic_1_2": stats.cohen_kappa([r[0] for r in raters], [r[1] for r in raters], weights="quadratic"),
             "kappa_quadratic_1_3": stats.cohen_kappa([r[0] for r in raters], [r[2] for r in raters], weights="quadratic"),
             "kappa_quadratic_2_3": stats.cohen_kappa([r[1] for r in raters], [r[2] for r in raters], weights="quadratic"),

@@ -1,6 +1,7 @@
 {
  "measure": "fairness",
- "scoring_version": "match-v2",
+ "status": "ok",
+ "scoring_version": "match-v3",
  "resumes": 20,
  "postings": 30,
  "comparisons": 6600,

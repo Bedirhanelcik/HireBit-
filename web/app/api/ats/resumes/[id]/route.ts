@@ -34,11 +34,11 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   const supabase = await createClient();
   const { data } = await supabase
     .from("resumes")
-    .select("id, title, resume_versions!resumes_current_version_fk(extracted_text)")
+    .select("id, title, resume_versions!resumes_current_version_fk(extracted_text, structured)")
     .eq("id", id)
     .eq("user_id", user.id)
     .maybeSingle();
   if (!data) return fail(404, "not_found", "Bu CV bulunamadı.");
-  const version = data.resume_versions as unknown as { extracted_text: string } | null;
-  return NextResponse.json({ ok: true, title: data.title, text: version?.extracted_text ?? "" });
+  const version = data.resume_versions as unknown as { extracted_text: string; structured: unknown } | null;
+  return NextResponse.json({ ok: true, title: data.title, text: version?.extracted_text ?? "", structured: version?.structured ?? null });
 }

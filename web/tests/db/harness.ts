@@ -52,6 +52,8 @@ export const SCHEMA_TABLES = [
   "prompt_versions",
   "conversations",
   "messages",
+  "run_quality",
+  "ops_reports",
 ] as const;
 
 export function requireDatabaseUrl(): string {

@@ -9,6 +9,7 @@ import { AnimatePresence, motion } from "motion/react";
 
 import { PixelCard } from "@/components/pixel/pixel-card";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
+import { useT } from "@/lib/i18n/client";
 import { useReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +30,7 @@ export function InputSlot({
   busy?: boolean;
   children: React.ReactNode;
 }) {
+  const t = useT();
   const reduced = useReducedMotion();
   return (
     <PixelCard as="section" frame={locked ? "primary" : "ink"} innerClassName={cn("flex h-full flex-col p-6", locked ? "bg-primary-soft" : "bg-paper")}>
@@ -45,11 +47,11 @@ export function InputSlot({
             <span className="grid size-16 place-items-center bg-primary text-snow">
               <PixelIcon name="lock" size={36} />
             </span>
-            <p className="font-pixel text-2xl">Tamamlandı ✓</p>
+            <p className="font-pixel text-2xl">{t("slot.done")}</p>
             <p className="font-bold">{lockedTitle}</p>
             {lockedDetail}
             <button type="button" onClick={onUnlock} className="mt-2 text-sm underline underline-offset-4">
-              Değiştir
+              {t("slot.change")}
             </button>
           </motion.div>
         ) : (
@@ -102,12 +104,13 @@ export function FilePick({
   onFile: (file: File | null) => void;
   hint: string;
 }) {
+  const t = useT();
   return (
     <label className="grid min-h-36 cursor-pointer place-items-center border-[3px] border-dashed border-ink/50 p-4 text-center hover:border-primary focus-within:border-primary">
       <input type="file" accept={accept} className="sr-only" onChange={(e) => onFile(e.target.files?.[0] ?? null)} />
       <span className="flex flex-col items-center gap-2">
         <PixelIcon name="upload" size={32} />
-        <span className="font-pixel">{file ? file.name : "Dosya seç"}</span>
+        <span className="font-pixel">{file ? file.name : t("slot.pick")}</span>
         <span className="text-sm text-muted">{hint}</span>
       </span>
     </label>

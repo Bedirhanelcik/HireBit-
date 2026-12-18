@@ -9,7 +9,16 @@ from __future__ import annotations
 from cvai.capabilities import Agent, Capability
 from cvai.contracts.interview import AnswerKind, ConfirmedCompetency, InterviewAnswer
 from cvai.contracts.job import StructuredJob
-from cvai.contracts.writing import CriticIssue, DraftResume, Fact
+from cvai.contracts.writing import (
+    CriticIssue,
+    DraftEducation,
+    DraftExperience,
+    DraftProject,
+    DraftResume,
+    Fact,
+    SourcedLine,
+    SourcedSkill,
+)
 from cvai.observability import RunRecorder, optional_step
 from cvai.prompts import load_prompt
 from cvai.provider.gemini import AIProvider, UsageLedger
@@ -102,6 +111,30 @@ def facts_from_interview(
     return found.facts
 
 
+def draft_from_resume(resume: StructuredResume) -> DraftResume:
+    """The uploaded resume as it stands, in the Writer's shape: the "before"
+    for the writing score. Nothing cites a source; nothing needs to."""
+    line = SourcedLine
+    return DraftResume(
+        summary=line(text=resume.summary) if resume.summary else None,
+        experience=[
+            DraftExperience(
+                title=e.title, company=e.company, start_date=e.start_date, end_date=e.end_date,
+                bullets=[line(text=b) for b in e.bullets],
+            )
+            for e in resume.experience
+        ],
+        education=[DraftEducation(**e.model_dump(exclude={"grade"})) for e in resume.education],
+        projects=[
+            DraftProject(name=p.name, bullets=[line(text=b) for b in (p.bullets or ([p.description] if p.description else []))])
+            for p in resume.projects
+        ],
+        skills=[SourcedSkill(name=s.name) for s in resume.skills],
+        certifications=[line(text=c.name) for c in resume.certifications if c.name],
+        languages=[line(text=lang) for lang in resume.languages],
+    )
+
+
 def draft_to_resume(draft: DraftResume, contact: ContactInfo) -> StructuredResume:
     """The written resume in the shape the scorers read."""
     return StructuredResume(
@@ -181,6 +214,7 @@ class WriterAgent:
         request: str = "",
         remembered: str = "",
         examples: str = "",
+        lessons: str = "",
         language: str = "Turkish",
         previous: DraftResume | None = None,
         issues: list[CriticIssue] | None = None,
@@ -202,6 +236,9 @@ class WriterAgent:
             prompt.append(f"Remembered about the user (preferences, not facts):\n{remembered}")
         if examples:
             prompt.append(f"Earlier resumes for similar postings, and what came of them:\n{examples}")
+        if lessons:
+            # Learned from those runs by code: the writing checks they missed.
+            prompt.append(f"Lessons from earlier runs (checks they missed; get these right):\n{lessons}")
         if previous is not None and issues:
             system.append(load_prompt("writer", "revise"))
             prompt.append(f"Your previous resume:\n{previous.model_dump_json(exclude_none=True)}")

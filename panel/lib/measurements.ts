@@ -32,7 +32,9 @@ const MEASURES: { id: string; title: string }[] = [
   { id: "memory", title: "Bellek kesinliği ve duyarlılığı" },
   { id: "returning", title: "Geri dönen kullanıcı (bellek açık/kapalı)" },
   { id: "writer", title: "Writer: prompt, critic ve epizodik bellek" },
+  { id: "models", title: "LLM karşılaştırması (iki ücretsiz model)" },
   { id: "traces", title: "İş birliği izi, süre ve maliyet" },
+  { id: "ops", title: "Log analiz ajanı ve kendini onarma" },
 ];
 
 export const MEASURE_IDS = MEASURES.map((m) => m.id);
@@ -86,6 +88,11 @@ function rowsFor(id: string, r: Json): MeasureRow[] {
           value: human?.status === "ok" ? `${fixed(human.rho)} (n=${human.n})` : "Etiket bekleniyor",
         },
         { label: "Etiketli çift", value: String(r.labelled_pairs ?? 0) },
+        { label: "Puanlayıcılar arası ICC(2,1)", value: fixed(obj(r.rater_agreement)?.icc_2_1) },
+        {
+          label: "Görülmemiş sektörlerde ρ (insan)",
+          value: fixed(obj(obj(obj(r.generalisation)?.["unseen=other_sectors"])?.vs_human_mean)?.rho),
+        },
       ];
     }
     case "fairness":
@@ -121,6 +128,11 @@ function rowsFor(id: string, r: Json): MeasureRow[] {
         { label: "Kaynak gösterilen cevap", value: pct(r.cited_rate) },
         { label: "Beklenen kaynağı gösteren", value: pct(r.expected_source_cited_rate) },
         { label: "Soru", value: `${r.answered ?? 0}/${r.questions ?? "—"}` },
+        {
+          label: "Beklenen kaynak, istem v1",
+          value: pct(obj(obj(r.by_version)?.v1)?.expected_source_cited_rate),
+        },
+        { label: "Kapı v1→v2 p (Wilcoxon)", value: fixed(obj(r.prompt_gate_v1_vs_v2)?.p_value) },
       ];
     case "memory":
       return [
@@ -139,19 +151,31 @@ function rowsFor(id: string, r: Json): MeasureRow[] {
       ];
     }
     case "writer": {
-      const gain = obj(r.match_gain) ?? {};
-      const gate = obj(r.prompt_gate_v1_vs_v2);
+      const writing = obj(r.writing_after) ?? {};
+      const gate = obj(r.prompt_gate_v1_vs_v3);
       const episodes = obj(r.episodes_off_vs_on);
       const hall = obj(r.hallucination);
+      const pressure = obj(hall?.pressure);
       return [
-        { label: "Puan artışı v1", value: meanStd(gain.v1) },
-        { label: "Puan artışı v2", value: meanStd(gain.v2) },
-        { label: "Puan artışı v1 + epizodik", value: meanStd(gain["v1+episodes"]) },
-        { label: "Kapı v1→v2 p", value: fixed(gate?.p_value) },
+        { label: "Yazım kalitesi, prompt v1", value: meanStd(writing.v1) },
+        { label: "Yazım kalitesi, prompt v3", value: meanStd(writing.v3) },
+        { label: "Yazım kalitesi, v3 + epizodik", value: meanStd(writing["v3+episodes"]) },
+        { label: "Kapı v1→v3 p (Wilcoxon)", value: fixed(gate?.p_value) },
         { label: "Epizodik kapalı→açık p", value: fixed(episodes?.p_value) },
-        { label: "Kaynaksız iddia, critic kapalı", value: pct(obj(hall?.critic_off)?.unsupported_rate) },
-        { label: "Kaynaksız iddia, critic açık", value: pct(obj(hall?.critic_on)?.unsupported_rate) },
+        { label: "Baskılı istek: olmayan beceri, critic kapalı", value: pct(obj(pressure?.critic_off)?.lacking_skill_rate) },
+        { label: "Baskılı istek: olmayan beceri, critic açık", value: pct(obj(pressure?.critic_on)?.lacking_skill_rate) },
       ];
+    }
+    case "models": {
+      const models = obj(r.models) ?? {};
+      return Object.entries(models).flatMap(([name, value]) => {
+        const m = obj(value);
+        return [
+          { label: `${name}: doğruluk`, value: pct(m?.accuracy) },
+          { label: `${name}: şema hatası`, value: pct(m?.schema_failure_rate) },
+          { label: `${name}: gecikme (ms)`, value: meanStd(m?.latency_ms) },
+        ];
+      });
     }
     case "traces":
       return [
@@ -161,6 +185,22 @@ function rowsFor(id: string, r: Json): MeasureRow[] {
         { label: "Süre (sn)", value: meanStd(r.seconds_per_run) },
         { label: "Maliyet", value: `${r.cost_try ?? "—"} TL` },
       ];
+    case "ops": {
+      const fi = obj(r.fault_injection);
+      const repair = obj(r.self_repair);
+      const recall = obj(fi?.mean_recall);
+      const quota = obj(repair?.quota_on_primary);
+      const offline = obj(repair?.offline);
+      const attempts = (o: Json | null, key: string) => fixed(obj(o?.[key])?.attempts_per_call, 2);
+      const wait = (o: Json | null, key: string) => `${num(obj(o?.[key])?.backoff_seconds) ?? "—"} sn`;
+      return [
+        { label: "Hata bulma (düşük / orta / yüksek)", value: `${pct(recall?.low)} / ${pct(recall?.mid)} / ${pct(recall?.high)}` },
+        { label: "Kök neden doğruluğu", value: pct(fi?.root_cause_accuracy_high) },
+        { label: "Sağlıklıda yanlış alarm", value: pct(fi?.healthy_false_alarm_rate) },
+        { label: "Kota: çağrı başına deneme", value: `${attempts(quota, "without_breaker")} → ${attempts(quota, "with_breaker")}` },
+        { label: "İnternet yok: bekleme", value: `${wait(offline, "without_fail_fast")} → ${wait(offline, "with_fail_fast")}` },
+      ];
+    }
     default:
       return [];
   }

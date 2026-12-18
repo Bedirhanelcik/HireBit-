@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from cvai.agents.resume import analyze_resume
 from cvai.api.auth import require_service_token
+from cvai.api.limits import require_ai_allowance
 from cvai.observability import RunRecorder
 from cvai.provider.gemini import UsageLedger
 from cvai.resume.extraction import MAX_BYTES, ExtractionError, extract_document
@@ -125,6 +126,7 @@ async def analyze(
     payload: AnalyzeRequest,
     request: Request,
     _: None = Depends(require_service_token),
+    __: None = Depends(require_ai_allowance),
 ) -> AnalyzeResponse:
     """Extract (if needed), classify, parse, score and explain.
 

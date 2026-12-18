@@ -20,6 +20,14 @@ from functools import lru_cache
 from pathlib import Path
 
 DEFAULT_VERSION = "v1"
+#: Agents whose starting version is not v1, each promoted by the learning gate
+#: (one-sided paired Wilcoxon, p < 0.05) on `eval/results/`: writer v3 beat v1
+#: on the writing score, 43.6 → 91.0 over 20 pairs, p = 4e-5 (`writer.json`);
+#: knowledge v2 beat v1 on citing the expected guide, 0.60 → 0.95 over 20
+#: questions, p = 0.004 (`citations.json`).
+#: Older versions stay for comparison; a version promoted later through
+#: `cvai.learning.gate` at run time still takes precedence.
+DEFAULT_VERSIONS: dict[str, str] = {"writer": "v3", "knowledge": "v2"}
 
 _ROOT = Path(__file__).parent
 _SECTION_RE = re.compile(r"^<!-- section: ([a-z_]+) -->$", re.MULTILINE)
@@ -35,7 +43,7 @@ _override: ContextVar[dict[str, str]] = ContextVar("prompt_versions", default={}
 
 
 def active_version(agent: str) -> str:
-    return _override.get().get(agent) or _active.get(agent, DEFAULT_VERSION)
+    return _override.get().get(agent) or _active.get(agent, DEFAULT_VERSIONS.get(agent, DEFAULT_VERSION))
 
 
 def set_active(versions: dict[str, str]) -> None:

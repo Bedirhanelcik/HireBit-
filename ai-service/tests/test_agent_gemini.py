@@ -214,7 +214,7 @@ def test_adapter_satisfies_the_agent_llm_surface():
 
 
 def test_default_model_is_a_free_tier_gemini_model():
-    assert AgentSettings(gemini_api_key=None).gemini_agent_model == "gemini-2.5-flash"
+    assert AgentSettings(gemini_api_key=None).gemini_agent_model == "gemini-3.5-flash-lite"
 
 
 def test_from_env_raises_a_clear_error_without_a_key():
@@ -369,3 +369,22 @@ def test_retries_are_bounded(monkeypatch):
 
     assert llm.retry_count == 2
     assert len(slept) == 2
+
+
+class _DailyQuotaError(_RateLimitError):
+    def __str__(self) -> str:
+        return "429 RESOURCE_EXHAUSTED quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+
+
+def test_spent_daily_quota_moves_to_the_fallback_model_without_waiting(monkeypatch):
+    monkeypatch.setattr("cvai.knowledge.agent.gemini.genai_errors.APIError", _RateLimitError)
+    llm, slept = _flaky_llm(
+        [_DailyQuotaError(429)],
+        [_FakeResponse(RetrievalDecisionOut(needs_retrieval=True))],
+        fallback_models=("gemini-fallback",),
+    )
+
+    assert llm.needs_retrieval("Soru?").needs_retrieval is True
+    assert llm.model == "gemini-fallback"
+    assert slept == []
+    assert llm._client.models.calls[0]["model"] == "gemini-fallback"

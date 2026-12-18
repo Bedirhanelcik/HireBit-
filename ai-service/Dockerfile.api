@@ -1,3 +1,4 @@
+# HireBit AI service: master agent, specialists, retrieval (mounted at /rag), MCP tools.
 # Agent + RAG servisi. Render/Railway benzeri bir platformda veya
 # docker-compose ile calisir. Sirlar imaja girmez: her sey ortam degiskeniyle
 # verilir, .env .dockerignore tarafindan dislanir.
@@ -20,11 +21,15 @@ COPY src ./src
 # imajina girmez.
 RUN uv sync --frozen --no-dev
 
-# Kalici dizin: platformda buraya bir volume baglanir ve CHROMA_PERSIST_DIR
-# bunu gosterir (orn. CHROMA_PERSIST_DIR=/data/chroma). Volume baglanmazsa da
-# dizin var oldugu icin uygulama acilabilir.
-RUN mkdir -p /data/chroma
-VOLUME ["/data"]
+# The Knowledge agent's index ships inside the image (44 chunks of our own
+# guides in corpus/, no personal data). A free host has no lasting disk, so
+# rebuilding it on every wake-up would spend embedding quota each time.
+# Rebuild after changing corpus/: scripts/build_corpus.py, then copy
+# data/chroma to index/chroma.
+COPY index/chroma ./data/chroma
+# The 30 simulated postings the service reads when the database has none.
+COPY data/demo_jobs.json ./data/demo_jobs.json
+RUN mkdir -p logs data/uploads data/cache
 
 EXPOSE 8000
 
@@ -32,6 +37,6 @@ EXPOSE 8000
 # Shell formu kasitli: ${PORT} genislemesi icin gerekli.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD python -c "import os,urllib.request; \
-urllib.request.urlopen(f\"http://127.0.0.1:{os.environ.get('PORT','8000')}/health\").read()"
+urllib.request.urlopen(f\"http://127.0.0.1:{os.environ.get('PORT','8000')}/v1/health\").read()"
 
-CMD uvicorn cvai.knowledge.api.main:app --host 0.0.0.0 --port ${PORT:-8000}
+CMD uvicorn cvai.api.main:app --host 0.0.0.0 --port ${PORT:-8000}

@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { PixelDialog } from "@/components/ats/pixel-dialog";
 import { Mascot, type Mood } from "@/components/pixel/mascot";
 import { PixelCard } from "@/components/pixel/pixel-card";
+import { useT } from "@/lib/i18n/client";
 import { useReducedMotion } from "@/lib/motion";
 import { playSound } from "@/lib/sound/sound-manager";
 
@@ -82,7 +83,7 @@ export function Chatbot({
   onClose,
   actions,
   waiting = false,
-  label = "CV.AI asistanı",
+  label,
 }: {
   open: boolean;
   lines: ChatLine[];
@@ -93,13 +94,14 @@ export function Chatbot({
   waiting?: boolean;
   label?: string;
 }) {
+  const t = useT();
   const reduced = useReducedMotion();
   const { done, typed, typing, skip } = useScript(lines, reduced);
   const finished = done >= lines.length;
   const mood: Mood = (lines[Math.min(done, lines.length - 1)]?.mood ?? "normal") as Mood;
 
   return (
-    <PixelDialog open={open} onClose={onClose} placement="corner" label={label}>
+    <PixelDialog open={open} onClose={onClose} placement="corner" label={label ?? t("bot.title")}>
       <motion.div
         initial={reduced ? { opacity: 0 } : { opacity: 0, y: 80, scale: 0.8 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -107,7 +109,7 @@ export function Chatbot({
         className="flex items-end gap-3"
         onClick={() => !finished && skip()}
       >
-        <div className="shrink-0 rounded-sm bg-paper p-1">
+        <div className="shrink-0 cv-paper rounded-sm bg-snow p-1">
           <Mascot mood={finished && waiting ? "thinking" : mood} size={72} />
         </div>
         <PixelCard frame="glow" className="min-w-0 flex-1" innerClassName="bg-night-2 p-4 text-paper">
@@ -120,7 +122,7 @@ export function Chatbot({
                 {typing ? lines[done].text.slice(0, typed) : <TypingDots />}
               </li>
             ) : waiting ? (
-              <li aria-label="yazıyor">
+              <li aria-label={t("common.typing")}>
                 <TypingDots />
               </li>
             ) : null}
@@ -144,7 +146,7 @@ export function Chatbot({
 
 function TypingDots() {
   return (
-    <span className="inline-flex gap-1.5 py-2" aria-label="yazıyor">
+    <span className="inline-flex gap-1.5 py-2" aria-hidden>
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}

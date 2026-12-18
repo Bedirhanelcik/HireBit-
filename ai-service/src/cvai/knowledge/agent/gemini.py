@@ -62,17 +62,22 @@ class SynthesisOut(BaseModel):
 # bir sorgu anahtar kelime tarafini tamamen kor birakir. Cevap ve kullaniciya
 # gorunen gerekceler ise kullanicinin sectigi dilde uretilir.
 
-_DECIDE_SYSTEM = load_prompt(
-    "knowledge", "decide", corpus_language=CORPUS_LANGUAGE_NAME
-)
+# Read on every call, not at import: the active version can change (the
+# learning gate promotes one, an experiment pins one with `prompts.using`).
+def _decide_system() -> str:
+    return load_prompt("knowledge", "decide", corpus_language=CORPUS_LANGUAGE_NAME)
 
-_ASSESS_SYSTEM = load_prompt(
-    "knowledge", "assess", corpus_language=CORPUS_LANGUAGE_NAME
-)
 
-_SYNTHESIZE_SYSTEM = load_prompt("knowledge", "synthesize")
+def _assess_system() -> str:
+    return load_prompt("knowledge", "assess", corpus_language=CORPUS_LANGUAGE_NAME)
 
-_DIRECT_SYSTEM = load_prompt("knowledge", "direct")
+
+def _synthesize_system() -> str:
+    return load_prompt("knowledge", "synthesize")
+
+
+def _direct_system() -> str:
+    return load_prompt("knowledge", "direct")
 
 
 def _with_language(system: str, pack: LanguagePack) -> str:
@@ -92,13 +97,21 @@ def _format_passages(passages: list[Passage]) -> str:
     return "\n\n".join(lines)
 
 
+THINKING_BUDGET = 1024
+
+
+def _daily_quota_spent(exc: genai_errors.APIError) -> bool:
+    """A 429 for the free tier's requests-per-day limit, not a per-minute one."""
+    return getattr(exc, "code", None) == 429 and "PerDay" in str(exc)
+
+
 class GeminiAgentLLM:
     """AgentLLM'in dort islemini Gemini uzerinden karsilar."""
 
     def __init__(
         self,
         client,
-        model: str = "gemini-2.5-flash",
+        model: str = "gemini-3.5-flash",
         *,
         temperature: float = 0.0,
         max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS,
@@ -106,9 +119,13 @@ class GeminiAgentLLM:
         retry_delay_seconds: float = DEFAULT_RETRY_DELAY_SECONDS,
         sleep=time.sleep,
         language: str = DEFAULT_LANGUAGE,
+        fallback_models: tuple[str, ...] = (),
     ) -> None:
         self._client = client
         self.model = model
+        #: Used in order once a model's free daily quota is spent, like the
+        #: other agents' provider does.
+        self._fallback_models = tuple(m for m in fallback_models if m != model)
         self._pack = get_language_pack(language)
         self._temperature = temperature
         self._max_output_tokens = max_output_tokens
@@ -141,6 +158,7 @@ class GeminiAgentLLM:
             retry_delay_seconds=self._retry_delay_seconds,
             sleep=self._sleep,
             language=language,
+            fallback_models=self._fallback_models,
         )
 
     @classmethod
@@ -154,7 +172,12 @@ class GeminiAgentLLM:
             )
         from google import genai
 
-        return cls(genai.Client(api_key=settings.gemini_api_key), model=settings.gemini_agent_model)
+        fallbacks = tuple(m.strip() for m in settings.cvai_fallback_models.split(",") if m.strip())
+        return cls(
+            genai.Client(api_key=settings.gemini_api_key),
+            model=settings.gemini_agent_model,
+            fallback_models=fallbacks,
+        )
 
     def _is_retryable(self, exc: genai_errors.APIError) -> bool:
         code = getattr(exc, "code", None)
@@ -172,6 +195,12 @@ class GeminiAgentLLM:
                     model=self.model, contents=prompt, config=config
                 )
             except genai_errors.APIError as exc:
+                if _daily_quota_spent(exc) and self._fallback_models:
+                    # Waiting cannot help until tomorrow: move to the next model
+                    # for this and every later call of this agent.
+                    self.model, *rest = self._fallback_models
+                    self._fallback_models = tuple(rest)
+                    return self._call_with_retry(prompt, config)
                 if not self._is_retryable(exc) or attempt == self._max_retries:
                     raise
                 self.retry_count += 1
@@ -183,7 +212,10 @@ class GeminiAgentLLM:
         config_kwargs = {
             "system_instruction": system,
             "temperature": self._temperature,
-            "max_output_tokens": self._max_output_tokens,
+            # Gemini 3.x counts thinking against this limit; a capped thinking
+            # budget on top keeps answers from being cut off mid-JSON.
+            "max_output_tokens": self._max_output_tokens + THINKING_BUDGET,
+            "thinking_config": types.ThinkingConfig(thinking_budget=THINKING_BUDGET),
             # Pydantic semasi verildiginde SDK otomatik fonksiyon cagrisi (AFC)
             # tespiti yapip her istekte uyari basiyor; burada tool cagrisi
             # kullanmadigimiz icin kapatiliyor.
@@ -202,7 +234,7 @@ class GeminiAgentLLM:
 
     def needs_retrieval(self, question: str) -> RetrievalDecision:
         response = self._generate(
-            _with_language(_DECIDE_SYSTEM, self._pack),
+            _with_language(_decide_system(), self._pack),
             f"Question: {question}",
             RetrievalDecisionOut,
         )
@@ -229,7 +261,7 @@ class GeminiAgentLLM:
 
         prompt = f"Question: {question}\n\nPassages:\n{_format_passages(passages)}"
         response = self._generate(
-            _with_language(_ASSESS_SYSTEM, self._pack), prompt, PassageAssessmentOut
+            _with_language(_assess_system(), self._pack), prompt, PassageAssessmentOut
         )
         parsed = getattr(response, "parsed", None)
         if not isinstance(parsed, PassageAssessmentOut):
@@ -251,7 +283,7 @@ class GeminiAgentLLM:
             f"{_format_passages(passages)}"
         )
         response = self._generate(
-            _with_language(_SYNTHESIZE_SYSTEM, self._pack), prompt, SynthesisOut
+            _with_language(_synthesize_system(), self._pack), prompt, SynthesisOut
         )
         parsed = getattr(response, "parsed", None)
         if isinstance(parsed, SynthesisOut):
@@ -263,6 +295,6 @@ class GeminiAgentLLM:
 
     def answer_directly(self, question: str) -> str:
         response = self._generate(
-            _with_language(_DIRECT_SYSTEM, self._pack), f"Question: {question}", None
+            _with_language(_direct_system(), self._pack), f"Question: {question}", None
         )
         return (getattr(response, "text", "") or "").strip()

@@ -1,0 +1,573 @@
+{
+ "measure": "models",
+ "status": "complete",
+ "task": "routing (structured output), 50 labelled requests",
+ "models": {
+  "gemini-3.5-flash-lite": {
+   "answered": 50,
+   "accuracy": 0.94,
+   "accuracy_ci95": [
+    0.86,
+    1.0
+   ],
+   "schema_failure_rate": 0.0,
+   "latency_ms": {
+    "n": 50,
+    "mean": 1536.84,
+    "std": 638.8797,
+    "ci95": [
+     1375.59,
+     1723.1175
+    ]
+   },
+   "tokens_per_call": {
+    "n": 50,
+    "mean": 525.84,
+    "std": 76.6355,
+    "ci95": [
+     505.6795,
+     547.501
+    ]
+   },
+   "rows": [
+    {
+     "id": "r01",
+     "goal": "resume_analysis",
+     "correct": true
+    },
+    {
+     "id": "r02",
+     "goal": "resume_analysis",
+     "correct": true
+    },
+    {
+     "id": "r03",
+     "goal": "resume_analysis",
+     "correct": true
+    },
+    {
+     "id": "r04",
+     "goal": "resume_analysis",
+     "correct": true
+    },
+    {
+     "id": "r05",
+     "goal": "resume_analysis",
+     "correct": true
+    },
+    {
+     "id": "r06",
+     "goal": "job_analysis",
+     "correct": true
+    },
+    {
+     "id": "r07",
+     "goal": "job_analysis",
+     "correct": true
+    },
+    {
+     "id": "r08",
+     "goal": "job_analysis",
+     "correct": true
+    },
+    {
+     "id": "r09",
+     "goal": "job_analysis",
+     "correct": true
+    },
+    {
+     "id": "r10",
+     "goal": "skill_matching",
+     "correct": false
+    },
+    {
+     "id": "r11",
+     "goal": "skill_matching",
+     "correct": true
+    },
+    {
+     "id": "r12",
+     "goal": "skill_matching",
+     "correct": true
+    },
+    {
+     "id": "r13",
+     "goal": "skill_matching",
+     "correct": true
+    },
+    {
+     "id": "r14",
+     "goal": "skill_matching",
+     "correct": false
+    },
+    {
+     "id": "r15",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r16",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r17",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r18",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r19",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r20",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r21",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r22",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r23",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r24",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r25",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r26",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r27",
+     "goal": "career_recommendation",
+     "correct": true
+    },
+    {
+     "id": "r28",
+     "goal": "career_recommendation",
+     "correct": true
+    },
+    {
+     "id": "r29",
+     "goal": "career_recommendation",
+     "correct": true
+    },
+    {
+     "id": "r30",
+     "goal": "career_recommendation",
+     "correct": true
+    },
+    {
+     "id": "r31",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r32",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r33",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r34",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r35",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r36",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r37",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r38",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r39",
+     "goal": "competency_interview",
+     "correct": true
+    },
+    {
+     "id": "r40",
+     "goal": "competency_interview",
+     "correct": true
+    },
+    {
+     "id": "r41",
+     "goal": "competency_interview",
+     "correct": false
+    },
+    {
+     "id": "r42",
+     "goal": "resume_creation",
+     "correct": true
+    },
+    {
+     "id": "r43",
+     "goal": "resume_creation",
+     "correct": true
+    },
+    {
+     "id": "r44",
+     "goal": "resume_creation",
+     "correct": true
+    },
+    {
+     "id": "r45",
+     "goal": "none",
+     "correct": true
+    },
+    {
+     "id": "r46",
+     "goal": "none",
+     "correct": true
+    },
+    {
+     "id": "r47",
+     "goal": "none",
+     "correct": true
+    },
+    {
+     "id": "r48",
+     "goal": "none",
+     "correct": true
+    },
+    {
+     "id": "r49",
+     "goal": "none",
+     "correct": true
+    },
+    {
+     "id": "r50",
+     "goal": "none",
+     "correct": true
+    }
+   ]
+  },
+  "gemini-3.1-flash-lite": {
+   "answered": 50,
+   "accuracy": 0.92,
+   "accuracy_ci95": [
+    0.84,
+    0.98
+   ],
+   "schema_failure_rate": 0.0,
+   "latency_ms": {
+    "n": 50,
+    "mean": 2299.92,
+    "std": 3386.1997,
+    "ci95": [
+     1686.909,
+     3310.475
+    ]
+   },
+   "tokens_per_call": {
+    "n": 50,
+    "mean": 535.8,
+    "std": 79.2792,
+    "ci95": [
+     514.8995,
+     557.443
+    ]
+   },
+   "rows": [
+    {
+     "id": "r01",
+     "goal": "resume_analysis",
+     "correct": true
+    },
+    {
+     "id": "r02",
+     "goal": "resume_analysis",
+     "correct": true
+    },
+    {
+     "id": "r03",
+     "goal": "resume_analysis",
+     "correct": true
+    },
+    {
+     "id": "r04",
+     "goal": "resume_analysis",
+     "correct": true
+    },
+    {
+     "id": "r05",
+     "goal": "resume_analysis",
+     "correct": true
+    },
+    {
+     "id": "r06",
+     "goal": "job_analysis",
+     "correct": true
+    },
+    {
+     "id": "r07",
+     "goal": "job_analysis",
+     "correct": true
+    },
+    {
+     "id": "r08",
+     "goal": "job_analysis",
+     "correct": true
+    },
+    {
+     "id": "r09",
+     "goal": "job_analysis",
+     "correct": true
+    },
+    {
+     "id": "r10",
+     "goal": "skill_matching",
+     "correct": false
+    },
+    {
+     "id": "r11",
+     "goal": "skill_matching",
+     "correct": true
+    },
+    {
+     "id": "r12",
+     "goal": "skill_matching",
+     "correct": true
+    },
+    {
+     "id": "r13",
+     "goal": "skill_matching",
+     "correct": false
+    },
+    {
+     "id": "r14",
+     "goal": "skill_matching",
+     "correct": false
+    },
+    {
+     "id": "r15",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r16",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r17",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r18",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r19",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r20",
+     "goal": "resume_optimization",
+     "correct": true
+    },
+    {
+     "id": "r21",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r22",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r23",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r24",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r25",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r26",
+     "goal": "job_search",
+     "correct": true
+    },
+    {
+     "id": "r27",
+     "goal": "career_recommendation",
+     "correct": true
+    },
+    {
+     "id": "r28",
+     "goal": "career_recommendation",
+     "correct": true
+    },
+    {
+     "id": "r29",
+     "goal": "career_recommendation",
+     "correct": true
+    },
+    {
+     "id": "r30",
+     "goal": "career_recommendation",
+     "correct": true
+    },
+    {
+     "id": "r31",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r32",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r33",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r34",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r35",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r36",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r37",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r38",
+     "goal": "rag_search",
+     "correct": true
+    },
+    {
+     "id": "r39",
+     "goal": "competency_interview",
+     "correct": true
+    },
+    {
+     "id": "r40",
+     "goal": "competency_interview",
+     "correct": true
+    },
+    {
+     "id": "r41",
+     "goal": "competency_interview",
+     "correct": false
+    },
+    {
+     "id": "r42",
+     "goal": "resume_creation",
+     "correct": true
+    },
+    {
+     "id": "r43",
+     "goal": "resume_creation",
+     "correct": true
+    },
+    {
+     "id": "r44",
+     "goal": "resume_creation",
+     "correct": true
+    },
+    {
+     "id": "r45",
+     "goal": "none",
+     "correct": true
+    },
+    {
+     "id": "r46",
+     "goal": "none",
+     "correct": true
+    },
+    {
+     "id": "r47",
+     "goal": "none",
+     "correct": true
+    },
+    {
+     "id": "r48",
+     "goal": "none",
+     "correct": true
+    },
+    {
+     "id": "r49",
+     "goal": "none",
+     "correct": true
+    },
+    {
+     "id": "r50",
+     "goal": "none",
+     "correct": true
+    }
+   ]
+  }
+ },
+ "paired": {
+  "requests": 50,
+  "discordant": {
+   "gemini-3.5-flash-lite_only": 1,
+   "gemini-3.1-flash-lite_only": 0
+  },
+  "mcnemar_p": 1.0
+ }
+}

@@ -1,7 +1,8 @@
 "use client";
 
 /**
- * Game-like drop zone (skill section 8): breathes while waiting, turns purple
+ * Game-like drop zone (skill section 8): its frame breathes while waiting
+ * (only the frame moves, so the text never goes soft), turns purple
  * and grows 3% with a whoosh when a file is over it, clicks and bursts into
  * pixels on drop, then locks as done. A wrong type shakes and bonks.
  */
@@ -11,6 +12,8 @@ import { useState } from "react";
 import { useDropzone, type FileRejection } from "react-dropzone";
 
 import { PixelIcon } from "@/components/pixel/pixel-icon";
+import { useT } from "@/lib/i18n/client";
+import type { MessageKey } from "@/lib/i18n/messages";
 import { useReducedMotion } from "@/lib/motion";
 import { MAX_UPLOAD_BYTES } from "@/lib/resume/upload";
 import { playSound } from "@/lib/sound/sound-manager";
@@ -21,11 +24,11 @@ const ACCEPT = {
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
 };
 
-function rejectionMessage(rejections: FileRejection[]): string {
+function rejectionMessage(rejections: FileRejection[]): MessageKey {
   const code = rejections[0]?.errors[0]?.code;
-  if (code === "file-too-large") return "Dosya çok büyük. En fazla 10 MB olabilir.";
-  if (code === "too-many-files") return "Tek seferde bir CV bırakabilirsin.";
-  return "Bu dosya türü olmaz. PDF ya da DOCX bırak.";
+  if (code === "file-too-large") return "drop.tooBig";
+  if (code === "too-many-files") return "drop.tooMany";
+  return "drop.wrongType";
 }
 
 function Burst() {
@@ -57,8 +60,9 @@ export function DropZone({
   onFile: (file: File) => void;
   disabled?: boolean;
 }) {
+  const t = useT();
   const reduced = useReducedMotion();
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<MessageKey | null>(null);
   const [shake, setShake] = useState(0);
   const [burst, setBurst] = useState(0);
 
@@ -88,35 +92,37 @@ export function DropZone({
         key={shake}
         {...getRootProps()}
         role="button"
-        aria-label={locked ? `Yüklendi: ${file?.name}. Değiştirmek için tıkla.` : "CV dosyanı buraya bırak ya da seç"}
+        aria-label={locked ? t("drop.loaded", { name: file?.name ?? "" }) : t("drop.label")}
         className={cn(
           "relative grid min-h-64 cursor-pointer place-items-center border-[3px] border-dashed p-8 text-center transition-[transform,border-color,background-color] duration-200 outline-none focus-visible:outline-3 focus-visible:outline-primary-glow",
-          locked ? "border-solid border-score-high bg-score-high/10" : "border-primary-glow/70 bg-night-2",
+          locked ? "border-solid border-score-high bg-score-high/10" : "border-primary-glow bg-night-2 hover:bg-primary/10",
           isDragActive && "scale-[1.03] border-solid border-primary bg-primary/20",
-          !locked && !isDragActive && !reduced && "animate-breathe",
           shake > 0 && "animate-shake",
         )}
       >
-        <input {...getInputProps()} aria-label="CV dosyası" />
+        {!locked && !isDragActive && !reduced ? (
+          <span aria-hidden className="animate-frame-breathe pointer-events-none absolute -inset-[9px] border-[3px] border-primary-glow" />
+        ) : null}
+        <input {...getInputProps()} aria-label={t("drop.input")} />
         <AnimatePresence>{burst > 0 && !reduced ? <Burst key={burst} /> : null}</AnimatePresence>
         {locked ? (
           <div className="flex flex-col items-center gap-3">
-            <span className="grid size-14 place-items-center bg-score-high text-night">
+            <span className="grid size-14 place-items-center bg-score-high text-coal">
               <PixelIcon name="check" size={36} />
             </span>
-            <p className="font-pixel text-2xl">Tamamlandı</p>
+            <p className="font-pixel text-2xl">{t("drop.done")}</p>
             <p className="max-w-full truncate text-muted-dark">{file?.name}</p>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-3">
             <PixelIcon name="upload" size={56} className="text-primary-glow" />
-            <p className="font-pixel text-2xl">{isDragActive ? "Bırak gitsin!" : "CV'ni buraya sürükle"}</p>
-            <p className="text-muted-dark">ya da tıklayıp seç · PDF veya DOCX · en fazla 10 MB</p>
+            <p className="font-pixel text-3xl">{isDragActive ? t("drop.release") : t("drop.title")}</p>
+            <p className="text-muted-dark">{t("drop.hint")}</p>
           </div>
         )}
       </div>
       <p role="alert" className="mt-3 min-h-6 text-score-low">
-        {error}
+        {error ? t(error) : null}
       </p>
     </div>
   );

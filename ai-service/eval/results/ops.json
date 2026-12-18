@@ -1,0 +1,111 @@
+{
+ "status": "complete",
+ "fault_injection": {
+  "runs_per_window": 30,
+  "seeds": 10,
+  "intensities": {
+   "low": 0.05,
+   "mid": 0.15,
+   "high": 0.4
+  },
+  "recall": {
+   "quota": {
+    "label": "Kota",
+    "low": 1.0,
+    "mid": 1.0,
+    "high": 1.0
+   },
+   "offline": {
+    "label": "İnternet yok",
+    "low": 1.0,
+    "mid": 1.0,
+    "high": 1.0
+   },
+   "provider_down": {
+    "label": "Gemini 5xx",
+    "low": 0.9,
+    "mid": 1.0,
+    "high": 1.0
+   },
+   "invalid_output": {
+    "label": "Şema dışı çıktı",
+    "low": 0.4,
+    "mid": 0.9,
+    "high": 1.0
+   },
+   "slow_agent": {
+    "label": "Yavaş ajan",
+    "low": 0.6,
+    "mid": 1.0,
+    "high": 1.0
+   },
+   "writer_invents": {
+    "label": "Uydurma eğilimi",
+    "low": 0.0,
+    "mid": 0.2,
+    "high": 0.9
+   },
+   "database_down": {
+    "label": "Veritabanı yok",
+    "low": 1.0,
+    "mid": 1.0,
+    "high": 1.0
+   },
+   "misconfigured": {
+    "label": "Hatalı anahtar",
+    "low": 0.7,
+    "mid": 1.0,
+    "high": 1.0
+   },
+   "tool_unavailable": {
+    "label": "MCP aracı",
+    "low": 0.3,
+    "mid": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_recall": {
+   "low": 0.656,
+   "mid": 0.9,
+   "high": 0.989
+  },
+  "root_cause_accuracy_high": 0.922,
+  "healthy_windows": 30,
+  "healthy_false_alarm_rate": 0.133,
+  "faulty_windows_with_unrelated_alarm": 0.081
+ },
+ "self_repair": {
+  "quota_on_primary": {
+   "without_breaker": {
+    "calls": 40,
+    "answered": 40,
+    "attempts_per_call": 2.0,
+    "wasted_attempts": 40,
+    "backoff_seconds": 0
+   },
+   "with_breaker": {
+    "calls": 40,
+    "answered": 40,
+    "attempts_per_call": 1.075,
+    "wasted_attempts": 3,
+    "backoff_seconds": 0
+   }
+  },
+  "offline": {
+   "without_fail_fast": {
+    "calls": 40,
+    "answered": 0,
+    "attempts_per_call": 3.0,
+    "wasted_attempts": 120,
+    "backoff_seconds": 101.3
+   },
+   "with_fail_fast": {
+    "calls": 40,
+    "answered": 0,
+    "attempts_per_call": 0.075,
+    "wasted_attempts": 3,
+    "backoff_seconds": 3.5
+   }
+  }
+ }
+}

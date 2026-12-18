@@ -1,4 +1,4 @@
-# web: CV.AI ana sitesi
+# web: HireBit ana sitesi
 
 Next.js + Supabase. Kurulum ve çalıştırma için kökteki [README](../README.md).
 

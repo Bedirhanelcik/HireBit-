@@ -14,18 +14,19 @@ import { FilePick, InputSlot, Tabs } from "@/components/cv/input-slot";
 import { SaveBar } from "@/components/cv/save-bar";
 import { WrittenReport } from "@/components/cv/written-report";
 import { Mascot } from "@/components/pixel/mascot";
+import { WorkingLine } from "@/components/pixel/working-line";
 import { PixelButton } from "@/components/pixel/pixel-button";
 import { SceneHeader } from "@/components/scene/scene-header";
 import type { SavedResume } from "@/lib/ats/types";
 import { takeHandoff, type Handoff } from "@/lib/cv/handoff";
 import { runCv, type CvRunResult } from "@/lib/cv/run";
+import { translateResume } from "@/lib/cv/translate";
 import type { WrittenResume } from "@/lib/cv/types";
+import { useLocale, useT } from "@/lib/i18n/client";
 import { playSound } from "@/lib/sound/sound-manager";
 
 type JobTab = "text" | "file" | "image";
 type ResumeTab = "saved" | "file" | "text";
-
-const SUGGESTION = "CV'ni inceleyip bu ilana göre en yüksek skoru alacak şekilde hazırlamamı ister misin?";
 
 export function TailorStudio({
   presetJob,
@@ -36,6 +37,9 @@ export function TailorStudio({
   savedResumes: SavedResume[];
   consented: boolean;
 }) {
+  const t = useT();
+  const locale = useLocale();
+  const SUGGESTION = t("tailor.suggestion");
   const [jobTab, setJobTab] = useState<JobTab>("text");
   const [jobText, setJobText] = useState("");
   const [jobFile, setJobFile] = useState<File | null>(null);
@@ -89,7 +93,7 @@ export function TailorStudio({
   function lockResume() {
     if (!(savedPick || resumeFile || resumeText.trim().length > 80)) {
       playSound("bonk");
-      setError("CV'ni seç, yükle ya da en az birkaç satır yapıştır.");
+      setError(t("tailor.needCv"));
       return;
     }
     setError(null);
@@ -114,7 +118,7 @@ export function TailorStudio({
     setBusy(null);
     if (!result.ok || !result.written) {
       playSound("bonk");
-      setError(result.ok ? "CV yazılamadı." : result.message);
+      setError(result.ok ? t("iv.writeFailed") : result.message);
       return;
     }
     playSound("ding");
@@ -122,28 +126,26 @@ export function TailorStudio({
     setWritten(result.written);
   }
 
-  const resumeLabel = handoff?.label ?? savedPick?.title ?? resumeFile?.name ?? "Yapıştırılan CV";
-  const jobLabel = job ? `${job.title}${job.company ? ` · ${job.company}` : ""}` : presetJob ? `${presetJob.title} · ${presetJob.company}` : "İlan";
+  const resumeLabel = handoff?.label ?? savedPick?.title ?? resumeFile?.name ?? t("tailor.pasted");
+  const jobLabel = job ? `${job.title}${job.company ? ` · ${job.company}` : ""}` : presetJob ? `${presetJob.title} · ${presetJob.company}` : t("tailor.job");
 
   return (
     <main id="main" className="bg-grid min-h-dvh">
       <SceneHeader />
       <div className="mx-auto max-w-7xl px-4 pb-32 sm:px-6">
-        <h1 className="text-4xl font-bold sm:text-5xl">İlana göre CV</h1>
-        <p className="mt-2 text-muted">
-          Yalnızca var olan bilgilerin yeniden düzenlenir ve vurgulanır. Deneyim uydurulmaz; eksik beceriler eksik diye gösterilir.
-        </p>
+        <h1 className="text-4xl font-bold sm:text-5xl">{t("tailor.title")}</h1>
+        <p className="mt-2 text-muted">{t("tailor.lead")}</p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <InputSlot
-            title="İlan"
+            title={t("tailor.job")}
             locked={jobLocked}
             lockedTitle={jobLabel}
             lockedDetail={
               job ? (
-                <p className="text-sm text-muted">Aranan: {[...job.required_skills, ...job.preferred_skills].slice(0, 8).join(", ")}</p>
+                <p className="text-sm text-muted">{t("tailor.wanted", { list: [...job.required_skills, ...job.preferred_skills].slice(0, 8).join(", ") })}</p>
               ) : (
-                <p className="text-sm text-muted">Simülasyon ilanı</p>
+                <p className="text-sm text-muted">{t("tailor.simulated")}</p>
               )
             }
             onUnlock={() => {
@@ -154,21 +156,21 @@ export function TailorStudio({
             busy={busy === "job"}
           >
             <Tabs
-              label="İlan nasıl eklensin"
+              label={t("tailor.jobHow")}
               value={jobTab}
               onChange={setJobTab}
               options={[
-                { value: "text", label: "Metin yapıştır" },
-                { value: "image", label: "Ekran görüntüsü" },
-                { value: "file", label: "Dosya" },
+                { value: "text", label: t("tailor.paste") },
+                { value: "image", label: t("tailor.screenshot") },
+                { value: "file", label: t("tailor.file") },
               ]}
             />
             {jobTab === "text" ? (
               <textarea
                 value={jobText}
                 onChange={(e) => setJobText(e.target.value)}
-                aria-label="İlan metni"
-                placeholder="İlanın metnini buraya yapıştır…"
+                aria-label={t("tailor.jobText")}
+                placeholder={t("tailor.jobPlaceholder")}
                 className="min-h-48 flex-1 border-[3px] border-ink bg-field p-3"
               />
             ) : (
@@ -176,14 +178,14 @@ export function TailorStudio({
                 accept={jobTab === "image" ? "image/png,image/jpeg,image/webp" : ".pdf,.docx"}
                 file={jobFile}
                 onFile={setJobFile}
-                hint={jobTab === "image" ? "PNG, JPG veya WEBP" : "PDF veya DOCX"}
+                hint={jobTab === "image" ? t("tailor.imageHint") : t("tailor.docHint")}
               />
             )}
             <PixelButton
               onClick={() => void lockJob()}
               disabled={busy !== null || (jobTab === "text" ? jobText.trim().length < 40 : !jobFile)}
             >
-              {busy === "job" ? "Job Agent okuyor…" : "İlanı ekle"}
+              {busy === "job" ? t("tailor.reading") : t("tailor.addJob")}
             </PixelButton>
           </InputSlot>
 
@@ -198,13 +200,13 @@ export function TailorStudio({
             }}
           >
             <Tabs
-              label="CV nasıl eklensin"
+              label={t("tailor.cvHow")}
               value={resumeTab}
               onChange={setResumeTab}
               options={[
-                ...(savedResumes.length ? [{ value: "saved" as const, label: "Kayıtlı CV" }] : []),
-                { value: "file", label: "Dosya yükle" },
-                { value: "text", label: "Yaz / yapıştır" },
+                ...(savedResumes.length ? [{ value: "saved" as const, label: t("tailor.saved") }] : []),
+                { value: "file", label: t("tailor.upload") },
+                { value: "text", label: t("tailor.write") },
               ]}
             />
             {resumeTab === "saved" ? (
@@ -218,23 +220,23 @@ export function TailorStudio({
                       className="w-full border-[3px] border-ink p-3 text-left aria-pressed:bg-primary-soft"
                     >
                       <span className="font-bold">{resume.title}</span>
-                      <span className="ml-2 text-sm text-muted">{new Date(resume.createdAt).toLocaleDateString("tr-TR")}</span>
+                      <span className="ml-2 text-sm text-muted">{new Date(resume.createdAt).toLocaleDateString(locale === "tr" ? "tr-TR" : "en-GB")}</span>
                     </button>
                   </li>
                 ))}
               </ul>
             ) : resumeTab === "file" ? (
-              <FilePick accept=".pdf,.docx" file={resumeFile} onFile={setResumeFile} hint="PDF veya DOCX, en fazla 10 MB" />
+              <FilePick accept=".pdf,.docx,image/png,image/jpeg,image/webp" file={resumeFile} onFile={setResumeFile} hint={t("tailor.cvHint")} />
             ) : (
               <textarea
                 value={resumeText}
                 onChange={(e) => setResumeText(e.target.value)}
-                aria-label="CV metni"
-                placeholder="CV'ni buraya yapıştır ya da yaz…"
+                aria-label={t("tailor.cvText")}
+                placeholder={t("tailor.cvPlaceholder")}
                 className="min-h-48 flex-1 border-[3px] border-ink bg-field p-3"
               />
             )}
-            <PixelButton onClick={lockResume}>CV&apos;yi ekle</PixelButton>
+            <PixelButton onClick={lockResume}>{t("tailor.addCv")}</PixelButton>
           </InputSlot>
         </div>
 
@@ -251,7 +253,7 @@ export function TailorStudio({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 28 }}
-              aria-label="İstek"
+              aria-label={t("tailor.request")}
               className="mt-8 border-[3px] border-ink bg-paper p-6"
             >
               <div className="flex items-start gap-4">
@@ -264,7 +266,11 @@ export function TailorStudio({
                     className="max-w-full"
                     faceClassName="whitespace-normal text-left"
                   >
-                    {busy === "write" ? "Writer yazıyor, Critic kontrol ediyor…" : SUGGESTION}
+                    {busy === "write" ? (
+                      <WorkingLine lines={[t("wait.write.1"), t("wait.write.3"), t("wait.write.4"), t("wait.write.5"), t("wait.write.6")]} />
+                    ) : (
+                      SUGGESTION
+                    )}
                   </PixelButton>
                   <form
                     className="flex flex-col gap-3 sm:flex-row"
@@ -276,12 +282,12 @@ export function TailorStudio({
                     <input
                       value={prompt}
                       onChange={(e) => setPrompt(e.target.value)}
-                      aria-label="Kendi isteğin"
-                      placeholder="ya da kendi isteğini yaz: “projelerimi öne çıkar”"
+                      aria-label={t("tailor.own")}
+                      placeholder={t("tailor.ownPlaceholder")}
                       className="flex-1 border-[3px] border-ink bg-field px-3 py-2"
                     />
                     <PixelButton type="submit" variant="secondary" disabled={busy !== null || !prompt.trim()}>
-                      Gönder
+                      {t("common.send")}
                     </PixelButton>
                   </form>
                 </div>
@@ -291,7 +297,7 @@ export function TailorStudio({
         </AnimatePresence>
 
         {written ? (
-          <section aria-label="Sonuç" className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+          <section aria-label={t("tailor.result")} className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
             <div className="space-y-6">
               <WrittenReport written={written} />
               <SaveBar
@@ -300,6 +306,7 @@ export function TailorStudio({
                 source="tailored"
                 targetJobId={jobId}
                 askConsent={!consented}
+                look={look}
               />
               <form
                 className="flex flex-col gap-3 sm:flex-row"
@@ -311,16 +318,30 @@ export function TailorStudio({
                 <input
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
-                  aria-label="Bir değişiklik daha iste"
-                  placeholder="Bir değişiklik daha iste…"
+                  aria-label={t("tailor.again")}
+                  placeholder={t("tailor.againPlaceholder")}
                   className="flex-1 border-[3px] border-ink bg-field px-3 py-2"
                 />
                 <PixelButton type="submit" variant="secondary" disabled={busy !== null || !prompt.trim()}>
-                  {busy === "write" ? "Yazılıyor…" : "Tekrar yaz"}
+                  {busy === "write" ? t("tailor.writingShort") : t("tailor.rewrite")}
                 </PixelButton>
               </form>
             </div>
-            <CvDesigner draft={written.resume} contact={written.contact} highlight look={look} onLook={setLook} />
+            <CvDesigner
+              draft={written.resume}
+              contact={written.contact}
+              highlight
+              look={look}
+              onLook={setLook}
+            onTranslate={async (language) => {
+              if (!written) return "";
+              const result = await translateResume(written, written.contact, language, threadId);
+              if (!result.ok) return result.message;
+              setThreadId(result.threadId);
+              setWritten(result.written);
+              return null;
+            }}
+            />
           </section>
         ) : null}
       </div>

@@ -153,3 +153,14 @@ def rate(hits: int, total: int) -> float | None:
 
 def is_number(value: Any) -> bool:
     return isinstance(value, int | float) and not (isinstance(value, float) and math.isnan(value))
+
+
+def mcnemar(only_a: int, only_b: int) -> float | None:
+    """Exact two-sided McNemar test on the discordant pairs of two paired
+    binary outcomes (one model right, the other wrong)."""
+    n = only_a + only_b
+    if n == 0:
+        return None
+    from scipy.stats import binomtest
+
+    return round(float(binomtest(min(only_a, only_b), n, 0.5).pvalue), 6)

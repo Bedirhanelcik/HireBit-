@@ -17,16 +17,14 @@ import { SceneHeader } from "@/components/scene/scene-header";
 import type { Memory } from "@/lib/ai/memory";
 import type { ApplicationSummary, SavedResume } from "@/lib/ats/types";
 import type { Profile } from "@/lib/identity/profile";
+import { useLocale, useT } from "@/lib/i18n/client";
+import type { MessageKey } from "@/lib/i18n/messages";
 import { playSound } from "@/lib/sound/sound-manager";
 
-const date = (iso: string) => new Date(iso).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+const date = (iso: string, locale: string) =>
+  new Date(iso).toLocaleDateString(locale === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-const CATEGORY: Record<string, string> = {
-  goal: "Hedef",
-  preference: "Tercih",
-  skill: "Beceri",
-  background: "Geçmiş",
-};
+const CATEGORIES = ["goal", "preference", "skill", "background"];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -52,6 +50,8 @@ export function History({
   profile: Profile | null;
   memories: Memory[] | null;
 }) {
+  const t = useT();
+  const locale = useLocale();
   const [resumes, setResumes] = useState(initialResumes);
   const [memories, setMemories] = useState(initialMemories);
   const [error, setError] = useState<string | null>(null);
@@ -62,7 +62,7 @@ export function History({
     if (response?.ok) {
       playSound("puf");
       onDone();
-    } else setError("Silinemedi. Biraz sonra tekrar dene.");
+    } else setError(t("history.deleteFailed"));
   }
 
   const name = [profile?.firstName, profile?.lastName].filter(Boolean).join(" ");
@@ -70,17 +70,17 @@ export function History({
     <main id="main" className="bg-grid min-h-dvh">
       <SceneHeader />
       <SceneEnter className="mx-auto max-w-5xl px-4 pb-32 pt-4 sm:px-6">
-        <h1 className="text-4xl font-bold sm:text-6xl">CV&apos;lerim ve Başvurularım</h1>
+        <h1 className="text-4xl font-bold sm:text-6xl">{t("history.title")}</h1>
 
         <PixelCard className="mt-8" innerClassName="flex items-center gap-5 bg-paper p-6">
           <span className="grid size-16 place-items-center bg-primary font-pixel text-3xl text-snow">
             {(profile?.firstName ?? "?").charAt(0).toUpperCase()}
           </span>
           <div>
-            <p className="font-pixel text-2xl">{name || "İsimsiz ziyaretçi"}</p>
+            <p className="font-pixel text-2xl">{name || t("history.anon")}</p>
             <p className="text-muted">
-              {profile ? `İlk kayıt: ${date(profile.createdAt)}` : "Henüz kayıt yok."}
-              {profile && !profile.consentAt ? " · İletişim bilgisi saklanmıyor." : ""}
+              {profile ? t("history.first", { date: date(profile.createdAt, locale) }) : t("history.none")}
+              {profile && !profile.consentAt ? t("history.noContact") : ""}
             </p>
           </div>
         </PixelCard>
@@ -91,7 +91,7 @@ export function History({
           </p>
         ) : null}
 
-        <Section title="CV'lerim">
+        <Section title={t("history.cvs")}>
           {resumes.length ? (
             <ul className="grid gap-4 sm:grid-cols-2">
               <AnimatePresence>
@@ -114,11 +114,11 @@ export function History({
               </AnimatePresence>
             </ul>
           ) : (
-            <Empty>Kayıtlı CV yok. ATS simülasyonunda ya da CV oluştururken kaydedebilirsin.</Empty>
+            <Empty>{t("history.noCvs")}</Empty>
           )}
         </Section>
 
-        <Section title="Başvurularım">
+        <Section title={t("history.apps")}>
           {applications.length ? (
             <ul className="space-y-3">
               {applications.map((application) => (
@@ -128,17 +128,14 @@ export function History({
               ))}
             </ul>
           ) : (
-            <Empty>Henüz başvuru yok.</Empty>
+            <Empty>{t("history.noApps")}</Empty>
           )}
         </Section>
 
-        <Section title="Hakkımda hatırlananlar">
-          <p className="-mt-2 mb-5 text-muted">
-            Ajanlar sohbetlerden kalıcı tercihlerini hatırlar. Sağlık, inanç, siyasi görüş gibi hassas bilgiler hiç
-            saklanmaz. İstemediğini sil.
-          </p>
+        <Section title={t("history.memory")}>
+          <p className="-mt-2 mb-5 text-muted">{t("history.memoryText")}</p>
           {memories === null ? (
-            <Empty>Hafıza şu an görüntülenemiyor.</Empty>
+            <Empty>{t("history.memoryOff")}</Empty>
           ) : memories.length ? (
             <ul className="space-y-3">
               <AnimatePresence>
@@ -147,13 +144,13 @@ export function History({
                     <PixelCard innerClassName="flex items-center justify-between gap-4 bg-paper p-4">
                       <p>
                         <span className="mr-2 border-2 border-primary px-1.5 font-pixel text-xs text-primary">
-                          {CATEGORY[memory.category] ?? memory.category}
+                          {CATEGORIES.includes(memory.category) ? t(`history.cat.${memory.category}` as MessageKey) : memory.category}
                         </span>
                         {memory.content}
                       </p>
                       <button
                         type="button"
-                        aria-label={`Unut: ${memory.content}`}
+                        aria-label={t("history.forget", { text: memory.content })}
                         className="grid size-10 shrink-0 place-items-center border-[3px] border-ink hover:border-danger hover:text-danger"
                         onClick={() =>
                           void remove(`/api/memories/${memory.id}`, () =>
@@ -169,7 +166,7 @@ export function History({
               </AnimatePresence>
             </ul>
           ) : (
-            <Empty>Henüz hatırlanan bir şey yok.</Empty>
+            <Empty>{t("history.memoryNone")}</Empty>
           )}
         </Section>
       </SceneEnter>

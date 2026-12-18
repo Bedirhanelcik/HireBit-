@@ -23,10 +23,10 @@ from cvai.knowledge.agent.contracts import (
     ToolStatus,
 )
 from cvai.knowledge.agent.gemini import (
-    _ASSESS_SYSTEM,
-    _DECIDE_SYSTEM,
-    _DIRECT_SYSTEM,
-    _SYNTHESIZE_SYSTEM,
+    _assess_system,
+    _decide_system,
+    _direct_system,
+    _synthesize_system,
     GeminiAgentLLM,
     _with_language,
 )
@@ -153,7 +153,7 @@ def test_an_unsupported_language_is_rejected_instead_of_falling_back():
 
 @pytest.mark.parametrize("code", EXPECTED_LANGUAGES)
 @pytest.mark.parametrize(
-    "system", [_DECIDE_SYSTEM, _ASSESS_SYSTEM, _SYNTHESIZE_SYSTEM, _DIRECT_SYSTEM]
+    "system", [_decide_system(), _assess_system(), _synthesize_system(), _direct_system()]
 )
 def test_the_language_directive_is_appended_to_every_system_prompt(code, system):
     pack = get_language_pack(code)
@@ -170,16 +170,16 @@ def test_the_search_query_is_requested_in_the_corpus_language_not_the_user_langu
     BM25 tam token esleymesi yapiyor: Fransizca yazilmis bir sorgu Turkce bir
     dokumani anahtar kelimeyle bulamaz. Bu yuzden sorgu korpus dilinde
     istenir, cevap ise kullanicinin dilinde verilir."""
-    for system in (_DECIDE_SYSTEM, _ASSESS_SYSTEM):
+    for system in (_decide_system(), _assess_system()):
         assert CORPUS_LANGUAGE_NAME in system
 
-    french = _with_language(_DECIDE_SYSTEM, get_language_pack("fr"))
+    french = _with_language(_decide_system(), get_language_pack("fr"))
     assert CORPUS_LANGUAGE_NAME in french
     assert "français" in french
 
 
 def test_citations_are_explicitly_protected_from_translation():
-    assert "do not translate" in _SYNTHESIZE_SYSTEM.lower()
+    assert "do not translate" in _synthesize_system().lower()
 
 
 # --- LLM sarmalayicisi -----------------------------------------------------

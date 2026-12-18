@@ -339,6 +339,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"ops_reports": {
+                  Row: {
+                    "created_at": string,"finding_count": number,"id": string,"report": NonNullable<Json>,"state": string,"window_hours": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"finding_count"?: number,"id"?: string,"report": NonNullable<Json>,"state": string,"window_hours": number
+                  }
+                  Update: {
+                    "created_at"?: string,"finding_count"?: number,"id"?: string,"report"?: NonNullable<Json>,"state"?: string,"window_hours"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"profiles": {
                   Row: {
                     "avatar_url": string | null,"bio": string | null,"city": string | null,"consent_at": string | null,"created_at": string,"display_name": string | null,"email": string | null,"first_name": string | null,"github_url": string | null,"headline": string | null,"id": string,"last_name": string | null,"last_seen_at": string,"linkedin_url": string | null,"location": string | null,"onboarded_at": string | null,"phone": string | null,"role": Database["public"]['Enums']["user_role"],"updated_at": string,"website_url": string | null
@@ -481,6 +495,26 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "guest_sessions"
       referencedColumns: ["token"]
+    }
+                  ]
+                },"run_quality": {
+                  Row: {
+                    "ai_run_id": string,"created_at": string,"failed_agents": NonNullable<Json>,"quality": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ai_run_id": string,"created_at"?: string,"failed_agents"?: NonNullable<Json>,"quality"?: NonNullable<Json>
+                  }
+                  Update: {
+                    "ai_run_id"?: string,"created_at"?: string,"failed_agents"?: NonNullable<Json>,"quality"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "run_quality_ai_run_id_fkey"
+      columns: ["ai_run_id"]
+isOneToOne: true
+      referencedRelation: "ai_runs"
+      referencedColumns: ["id"]
     }
                   ]
                 },"saved_jobs": {

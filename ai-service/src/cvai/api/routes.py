@@ -7,6 +7,7 @@ from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field, field_validator
 
 from cvai.api.auth import require_service_token
+from cvai.api.limits import require_ai_allowance
 from cvai.capabilities import ALL_CAPABILITIES, REGISTRY, Requirement
 from cvai.orchestrator.router import route
 from cvai.provider.gemini import UsageLedger
@@ -116,6 +117,7 @@ async def route_request(
     payload: RouteRequest,
     request: Request,
     _: None = Depends(require_service_token),
+    __: None = Depends(require_ai_allowance),
 ) -> RouteResponse:
     """Decide which capabilities a request needs, without executing them.
 

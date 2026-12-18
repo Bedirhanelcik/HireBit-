@@ -7,6 +7,8 @@ so the failure becomes an outcome that later stages read.
 
 from __future__ import annotations
 
+import base64
+import binascii
 import logging
 import re
 from collections.abc import Callable
@@ -17,7 +19,7 @@ from langgraph.runtime import Runtime
 
 from cvai.agents.critic import check, strip
 from cvai.agents.resume import analyze_resume
-from cvai.agents.writer import draft_to_resume, facts_from_interview, facts_from_resume
+from cvai.agents.writer import draft_from_resume, draft_to_resume, facts_from_interview, facts_from_resume
 from cvai.capabilities import REGISTRY, Agent, Capability
 from cvai.contracts.interview import ConfirmedCompetency, InterviewAnswer
 from cvai.contracts.job import StructuredJob
@@ -26,11 +28,14 @@ from cvai.mcp_client import ToolFailed
 from cvai.memory import episodes
 from cvai.observability import RunRecorder
 from cvai.orchestrator.state import Results, RunContext, Task, WriterState
+from cvai.prompts import load_prompt
 from cvai.provider.errors import AIError, ProviderMisconfigured, QuotaExhausted
+from cvai.provider.gemini import MediaPart
 from cvai.resume.contracts import ContactInfo, StructuredResume
 from cvai.scoring.ats import score_resume
 from cvai.scoring.match import MatchScore, SkillStatus
 from cvai.scoring.skills import states_skill
+from cvai.scoring.writing import score_writing
 
 logger = logging.getLogger(__name__)
 
@@ -80,8 +85,16 @@ def attempt(agent: Agent, call: Callable[[], T], recorder: RunRecorder) -> T:
                 code, message = exc.code, exc.message
             elif isinstance(exc, ToolFailed):
                 code = "tool_unavailable"
-            # The type only: an exception text can quote the resume.
-            logger.warning("%s agent failed (attempt %s): %s", agent.value, number, type(exc).__name__)
+            # The type only: an exception text can quote the resume. A provider
+            # error's detail is the API's own message, which helps diagnosis.
+            detail = None
+            if isinstance(exc, AIError):
+                cause = type(exc.__cause__).__name__ if exc.__cause__ else None
+                detail = ", ".join(x for x in (cause, exc.detail) if x) or None
+            logger.warning(
+                "%s agent failed (attempt %s): %s%s", agent.value, number, type(exc).__name__,
+                f" ({detail})" if detail else "",
+            )
             if number == MAX_ATTEMPTS:
                 raise AgentFailed(code, message) from exc
             recorder.record(agent=agent, action="retry", status="ok", detail=f"Trying again ({code}).")
@@ -194,18 +207,61 @@ def _read_document(
     if file is None:
         return None
     tool = f"parse_{kind}"
+    image_type = _IMAGE_TYPES.get(file.filename.rsplit(".", 1)[-1].lower())
+    if image_type:
+        # A photo or screenshot of a resume: only the model can read it.
+        with recorder.timed(agent=agent, action="read_image", capability=capability) as tracked:
+            text = _transcribe(file.content_base64, image_type, context)
+            if not text:
+                tracked.status = "empty"
+                tracked.detail = "Not readable (image)."
+                raise NotUsable("no_text_layer", "Almost no text could be read from that image.")
+            tracked.detail = f"Image read by the model: {len(text.split())} words."
+        return {"text": text, "page_count": 1, "word_count": len(text.split())}
     with recorder.timed(
         agent=agent, action="read_file", capability=capability, tool=tool
     ) as tracked:
         document = context.team.tools.call(
             tool, filename=file.filename, content_base64=file.content_base64
         )
+        if (error := document.get("error")) and error["code"] == "no_text_layer":
+            # A scanned or image-only PDF: the model reads the page instead.
+            text = _transcribe(file.content_base64, "application/pdf", context)
+            if text:
+                tracked.detail = f"Scanned PDF, read by the model: {len(text.split())} words."
+                return {"text": text, "page_count": 1, "word_count": len(text.split())}
         if error := document.get("error"):
             tracked.status = "empty"
             tracked.detail = f"Not readable ({error['code']})."
             raise NotUsable(error["code"], error["message"])
         tracked.detail = f"{document['word_count']} words, {document['page_count']} page(s)."
     return document
+
+
+#: Below this a transcription is no better than the empty text layer.
+_MIN_TRANSCRIBED_CHARS = 200
+_IMAGE_TYPES = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp"}
+
+
+def _transcribe(content_base64: str, mime_type: str, context: RunContext) -> str | None:
+    """The words on a scanned PDF or an image, read by the model. None when
+    there is no provider or the page still yields too little to work with."""
+    provider = context.team.provider
+    if provider is None:
+        return None
+    try:
+        data = base64.b64decode(content_base64, validate=True)
+    except (binascii.Error, ValueError):
+        return None
+    text = provider.text(
+        system=load_prompt("resume", "transcribe"),
+        prompt="Transcribe this document.",
+        media=MediaPart(data=data, mime_type=mime_type),
+        model=provider.fast_model,
+        max_output_tokens=4096,
+        ledger=context.ledger,
+    )
+    return text if len(text.strip()) >= _MIN_TRANSCRIBED_CHARS else None
 
 
 def run_resume(task: Task, context: RunContext, recorder: RunRecorder) -> dict[str, Any]:
@@ -432,6 +488,12 @@ def write(state: WriterState, runtime: Runtime[RunContext]) -> dict[str, Any]:
             "request": state["question"],
             "remembered": "\n".join(f"- {m['content']}" for m in state.get("memories") or []),
             "examples": "\n".join(e["example"] for e in state.get("episodes") or []),
+            "lessons": "\n".join(
+                f"- {line}"
+                for line in episodes.lessons_from(
+                    [episodes.Episode.model_validate(e) for e in state.get("episodes") or []]
+                )
+            ),
             "language": resume_language(state["language"], state.get("memories")),
             "previous": DraftResume.model_validate(state["draft"]) if state.get("draft") else None,
             "issues": report.issues if report else None,
@@ -533,6 +595,10 @@ def finish(state: WriterState, runtime: Runtime[RunContext]) -> Results:
     scores: dict[str, int | None] = {"quality_after": score_resume(after).score}
     if not creating:
         scores["quality_before"] = state["outputs"][Capability.RESUME_ANALYSIS.value]["ats"]["score"]
+    writing = score_writing(draft, facts, job_skills)
+    scores["writing_after"] = writing.score
+    if not creating:
+        scores["writing_before"] = score_writing(draft_from_resume(_resume_of(state)), facts, job_skills).score
     job, match = _job_of(state), _match_of(state)
     if job is not None and match is not None:
         scores["match_before"] = match.score
@@ -549,6 +615,7 @@ def finish(state: WriterState, runtime: Runtime[RunContext]) -> Results:
         removed=removed,
         model_reviewed=report.model_reviewed,
         missing_skills=missing,
+        writing_missed=writing.missed,
     )
     return _result(state["capability"], recorder, output=written.model_dump(mode="json"))
 

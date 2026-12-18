@@ -36,6 +36,8 @@ export interface Contact {
   location: string | null;
   linkedin_url?: string | null;
   github_url?: string | null;
+  /** A square JPEG data URL. Browser only: see lib/cv/photo.ts. */
+  photo?: string | null;
 }
 
 export interface CriticIssue {
@@ -53,6 +55,8 @@ export interface WrittenResume {
   missing_skills: string[];
   quality_before: number | null;
   quality_after: number | null;
+  writing_before?: number | null;
+  writing_after?: number | null;
   match_before: number | null;
   match_after: number | null;
 }

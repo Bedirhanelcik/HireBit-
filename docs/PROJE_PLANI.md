@@ -1,4 +1,4 @@
-# CV.AI — Proje Planı (SENG360 Agentic AI, Part 2)
+# HireBit — Proje Planı (SENG360 Agentic AI, Part 2)
 
 > Bu dosya projenin tek doğru kaynağıdır. Repo köküne `docs/PROJE_PLANI.md` olarak koy.
 > Claude Code her fazda önce bu dosyayı okur, sonra ilgili fazı uygular.
@@ -36,13 +36,12 @@ Hocanın rubriğine göre %70+ ve %80+ için şartlar ve bunları karşılayan p
 - Mevcut ajan kodları atılmaz, düğüm olarak sarmalanır.
 - Hafıza için LangGraph'ın kendi yapıları kullanılır: `PostgresSaver` (checkpointer) ve `PostgresStore`. Bağlantı Supabase'in Postgres'ine yapılır, yani ek bir servis gerekmez.
 
-Klasörler (Faz 0'da birleştirildi, tek ürün: CV.AI):
+Klasörler (Faz 0'da birleştirildi, tek ürün: HireBit):
 
 - `ai-service/` (Python, FastAPI, ajanlar) → **ana backend**. Kod `src/cvai/` altında, RAG `src/cvai/knowledge/` içinde.
 - `web/` (Next.js + Supabase) → **ana ürün sitesi**.
 - `panel/` → **ajan izleme ve değerlendirme paneli** (rapor ekran görüntüleri buradan).
 - `ai-service/eval/` → değerlendirme kodu ve `promptevals` aracı.
-- `archive/` → emekli prototip. Diskte durur, git'e ve teslime girmez.
 
 ---
 
@@ -294,6 +293,22 @@ Diğer tablolar:
 5. **ATS kalibrasyonu:** Etiketli CV–ilan çiftleriyle ağırlıklar grid search ile ayarlanır.
 
 Raporda "öncesi / sonrası" grafiği bu fazdan gelir.
+
+---
+
+### 5.3 Gözlemlenebilirlik ve kendini onarma (hocanın ders içi geri bildirimi, 2026-12-18)
+
+Hocanın istediği: sistem kara kutu olmasın; hata, yavaşlık ve internet kesintisi görülebilsin; log'ları analiz edip sorunu raporlayan bir ajan olsun; sistem kendi hatalarından iyileşsin; kalite analizi yapılsın.
+
+| İstek | Karşılığı |
+|---|---|
+| Hata nereye düşer? | `logs/service.jsonl` (JSON satırları, istek kimliği, route, durum, süre), `ai_runs` + `agent_steps` + `run_quality`, panel `/operations` |
+| Yavaşlık, internet yok | Ajan başına p50/p95; canlı kontroller (internet, Gemini anahtarları, veritabanı); ağ yokken hızlı hata |
+| Log analiz ajanı | `monitoring/analyzer.py`: ölçüm ve teşhis kodla, kök neden özeti isteğe bağlı olarak LLM ile. Model yalnızca bulguları okur, yeni bulgu ekleyemez |
+| Kendini geliştirme | Devre kesici, tasarruf modu, prompt iyileştirme kaydı (Wilcoxon kapısına bağlı). Her önlem sonraki çalıştırmalarla doğrulanır |
+| Kalite analizi | Çalıştırmaların kalite sinyalleri (Critic silmeleri, yazım puanı değişimi, yönlendirici yedeği, boş sonuç) ve hata enjeksiyonu deneyi (`evaluate.py ops`) |
+
+Kullanıcı girdisinden kaynaklanan sonuçlar (taranmış PDF, CV olmayan belge) hata oranına girmez, ayrı gösterilir.
 
 ---
 

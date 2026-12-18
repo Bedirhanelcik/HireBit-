@@ -8,6 +8,7 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 
+import { useT } from "@/lib/i18n/client";
 import { useReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +59,7 @@ export function Mascot({
   sparks = false,
   idle = true,
   className,
-  label = "CV.AI robotu",
+  label,
 }: {
   mood?: Mood;
   size?: number;
@@ -67,6 +68,7 @@ export function Mascot({
   className?: string;
   label?: string;
 }) {
+  const t = useT();
   const reduced = useReducedMotion();
   const [blink, setBlink] = useState(false);
 
@@ -92,7 +94,8 @@ export function Mascot({
       height={size}
       shapeRendering="crispEdges"
       role="img"
-      aria-label={label}
+      aria-label={label ?? t("mascot.label")}
+      aria-hidden={label === "" ? true : undefined}
       className={cn("text-ink", className)}
       animate={idle && !reduced ? { y: [0, -3, 0] } : undefined}
       transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}

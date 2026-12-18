@@ -34,6 +34,16 @@ const mix = (...parts) => {
   return out;
 };
 
+const join = (...parts) => {
+  const out = new Float32Array(parts.reduce((n, p) => n + p.length, 0));
+  let at = 0;
+  for (const p of parts) {
+    out.set(p, at);
+    at += p.length;
+  }
+  return out;
+};
+
 const sounds = {
   click: mix(tone({ seconds: 0.05, freq: 1100, to: 500, wave: "square", decay: 10, volume: 0.5 }),
              tone({ seconds: 0.03, freq: 3000, noiseMix: 1, decay: 12, volume: 0.4 })),
@@ -46,6 +56,10 @@ const sounds = {
   puf: tone({ seconds: 0.3, freq: 200, to: 80, noiseMix: 1, decay: 7, volume: 0.6 }),
   bonk: tone({ seconds: 0.14, freq: 220, to: 110, wave: "square", decay: 6, volume: 0.5 }),
   type: tone({ seconds: 0.015, freq: 2600, wave: "square", decay: 10, volume: 0.12 }),
+  // Soft two-note bubble for opening the assistant, and its gentle way out.
+  pop: join(tone({ seconds: 0.07, freq: 620, to: 760, decay: 5, volume: 0.22 }),
+            tone({ seconds: 0.12, freq: 930, to: 1180, decay: 6, volume: 0.18 })),
+  unpop: tone({ seconds: 0.1, freq: 880, to: 560, decay: 6, volume: 0.16 }),
 };
 
 const sprite = {};

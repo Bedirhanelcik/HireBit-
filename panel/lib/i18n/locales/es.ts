@@ -4,8 +4,8 @@ import type { Messages } from "../types.ts";
 
 export const es = {
   meta: {
-    siteTitle: "CV.AI Agent Panel — un agente que sabe cuándo buscar",
-    titleTemplate: "%s — CV.AI Agent Panel",
+    siteTitle: "HireBit Agent Panel — un agente que sabe cuándo buscar",
+    titleTemplate: "%s — HireBit Agent Panel",
     siteDescription:
       "Un experimento de ingeniería en IA agéntica, construido sobre Hybrid Retrieval, razonamiento adaptativo y respuestas con fuentes.",
     ogDescription:
@@ -34,6 +34,7 @@ export const es = {
     system: "Cómo funciona",
     playground: "Playground",
     evaluation: "Evaluation",
+    operations: "Salud",
     apiSetup: "Configuración API",
     about: "Acerca de",
     openMenu: "Abrir el menú",
@@ -703,7 +704,7 @@ export const es = {
   },
 
   footer: {
-    tagline: "CV.AI Agent Panel — un experimento de ingeniería en IA agéntica",
+    tagline: "HireBit Agent Panel — un experimento de ingeniería en IA agéntica",
     about: "Acerca de",
   },
 } satisfies Messages;

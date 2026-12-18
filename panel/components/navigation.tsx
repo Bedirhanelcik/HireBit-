@@ -35,6 +35,7 @@ export function Navigation({ mode, theme }: { mode: AppMode; theme: Theme }) {
     { href: "/system", label: t.nav.system },
     { href: "/playground", label: t.nav.playground },
     { href: "/evaluation", label: t.nav.evaluation },
+    { href: "/operations", label: t.nav.operations },
     { href: "/about", label: t.nav.about },
   ];
 
@@ -51,7 +52,7 @@ export function Navigation({ mode, theme }: { mode: AppMode; theme: Theme }) {
             href="/"
             className="shrink-0 font-mono text-[0.9375rem] font-medium tracking-tight text-fg transition-opacity hover:opacity-70"
           >
-            Agent<span className="text-accent">·</span>Lab
+            HireBit<span className="text-accent">·</span>Panel
           </Link>
 
           {/* Markayı gezinmeden ayıran ince çizgi: kutu kullanmadan bölüm
