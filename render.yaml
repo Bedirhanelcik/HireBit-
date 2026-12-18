@@ -2,13 +2,15 @@
 #
 # Secrets are never stored here: `sync: false` values are entered in the Render
 # dashboard. The free plan has no lasting disk and sleeps after 15 idle
-# minutes; the Knowledge index ships inside the image (see Dockerfile.api), so
+# minutes; the Knowledge index ships inside the image (see ai-service/Dockerfile.api), so
 # nothing has to be re-ingested after a wake-up.
 services:
   - type: web
     name: hirebit-ai-service
     runtime: docker
-    dockerfilePath: ./Dockerfile.api
+    # Paths are from the repository root; the image is built from ai-service/.
+    dockerContext: ./ai-service
+    dockerfilePath: ./ai-service/Dockerfile.api
     plan: free
     healthCheckPath: /v1/health
     envVars:

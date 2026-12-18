@@ -93,7 +93,7 @@ gerçek bir Supabase veritabanı ister, bu yüzden CI'da çalışmaz.
 
 | Parça | Yer | Kök klasör | Not |
 |---|---|---|---|
-| AI servisi | Render (free, Docker) | `ai-service/` | `render.yaml` hazır. Bilgi tabanı imajın içinde. |
+| AI servisi | Render (free, Docker) | `ai-service/` | Kökteki `render.yaml` hazır. Bilgi tabanı imajın içinde. |
 | Site | Vercel | `web/` | Ortam değişkenleri `web/.env.example`'da. |
 | Panel | Vercel | `panel/` | `DEMO_MODE` boş bırakılırsa salt okunur demo. |
 
