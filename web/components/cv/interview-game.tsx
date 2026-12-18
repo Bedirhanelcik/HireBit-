@@ -319,7 +319,7 @@ export function InterviewGame({ consented }: { consented: boolean }) {
                                 playSound(decision === "yes" ? "drop" : "click");
                                 setProposals((list) => list.map((p, j) => (j === i ? { ...p, decision } : p)));
                               }}
-                              className="border-[3px] border-ink px-3 py-1 font-pixel aria-pressed:bg-ink aria-pressed:text-paper"
+                              className="border-[3px] border-ink px-3 py-1 font-pixel font-small aria-pressed:bg-ink aria-pressed:text-paper"
                             >
                               {decision === "yes" ? t("iv.yes") : t("iv.no")}
                             </button>

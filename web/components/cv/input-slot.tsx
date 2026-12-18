@@ -110,7 +110,7 @@ export function FilePick({
       <input type="file" accept={accept} className="sr-only" onChange={(e) => onFile(e.target.files?.[0] ?? null)} />
       <span className="flex flex-col items-center gap-2">
         <PixelIcon name="upload" size={32} />
-        <span className="font-pixel">{file ? file.name : t("slot.pick")}</span>
+        <span className="font-pixel font-small">{file ? file.name : t("slot.pick")}</span>
         <span className="text-sm text-muted">{hint}</span>
       </span>
     </label>

@@ -335,3 +335,14 @@ button:disabled,
 [aria-disabled="true"] {
   cursor: url("/cursors/no.png") 13 13, not-allowed;
 }
+
+/* Readability: the pixel face (Tiny5) blurs below ~18px; "CV" reads as "CY"
+   and Turkish marks merge. Small pixel text (buttons, tabs, badges) uses the
+   bold mono instead; the pixel face stays for headings and large buttons.
+   Unlayered, so it wins over the utility. */
+.font-pixel:is(.text-xs, .text-sm, .text-base),
+.font-pixel.font-small {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0;
+}

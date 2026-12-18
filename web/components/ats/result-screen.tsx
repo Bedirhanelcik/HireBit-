@@ -168,7 +168,7 @@ export function ResultScreen({
         <div className="mt-6">
           <button
             type="button"
-            className="font-pixel text-primary-glow underline underline-offset-4"
+            className="font-pixel font-small text-primary-glow underline underline-offset-4"
             aria-expanded={showFactors}
             onClick={() => setShowFactors((v) => !v)}
           >

@@ -38,8 +38,8 @@ export type {
   Messages,
 } from "./types.ts";
 
-/** Korpusun dili ve varsayılan arayüz dili. */
-export const DEFAULT_LOCALE: Locale = "tr";
+/** Language of a first visit. The corpus itself stays Turkish. */
+export const DEFAULT_LOCALE: Locale = "en";
 
 /** Seçimin saklandığı çerez. Sunucu tarafında okunabildiği için localStorage
  *  yerine çerez kullanılıyor: ilk render doğru dilde geliyor, yanlış dilde bir

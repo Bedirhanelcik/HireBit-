@@ -61,7 +61,7 @@ export function ApplicationCard({ application }: { application: ApplicationSumma
               {factors.map((factor) => (
                 <li key={factor.key} className="flex justify-between border-b border-ink/20 py-1">
                   <span>{jobLabels(locale).factors[factor.key] ?? factor.key}</span>
-                  <span className="font-pixel">{Math.round(factor.points)}</span>
+                  <span className="font-pixel font-small">{Math.round(factor.points)}</span>
                 </li>
               ))}
             </ul>

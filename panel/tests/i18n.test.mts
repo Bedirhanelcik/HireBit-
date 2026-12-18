@@ -54,8 +54,8 @@ describe("dil kayıtları", () => {
     assert.deepEqual([...LOCALES], EXPECTED_LOCALES);
   });
 
-  it("varsayılan dil korpusun dilidir", () => {
-    assert.equal(DEFAULT_LOCALE, "tr");
+  it("a first visit opens in English", () => {
+    assert.equal(DEFAULT_LOCALE, "en");
   });
 
   it("yalnızca Arapça sağdan sola akar", () => {

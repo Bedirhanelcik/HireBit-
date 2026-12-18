@@ -30,7 +30,7 @@ export function TemplateShowcase({ titleId }: { titleId: string }) {
           </h2>
           <p className="mt-4 max-w-2xl">{t("showcase.lead")}</p>
         </div>
-        <div className="flex flex-wrap gap-3 font-pixel">
+        <div className="flex flex-wrap gap-3 font-pixel font-small">
           <span className="border-[3px] border-ink bg-primary px-3 py-1 text-lg text-snow">
             {t("showcase.templates", { n: TEMPLATES.length })}
           </span>

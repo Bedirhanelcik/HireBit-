@@ -12,7 +12,7 @@ export function LanguageSwitch({ tone = "light" }: { tone?: "light" | "dark" }) 
   const setLocale = useSetLocale();
   const t = useT();
   return (
-    <label className={cn("flex items-center gap-2 border-[3px] px-2 py-1 font-pixel", tone === "dark" ? "border-paper/70 text-paper" : "border-ink text-ink")}>
+    <label className={cn("flex items-center gap-2 border-[3px] px-2 py-1 font-pixel font-small text-sm", tone === "dark" ? "border-paper/70 text-paper" : "border-ink text-ink")}>
       <PixelIcon name="globe" size={18} />
       <span className="sr-only">{t("lang.label")}</span>
       <select
