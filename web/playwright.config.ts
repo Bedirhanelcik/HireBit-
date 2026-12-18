@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 // Point at a running server (PLAYWRIGHT_BASE_URL) or let the test start one.
 const external = process.env.PLAYWRIGHT_BASE_URL;
+const baseURL = external ?? "http://localhost:3200";
 
 /**
  * End-to-end tests of the site's flows. The AI routes are answered from
@@ -13,7 +14,23 @@ export default defineConfig({
   timeout: 60_000,
   retries: process.env.CI ? 1 : 0,
   use: {
-    baseURL: external ?? "http://localhost:3200",
+    baseURL,
+    // The specs read the Turkish interface; a first visit is English now.
+    storageState: {
+      cookies: [
+        {
+          name: "cvai-lang",
+          value: "tr",
+          domain: new URL(baseURL).hostname,
+          path: "/",
+          expires: -1,
+          httpOnly: false,
+          secure: false,
+          sameSite: "Lax",
+        },
+      ],
+      origins: [],
+    },
     trace: "retain-on-failure",
     // Animations still run; reduced motion keeps the timing short and steady.
     reducedMotion: "reduce",

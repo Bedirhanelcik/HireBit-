@@ -53,7 +53,11 @@ class StubService:
 
 
 def _client(service: StubService | None = None) -> TestClient:
-    return TestClient(create_app(service=service or StubService()), raise_server_exceptions=False)
+    app = create_app(service=service or StubService())
+    # A stand-in agent, so request validation is tested without a Gemini key
+    # (CI has none; without this the agent build answers 503 first).
+    app.state.agent = object()
+    return TestClient(app, raise_server_exceptions=False)
 
 
 def _detail(response) -> dict:

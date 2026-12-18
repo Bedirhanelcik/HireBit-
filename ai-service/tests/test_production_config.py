@@ -273,7 +273,9 @@ def test_dockerignore_excludes_secrets_and_local_state():
 
     patterns = Path(".dockerignore").read_text(encoding="utf-8").split()
 
-    for needed in (".env", "data/", ".venv/", ".git/"):
+    # data/ itself is sent (demo_jobs.json goes into the image); its local
+    # state - the user-built index, uploads and caches - is not.
+    for needed in (".env", "data/chroma/", "data/uploads/", "data/cache/", ".venv/", ".git/"):
         assert needed in patterns, f"{needed} .dockerignore'da olmali"
 
 
