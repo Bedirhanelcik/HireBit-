@@ -346,3 +346,49 @@ button:disabled,
   font-weight: 700;
   letter-spacing: 0;
 }
+
+/* Pixel scrollbar: a square purple block in a 3px ink frame on a paper track.
+   Follows the light/dark tokens. Chrome, Edge and Safari use the ::-webkit
+   rules; Firefox gets the nearest it supports (colours only). The standard
+   scrollbar-color is kept for Firefox alone, because in Chrome it would
+   switch the ::-webkit rules off. */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+  border-left: 3px solid var(--color-ink);
+}
+::-webkit-scrollbar-track:horizontal {
+  border-left: 0;
+  border-top: 3px solid var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border: 3px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: inset -3px -3px 0 var(--color-primary-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-glow);
+}
+::-webkit-scrollbar-thumb:active {
+  box-shadow: inset 3px 3px 0 var(--color-primary-deep);
+}
+::-webkit-scrollbar-corner {
+  background: var(--color-paper);
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+.scene-dark ::-webkit-scrollbar-track,
+.scene-dark::-webkit-scrollbar-track {
+  background: var(--color-night);
+  border-color: var(--color-night-line);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-primary) var(--color-paper);
+  }
+}
