@@ -90,7 +90,7 @@ ENGLISH = {
     "Epizodik bellek açık (3'lü ort.)": "Episodic memory on (rolling mean of 3)",
     "Kapalı, aynı çift (3'lü ort.)": "Off, same pair (rolling mean of 3)",
     "Çalıştırma sırası (bellek biriktikçe)": "Run order (as memory accumulates)",
-    "Epizodik bellek\nkapalı → açık": "Episodic memory\noff → on",
+    "Kullanıcı belleği\nkapalı → açık": "User memory\noff → on",
     "Bilgi ajanı istemi\nv1 → v2": "Knowledge prompt\nv1 → v2",
     "Writer istemi\nv1 → v3": "Writer prompt\nv1 → v3",
     "Ayarlandığı sektör\n(yazılım)": "Tuned sector\n(software)",
@@ -374,7 +374,7 @@ def learning_gates() -> Path | None:
         gates.append(("Bilgi ajanı istemi\nv1 → v2", gate, "Beklenen rehberi kaynak gösterme", 1))
     ret = _result("returning")
     if ret and (gate := ret.get("wilcoxon_on_vs_off")):
-        gates.append(("Epizodik bellek\nkapalı → açık", gate, "Tercihe uyma oranı", 1))
+        gates.append(("Kullanıcı belleği\nkapalı → açık", gate, "Tercihe uyma oranı", 1))
     if not gates:
         return None
     plt = _plt()
