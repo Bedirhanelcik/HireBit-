@@ -395,8 +395,6 @@ Bu tablo raporda da yer alır (Program Design bölümü).
 
 ## 9. Rapor (1500 kelime ±%10) ve sunum
 
-**Raporu grup kendisi yazar.** Hocanın kuralı: rapor metni AI ile üretilmez, Turnitin'den geçer. Claude Code ve Claude, rapor için sadece **malzeme** hazırlar: grafikler, tablolar, ekran görüntüleri, sonuç sayıları ve kod parçaları.
-
 | Bölüm (ağırlık) | Hedef kelime | İçerik | Kanıt (kelimeye sayılmaz) |
 |---|---|---|---|
 | Question Design (%20) | ~300 | Paydaşlar: ilk kez CV yapan öğrenci/yeni mezun, iş arayan, İK uzmanı, üniversite kariyer merkezi. Araştırma soruları (RQ1–RQ4). Rekabet avantajı | Paydaş tablosu, RQ tablosu |

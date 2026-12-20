@@ -62,6 +62,7 @@ Gerekenler: Python 3.11+, [uv](https://docs.astral.sh/uv/), Node.js 24+.
 # 1) Backend: http://localhost:8000
 cd ai-service
 uv sync --no-editable
+cp -r index/chroma data/chroma   # bilgi tabanı; yalnızca ilk kurulumda
 uv run --no-editable uvicorn --app-dir src cvai.api.main:app --port 8000
 
 # 2) Site: http://localhost:3000
