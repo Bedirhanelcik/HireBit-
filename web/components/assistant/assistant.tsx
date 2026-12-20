@@ -2,7 +2,7 @@
 
 /**
  * The site assistant, bottom right on every page. Questions go to the agent
- * team; the Orchestrator picks the agents. "How does the site work?" is
+ * team; the Orchestrator picks the agents. Questions about the site itself are
  * answered by code, without a model call.
  */
 
@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Mascot } from "@/components/pixel/mascot";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
+import { isSiteQuestion } from "@/lib/assistant/site-question";
 import { useT } from "@/lib/i18n/client";
 import { errorText } from "@/lib/i18n/errors";
 import type { MessageKey } from "@/lib/i18n/messages";
@@ -55,7 +56,7 @@ export function Assistant() {
     playSound("click");
     setInput("");
     setLines((l) => [...l, { from: "user", text }]);
-    if (text === t("bot.suggest3")) {
+    if (text === t("bot.suggest3") || isSiteQuestion(text)) {
       setLines((l) => [...l, { from: "bot", text: t("bot.site") }]);
       return;
     }

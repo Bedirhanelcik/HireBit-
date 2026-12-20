@@ -115,7 +115,7 @@ const base = {
   "bot.suggest1": "ATS nedir?",
   "bot.suggest2": "CV'mi nasıl güçlendiririm?",
   "bot.suggest3": "Bu site nasıl çalışıyor?",
-  "bot.site": "Üç adım var: 1) CV Oluştur ile CV’ni yaz ya da yükle. 2) ATS Simülasyonu’nda CV’ni ilanlarla eşleştir ve puanını gör. 3) İstersen CV’ni bir ilana göre uyarlat. Kayıtların sağ üstteki CV’lerim sayfasında durur.",
+  "bot.site": "HireBit, CV’ni uydurma bilgi eklemeden hazırlamana ve ilan eleme yazılımlarında nasıl puanlanacağını görmene yardım eden bir site. Üç adım var: 1) CV Oluştur ile CV’ni yaz ya da yükle. 2) ATS Simülasyonu’nda CV’ni ilanlarla eşleştir ve puanını gör. 3) İstersen CV’ni bir ilana göre uyarlat. Kayıtların sağ üstteki CV’lerim sayfasında durur.",
   "bot.plan": "Çalışan ajanlar: {list}",
 
   "tpl.title": "Şablon",
@@ -240,7 +240,7 @@ const en: Partial<Record<MessageKey, string>> = {
   "bot.suggest1": "What is an ATS?",
   "bot.suggest2": "How can I make my CV stronger?",
   "bot.suggest3": "How does this site work?",
-  "bot.site": "Three steps: 1) Write or upload your CV in Create CV. 2) Match it with job posts in the ATS Simulation and see your score. 3) Tailor your CV to a post if you like. Your saved items are on the My CVs page.",
+  "bot.site": "HireBit helps you write an honest CV and see how applicant tracking systems would score it. Three steps: 1) Write or upload your CV in Create CV. 2) Match it with job posts in the ATS Simulation and see your score. 3) Tailor your CV to a post if you like. Your saved items are on the My CVs page.",
   "bot.plan": "Agents that worked: {list}",
 
   "tpl.title": "Template",
