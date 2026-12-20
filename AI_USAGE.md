@@ -6,7 +6,7 @@ Dersin kuralı: AI kullanımı belirtilmeli, gerekçelendirilmeli ve öğrenci t
 
 Proje tek kişilik bir çalışmadır; geliştiricisi Bedirhan Elçik'tir.
 
-- **Fikir ve tasarım bana aittir.** Ürün fikri, hedef kullanıcılar, ajan mimarisi, hafıza ve öğrenme yaklaşımı, ölçüm planı ve fazlar `docs/PROJE_PLANI.md` dosyasında benim hazırladığım plana dayanır.
+- **Fikir ve tasarım bana aittir.** Ürün fikri, hedef kullanıcılar, ajan mimarisi, hafıza ve öğrenme yaklaşımı, ölçüm planı ve fazlar benim hazırladığım plana dayanır.
 - **Teknoloji seçimlerini ben yaptım.** LangGraph, Gemini, MCP, RAG ve Supabase kararlarını Claude ile seçenekleri tartışarak netleştirdim; son karar her seferinde benimdir.
 - **Kodlama Claude Code ile yapıldı.** Kodu bu plana göre Claude Code yazdı. Her fazda neyin, nasıl ve hangi sırayla yapılacağını ben belirledim, sonuçları kontrol ettim ve gerektiğinde düzeltme istedim. Örneğin hocanın ders içi geri bildirimi üzerine log analiz ajanının eklenmesi ve kendini onarma özelliği benim isteğimle yapıldı.
 

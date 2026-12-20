@@ -37,3 +37,12 @@ docs/report/
 
 # Service logs (JSON lines, rotated)
 logs/
+
+# Private planning and course notes: kept locally, not published
+docs/PROJE_PLANI.md
+docs/CLAUDE_CODE_PROMPTLARI.md
+docs/LAB_PATTERNS.md
+docs/RUBRIC_MAP.md
+docs/DEMO.md
+docs/assignment/
+docs/history/
