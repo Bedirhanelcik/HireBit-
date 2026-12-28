@@ -78,6 +78,24 @@ export function validateUpload(file: { name: string; size: number } | null): Upl
 }
 
 /**
+ * A job posting file also accepts plain text. Postings go straight to the AI
+ * service (which reads .txt) and are never put in the storage bucket, so the
+ * bucket's PDF/DOCX-only MIME list does not apply to them.
+ */
+export const JOB_ACCEPT_ATTRIBUTE = ".pdf,.docx,.txt,text/plain";
+
+export function validateJobUpload(file: { name: string; size: number } | null): UploadValidation {
+  if (file && file.size > 0 && file.size <= MAX_UPLOAD_BYTES && file.name.toLowerCase().endsWith(".txt")) {
+    return { ok: true, extension: ".txt", safeName: sanitizeFileName(file.name) };
+  }
+  const checked = validateUpload(file);
+  if (!checked.ok && checked.code === "unsupported_file_type") {
+    return { ...checked, message: "İlan dosyası PDF, DOCX veya TXT olmalı." };
+  }
+  return checked;
+}
+
+/**
  * Strips everything that could change where a file lands or how it is served.
  *
  * Path separators and `..` are removed because the object key is built by

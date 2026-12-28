@@ -22,7 +22,6 @@ import { cn } from "@/lib/utils";
 interface Line {
   from: "bot" | "user";
   text: string;
-  note?: string;
 }
 
 const SUGGESTIONS: MessageKey[] = ["bot.suggest1", "bot.suggest2", "bot.suggest3"];
@@ -76,11 +75,7 @@ export function Assistant() {
     }
     playSound("ding");
     setThreadId(body.threadId);
-    const notes = [
-      body.plan?.length ? t("bot.plan", { list: body.plan.join(", ") }) : null,
-      body.sources?.length ? `${t("bot.sources")}: ${body.sources.join(", ")}` : null,
-    ].filter(Boolean);
-    setLines((l) => [...l, { from: "bot", text: body.answer, note: notes.join(" · ") || undefined }]);
+    setLines((l) => [...l, { from: "bot", text: body.answer }]);
   }
 
   return (
@@ -116,7 +111,6 @@ export function Assistant() {
                   {line.from === "bot" ? <Mascot size={28} idle={false} label="" /> : null}
                   <div className={cn("max-w-[85%] border-[3px] border-ink p-2", line.from === "user" ? "bg-ink text-paper" : "bg-primary-soft")}>
                     <p className="whitespace-pre-line">{line.text}</p>
-                    {line.note ? <p className="mt-1 text-xs text-muted">{line.note}</p> : null}
                   </div>
                 </li>
               ))}

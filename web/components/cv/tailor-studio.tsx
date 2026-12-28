@@ -23,6 +23,7 @@ import { runCv, type CvRunResult } from "@/lib/cv/run";
 import { translateResume } from "@/lib/cv/translate";
 import type { WrittenResume } from "@/lib/cv/types";
 import { useLocale, useT } from "@/lib/i18n/client";
+import { JOB_ACCEPT_ATTRIBUTE } from "@/lib/resume/upload";
 import { playSound } from "@/lib/sound/sound-manager";
 
 type JobTab = "text" | "file" | "image";
@@ -175,7 +176,7 @@ export function TailorStudio({
               />
             ) : (
               <FilePick
-                accept={jobTab === "image" ? "image/png,image/jpeg,image/webp" : ".pdf,.docx"}
+                accept={jobTab === "image" ? "image/png,image/jpeg,image/webp" : JOB_ACCEPT_ATTRIBUTE}
                 file={jobFile}
                 onFile={setJobFile}
                 hint={jobTab === "image" ? t("tailor.imageHint") : t("tailor.docHint")}

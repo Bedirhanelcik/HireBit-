@@ -5,8 +5,26 @@ import {
   buildGuestStoragePath,
   buildStoragePath,
   sanitizeFileName,
+  validateJobUpload,
   validateUpload,
 } from "@/lib/resume/upload";
+
+describe("validateJobUpload", () => {
+  it("accepts a .txt posting as well as PDF and DOCX", () => {
+    expect(validateJobUpload({ name: "ilan.TXT", size: 500 })).toMatchObject({ ok: true, extension: ".txt" });
+    expect(validateJobUpload({ name: "ilan.docx", size: 500 }).ok).toBe(true);
+  });
+
+  it("still rejects empty, oversized and other files", () => {
+    expect(validateJobUpload({ name: "ilan.txt", size: 0 })).toMatchObject({ code: "no_file" });
+    expect(validateJobUpload({ name: "ilan.txt", size: MAX_UPLOAD_BYTES + 1 })).toMatchObject({ code: "file_too_large" });
+    expect(validateJobUpload({ name: "ilan.exe", size: 500 })).toMatchObject({ code: "unsupported_file_type" });
+  });
+
+  it("does not widen resume uploads", () => {
+    expect(validateUpload({ name: "cv.txt", size: 500 }).ok).toBe(false);
+  });
+});
 
 describe("validateUpload", () => {
   it("accepts a PDF and a DOCX", () => {

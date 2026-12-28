@@ -4,7 +4,7 @@ import { z } from "zod";
 import { runAgents } from "@/lib/ai/client";
 import { fail } from "@/lib/ats/http";
 import { getVersion } from "@/lib/ats/server";
-import { validateUpload } from "@/lib/resume/upload";
+import { validateJobUpload, validateUpload } from "@/lib/resume/upload";
 import { getCurrentUser } from "@/lib/supabase/server";
 
 /**
@@ -94,7 +94,7 @@ export async function POST(request: NextRequest) {
     if (jobFile.size > 8 * 1024 * 1024) return fail(400, "file_too_large", "Görsel en fazla 8 MB olabilir.");
     job = { image_type: jobFile.type, content_base64: jobFile.base64 };
   } else if (jobFile) {
-    const checked = validateUpload(jobFile);
+    const checked = validateJobUpload(jobFile);
     if (!checked.ok) return fail(400, checked.code, checked.message);
     job = { filename: checked.safeName, content_base64: jobFile.base64 };
   } else if (jobText) job = { text: jobText };

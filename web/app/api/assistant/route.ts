@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 
 import { runAgents } from "@/lib/ai/client";
+import { stripCitations } from "@/lib/assistant/citations";
 import { fail } from "@/lib/ats/http";
 import { getLocale } from "@/lib/i18n/server";
 import { getCurrentUser } from "@/lib/supabase/server";
@@ -13,7 +14,6 @@ const Body = z.object({
 
 interface Knowledge {
   answer: string;
-  sources?: { source_file: string }[];
 }
 interface Advice {
   summary: string;
@@ -44,16 +44,13 @@ export async function POST(request: NextRequest) {
   const knowledge = result.outputs.rag_search as Knowledge | undefined;
   const advice = result.outputs.career_recommendation as Advice | undefined;
   let answer: string | null = null;
-  let sources: string[] = [];
   if (knowledge?.answer) {
-    answer = knowledge.answer;
-    sources = [...new Set((knowledge.sources ?? []).map((s) => s.source_file))];
+    answer = stripCitations(knowledge.answer);
   } else if (advice?.summary) {
     answer = [advice.summary, ...(advice.next_steps ?? []).map((step) => `• ${step}`)].join("\n");
   } else {
     const outcome = Object.values(result.outcomes).find((o) => o.message);
     answer = outcome?.message ?? null;
   }
-  const plan = Object.keys(result.outputs);
-  return NextResponse.json({ ok: true, threadId: result.thread_id, answer, sources, plan });
+  return NextResponse.json({ ok: true, threadId: result.thread_id, answer });
 }
