@@ -11,6 +11,7 @@
 ![Cost](https://img.shields.io/badge/cost-free%20tier%20only-2ea44f)
 
 [Live site](https://hire-bit.vercel.app) ·
+[Videos](#videos) ·
 [Architecture](#architecture) ·
 [Results](#results) ·
 [Run it locally](#run-it-locally) ·
@@ -27,6 +28,13 @@ missing. It **never adds experience, education or skills the user did not give**
 removes any claim that cannot be traced back to the user's own facts.
 
 SENG360 Agentic AI, Assignment Part 2 · Bedirhan Elçik
+
+## Videos
+
+| How HireBit works (7 min) | Future work: HireBit x GencIS (2.5 min) |
+|:---:|:---:|
+| [<img src="docs/videos/HireBit_Tanitim_Video_thumb.jpg" alt="HireBit demo video" width="100%">](docs/videos/HireBit_Tanitim_Video_ENG_Subtitles.mp4) | [<img src="docs/videos/FUTUREWORK_thumb.jpg" alt="Future work video" width="100%">](docs/videos/FUTUREWORK_HireBit_x_GencIS_ENG.mp4) |
+| ▶ [Watch](docs/videos/HireBit_Tanitim_Video_ENG_Subtitles.mp4) · Turkish voice, English subtitles | ▶ [Watch](docs/videos/FUTUREWORK_HireBit_x_GencIS_ENG.mp4) · English |
 
 ## What it does
 
@@ -113,7 +121,7 @@ Every number comes from `ai-service/eval/results/*.json`; the charts are in [doc
 | [`ai-service/eval/`](ai-service/eval/) | Datasets, measured results and the prompt evaluation tool |
 | [`web/`](web/) | Web site (Next.js + Supabase) |
 | [`panel/`](panel/) | Monitoring and measurement panel (Next.js) |
-| [`docs/`](docs/) | Run graph, charts, screenshots |
+| [`docs/`](docs/) | Run graph, charts, screenshots, videos |
 
 How AI tools were used in development: [AI_USAGE.md](AI_USAGE.md).
 
